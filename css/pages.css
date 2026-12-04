@@ -34,7 +34,7 @@ body.app-page-active #main-content {
     position: fixed;
     inset: 0;
     z-index: 1410;
-    background: #0b0610;
+    background: var(--scrim-dark);
     opacity: 0;
     pointer-events: none;
     visibility: hidden;
@@ -86,8 +86,8 @@ body.app-page-active #main-content {
     opacity: 0;
     background: linear-gradient(
         to left,
-        rgba(18, 8, 22, 0.16) 0%,
-        rgba(18, 8, 22, 0.06) 45%,
+        rgba(15, 23, 42, 0.14) 0%,
+        rgba(15, 23, 42, 0.05) 45%,
         transparent 100%
     );
     transition: opacity var(--ios-dur-pop, 340ms) var(--ios-ease-nav);
@@ -112,7 +112,7 @@ body.app-page-active #main-content {
 
 /* iOS Modal Sheet 浮层顶部微投影与柔和边角 */
 .app-page.is-ios-sheet {
-    box-shadow: 0 -10px 36px rgba(18, 8, 22, 0.14);
+    box-shadow: 0 -10px 36px rgba(15, 23, 42, 0.14);
 }
 
 [data-theme='dark'] .app-page.is-ios-sheet {
@@ -272,19 +272,19 @@ dialog.native-dialog.app-page::backdrop {
     padding: 6px 14px;
     border: none;
     border-radius: 999px;
-    background: linear-gradient(135deg, var(--primary), var(--primary-dark, #b5737a));
-    color: #fff;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: var(--on-primary);
     font-family: inherit;
     font-size: 0.88rem;
     font-weight: 600;
     cursor: var(--cursor-pointer);
-    box-shadow: 0 3px 10px rgba(181, 115, 122, 0.25);
+    box-shadow: 0 3px 10px var(--primary-glow);
     transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
 }
 
 .app-page-action-btn:hover {
     transform: translateY(-1px);
-    box-shadow: 0 5px 14px rgba(181, 115, 122, 0.35);
+    box-shadow: 0 5px 14px rgba(var(--primary-rgb), 0.35);
 }
 
 .app-page-action-btn:active {
@@ -292,7 +292,7 @@ dialog.native-dialog.app-page::backdrop {
 }
 
 [data-theme='dark'] .app-page-action-btn {
-    background: linear-gradient(135deg, #d85d77, #bd4b64);
+    background: var(--brand-gradient-deep);
     box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
 }
 
@@ -482,10 +482,7 @@ dialog.native-dialog.app-page::backdrop {
         max(16px, env(safe-area-inset-right))
         max(16px, env(safe-area-inset-bottom))
         max(16px, env(safe-area-inset-left));
-    background:
-        radial-gradient(circle at 18% 18%, rgba(255, 225, 235, 0.35), transparent 30%),
-        radial-gradient(circle at 82% 76%, rgba(245, 150, 190, 0.3), transparent 34%),
-        linear-gradient(145deg, #f9b9ca, #d96b91 52%, #8c315f);
+    background: var(--login-overlay-bg);
 }
 
 #login-overlay.app-page.is-active,
@@ -521,7 +518,7 @@ dialog.native-dialog.app-page::backdrop {
 }
 
 .profile-page.app-page {
-    background: linear-gradient(135deg, #fce4ec, #f8bbd0, #ffcdd2, #f48fb1);
+    background: var(--profile-page-orb), var(--profile-page-bg);
 }
 
 .profile-page.app-page.is-active,
@@ -819,19 +816,19 @@ dialog.native-dialog.app-page::backdrop {
     padding: 12px 20px;
     border: none;
     border-radius: 999px;
-    background: linear-gradient(135deg, #ff758c, #ff7eb3);
-    color: #ffffff;
+    background: var(--brand-gradient-vivid);
+    color: var(--on-primary);
     font-family: inherit;
     font-size: 0.92rem;
     font-weight: 600;
-    box-shadow: 0 8px 24px rgba(255, 117, 140, 0.42);
+    box-shadow: 0 8px 24px rgba(var(--primary-rgb), 0.38);
     cursor: var(--cursor-pointer);
     transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
 }
 
 .milestones-fab-btn:hover {
     transform: translateY(-2px) scale(1.03);
-    box-shadow: 0 12px 28px rgba(255, 117, 140, 0.52);
+    box-shadow: 0 12px 28px rgba(var(--primary-rgb), 0.48);
 }
 
 .milestones-fab-btn:active {
@@ -839,7 +836,7 @@ dialog.native-dialog.app-page::backdrop {
 }
 
 [data-theme='dark'] .milestones-fab-btn {
-    background: linear-gradient(135deg, #d85d77, #bd4b64);
+    background: var(--brand-gradient-deep);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
 }
 

@@ -9,7 +9,7 @@
 
 button {
     font-family: 'Nunito', 'PingFang SC', system-ui, sans-serif;
-    background: linear-gradient(135deg, var(--primary-light), var(--primary));
+    background: var(--brand-gradient);
     color: var(--on-primary);
     border: none;
     padding: 13px 28px;
@@ -43,14 +43,14 @@ button {
 
 :where(button:not(:disabled)):active { transform: translateY(0) scale(0.96); }
 button:disabled {
-    background: #d6c8c8;
+    background: var(--disabled-bg);
     color: rgba(255, 255, 255, 0.88);
     cursor: var(--cursor-not-allowed);
     box-shadow: none;
     transform: none;
 }
 [data-theme='dark'] button:disabled {
-    background: var(--surface-subtle, rgba(45, 28, 66, 0.82));
+    background: var(--disabled-bg);
     color: var(--text-muted);
     border-color: rgba(255, 255, 255, 0.08);
     opacity: 0.56;
@@ -73,7 +73,7 @@ button:disabled {
 @media (hover: hover) and (pointer: fine) {
     .timeline-section:hover {
         box-shadow: var(--shadow-hover), inset 0 1.5px 1px var(--glass-highlight);
-        border-color: rgba(253, 164, 175, 0.65);
+        border-color: var(--border-strong);
     }
 }
 
@@ -157,7 +157,7 @@ button:disabled {
     .moment-card.visible:hover {
         transform: translateY(-3px) scale(1.006);
         box-shadow: var(--shadow-hover);
-        border-color: rgba(253, 164, 175, 0.7);
+        border-color: var(--border-strong);
     }
 }
 
@@ -185,7 +185,7 @@ button:disabled {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, rgba(255, 182, 193, 0.28), rgba(255, 105, 140, 0.16));
+    background: linear-gradient(135deg, rgba(var(--primary-light-rgb), 0.28), rgba(var(--primary-soft-rgb), 0.16));
     border: 2px solid #ffffff;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
     transition: transform 0.25s var(--ease-spring-snappy), box-shadow 0.25s ease;
@@ -194,7 +194,7 @@ button:disabled {
 @media (hover: hover) and (pointer: fine) {
     .card-author-avatar-wrap:hover {
         transform: scale(1.08) rotate(3deg);
-        box-shadow: 0 4px 14px rgba(255, 101, 132, 0.22);
+        box-shadow: 0 4px 14px rgba(var(--primary-soft-rgb), 0.22);
     }
 }
 .card-author-avatar-wrap:active {
@@ -245,9 +245,9 @@ button:disabled {
     border-radius: var(--radius-pill, 999px);
     line-height: 1;
     letter-spacing: 0.3px;
-    background: rgba(200, 155, 165, 0.14);
+    background: rgba(var(--primary-tint-rgb), 0.14);
     color: var(--text);
-    border: 1px solid rgba(200, 155, 165, 0.28);
+    border: 1px solid rgba(var(--primary-tint-rgb), 0.28);
     transition:
         transform 0.22s var(--ease-spring-snappy),
         background-color 0.2s ease,
@@ -358,7 +358,7 @@ button:disabled {
 .delete-btn {
     font-family: 'Nunito', 'PingFang SC', system-ui, sans-serif;
     background: none;
-    border: 1px solid rgba(200, 155, 155, 0.4);
+    border: 1px solid var(--border);
     color: var(--text-muted);
     padding: 3px 12px;
     border-radius: 20px;
@@ -376,9 +376,9 @@ button:disabled {
 
 @media (hover: hover) and (pointer: fine) {
     .delete-btn:hover {
-        background: rgba(255, 105, 140, 0.15);
-        color: var(--primary);
-        border-color: var(--primary);
+        background: rgba(var(--danger-rgb), 0.14);
+        color: var(--danger);
+        border-color: var(--danger);
         transform: none;
         box-shadow: none;
     }
@@ -415,7 +415,7 @@ button:disabled {
         }
 
         .moment-menu-trigger:focus-visible {
-            background: rgba(200, 155, 155, 0.15);
+            background: rgba(var(--primary-tint-rgb), 0.16);
             color: var(--primary);
             border-color: var(--border);
             transform: rotate(90deg) scale(1.08);
@@ -424,7 +424,7 @@ button:disabled {
 
         @media (hover: hover) and (pointer: fine) {
             .moment-menu-trigger:hover {
-                background: rgba(200, 155, 155, 0.15);
+                background: rgba(var(--primary-tint-rgb), 0.16);
                 color: var(--primary);
                 border-color: var(--border);
                 transform: rotate(90deg) scale(1.08);
@@ -486,7 +486,7 @@ button:disabled {
         }
 
         .moment-menu-item:focus-visible {
-            background: rgba(200, 155, 155, 0.12);
+            background: rgba(var(--primary-tint-rgb), 0.14);
             color: var(--primary);
             transform: translateX(3px);
             box-shadow: none;
@@ -502,18 +502,18 @@ button:disabled {
         }
 
         .moment-menu-item--ai {
-            color: #e84360;
+            color: var(--primary);
             font-weight: 500;
         }
 
         .moment-menu-item--ai:focus-visible {
-            background: rgba(232, 67, 96, 0.12);
-            color: #c92a49;
+            background: rgba(var(--primary-rgb), 0.12);
+            color: var(--primary-dark);
         }
 
         @media (hover: hover) and (pointer: fine) {
             .moment-menu-item:hover {
-                background: rgba(200, 155, 155, 0.12);
+                background: rgba(var(--primary-tint-rgb), 0.14);
                 color: var(--primary);
                 transform: translateX(3px);
                 box-shadow: none;
@@ -523,8 +523,8 @@ button:disabled {
                 color: #bd2d3e;
             }
             .moment-menu-item--ai:hover {
-                background: rgba(232, 67, 96, 0.12);
-                color: #c92a49;
+                background: rgba(var(--primary-rgb), 0.12);
+                color: var(--primary-dark);
             }
         }
 
@@ -535,7 +535,7 @@ button:disabled {
             font-size: 0.7em;
             line-height: 1;
             color: var(--text-muted);
-            background: rgba(180, 150, 160, 0.1);
+            background: rgba(var(--primary-tint-rgb), 0.12);
             border: 1px solid var(--border);
             border-radius: var(--radius-pill, 999px);
             padding: 0 8px;
@@ -583,7 +583,7 @@ button:disabled {
             margin-top: 10px;
             cursor: var(--cursor-zoom-in);
             display: block;
-            background-color: rgba(220, 200, 205, 0.2);
+            background-color: var(--media-placeholder-bg);
             background-image: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
             background-size: 200% 100%;
             animation: mediaShimmer 1.8s ease-in-out infinite;
@@ -591,7 +591,7 @@ button:disabled {
         }
 
         [data-theme='dark'] .card-img {
-            background-color: rgba(60, 45, 50, 0.4);
+            background-color: var(--media-placeholder-bg);
             background-image: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0) 100%);
         }
 
@@ -671,7 +671,7 @@ button:disabled {
         }
         @media (hover: hover) and (pointer: fine) {
             .moment-preview-item .remove-btn:hover {
-                background: rgba(225, 29, 72, 0.9);
+                background: rgba(var(--danger-rgb), 0.9);
                 transform: scale(1.1);
                 box-shadow: none;
             }
@@ -694,7 +694,7 @@ button:disabled {
             object-fit: cover;
             cursor: var(--cursor-zoom-in);
             box-shadow: 0 2px 6px rgba(0,0,0,0.08);
-            background-color: rgba(220, 200, 205, 0.2);
+            background-color: var(--media-placeholder-bg);
             background-image: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
             background-size: 200% 100%;
             animation: mediaShimmer 1.8s ease-in-out infinite;
@@ -704,7 +704,7 @@ button:disabled {
                 box-shadow 0.28s ease;
         }
         [data-theme='dark'] .moment-grid-item {
-            background-color: rgba(60, 45, 50, 0.4);
+            background-color: var(--media-placeholder-bg);
             background-image: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0) 100%);
         }
         .moment-grid-item.media-loaded {
@@ -729,7 +729,7 @@ button:disabled {
             overflow: hidden;
             cursor: var(--cursor-pointer);
             box-shadow: 0 2px 6px rgba(0,0,0,0.08);
-            background-color: rgba(40, 30, 35, 0.15);
+            background-color: rgba(15, 23, 42, 0.15);
             transition: transform 0.22s var(--ease-spring-snappy), box-shadow 0.2s ease;
         }
         .moment-grid-video-wrap::after {
@@ -740,7 +740,7 @@ button:disabled {
             pointer-events: none;
         }
         [data-theme='dark'] .moment-grid-video-wrap {
-            background-color: rgba(20, 15, 18, 0.6);
+            background-color: var(--video-frame-bg);
         }
         @media (hover: hover) and (pointer: fine) {
             .moment-grid-video-wrap:hover {
@@ -784,7 +784,7 @@ button:disabled {
             display: block;
             max-height: 360px;
             object-fit: contain;
-            background-color: rgba(220, 200, 205, 0.2);
+            background-color: var(--media-placeholder-bg);
             background-image: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
             background-size: 200% 100%;
             animation: mediaShimmer 1.8s ease-in-out infinite;
@@ -803,19 +803,19 @@ button:disabled {
             transform: scale(0.985);
         }
         [data-theme='dark'] .moment-single-image {
-            background-color: rgba(60, 45, 50, 0.4);
+            background-color: var(--media-placeholder-bg);
             background-image: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0) 100%);
         }
         video.moment-single-image {
             min-height: 180px;
-            background-color: #1a1518;
+            background-color: var(--video-frame-bg);
             background-image: none;
             animation: none;
             cursor: var(--cursor-pointer);
             box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
         }
         [data-theme='dark'] video.moment-single-image {
-            background-color: #100c0e;
+            background-color: var(--video-frame-bg);
         }
         /* 温和骨架占位：避免强制 width: 100%; aspect-ratio: 4/3; cover 导致加载完跳回 contain 的高度弹跳 */
         img.moment-single-image:not(.media-loaded) {
@@ -830,7 +830,7 @@ button:disabled {
         }
 
         .show-all-images-btn {
-            background: rgba(200, 155, 155, 0.1);
+            background: rgba(var(--primary-tint-rgb), 0.12);
             color: var(--primary);
             border: 1px dashed var(--primary-light);
             padding: 8px 12px;
@@ -852,7 +852,7 @@ button:disabled {
         }
         @media (hover: hover) and (pointer: fine) {
             .show-all-images-btn:hover {
-                background: rgba(200, 155, 155, 0.2);
+                background: rgba(var(--primary-tint-rgb), 0.22);
                 transform: translateY(-1px);
             }
         }
@@ -935,14 +935,14 @@ button:disabled {
         }
 
         .milestone-badge-timeline.star {
-            background: linear-gradient(135deg, #ff9a9e, #fecfef);
-            color: #b5737a;
-            box-shadow: 0 2px 6px rgba(255, 154, 158, 0.25);
+            background: var(--star-badge-bg);
+            color: var(--star-badge-text);
+            box-shadow: 0 2px 6px rgba(var(--primary-light-rgb), 0.25);
         }
 
         [data-theme='dark'] .milestone-badge-timeline.star {
-            background: linear-gradient(135deg, #7a3b4e, #5a2838);
-            color: #ffd1dc;
+            background: var(--star-badge-bg);
+            color: var(--star-badge-text);
             box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
         }
 
@@ -953,20 +953,20 @@ button:disabled {
             align-items: center;
             height: 22px;
             line-height: 1;
-            background: rgba(255, 107, 129, 0.1);
+            background: rgba(var(--primary-soft-rgb), 0.1);
             color: var(--primary);
             font-size: 0.74em;
             font-weight: 600;
             padding: 0 9px;
             border-radius: var(--radius-pill, 999px);
-            border: 1px solid rgba(255, 107, 129, 0.25);
+            border: 1px solid rgba(var(--primary-soft-rgb), 0.25);
             white-space: nowrap;
         }
 
         [data-theme='dark'] .milestone-days-badge {
-            background: rgba(255, 107, 129, 0.16);
-            border-color: rgba(255, 107, 129, 0.3);
-            color: #ff9fb2;
+            background: rgba(var(--primary-soft-rgb), 0.16);
+            border-color: rgba(var(--primary-soft-rgb), 0.3);
+            color: var(--primary-light);
         }
 
         /* ── 智能新动态浮动提示胶囊 ── */
@@ -982,7 +982,7 @@ button:disabled {
             font-size: 0.9em;
             font-weight: 700;
             color: var(--on-primary);
-            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            background: var(--brand-gradient);
             border-radius: 999px;
             border: 1.5px solid rgba(255, 255, 255, 0.85);
             box-shadow: 0 4px 18px var(--primary-glow);
@@ -1028,7 +1028,7 @@ button:disabled {
             padding: 18px 20px;
             border-radius: 24px;
             border: 1.5px solid rgba(245, 158, 11, 0.35);
-            background: linear-gradient(135deg, rgba(255, 251, 235, 0.95) 0%, rgba(255, 241, 242, 0.92) 55%, rgba(254, 243, 199, 0.88) 100%);
+            background: var(--on-this-day-gradient);
             box-shadow: 0 8px 26px rgba(245, 158, 11, 0.14), inset 0 1.5px 1px rgba(255, 255, 255, 0.9);
             color: var(--text);
             overflow: hidden;
@@ -1040,7 +1040,7 @@ button:disabled {
         [data-theme='dark'] .on-this-day-banner,
         [data-theme="dark"] .on-this-day-banner {
             border-color: rgba(251, 191, 36, 0.32);
-            background: linear-gradient(135deg, rgba(58, 38, 24, 0.88) 0%, rgba(52, 26, 46, 0.88) 60%, rgba(45, 28, 66, 0.92) 100%);
+            background: var(--on-this-day-gradient);
             box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.1);
             color: var(--text);
         }
@@ -1097,7 +1097,7 @@ button:disabled {
             letter-spacing: 0;
             padding: 10px 14px;
             border-radius: 16px;
-            background: rgba(255, 255, 255, 0.76);
+            background: var(--on-this-day-item-bg);
             border: 1px solid rgba(245, 158, 11, 0.22);
             box-shadow: 0 3px 10px rgba(245, 158, 11, 0.08);
             cursor: var(--cursor-pointer);
@@ -1106,7 +1106,7 @@ button:disabled {
 
         [data-theme='dark'] .on-this-day-item,
         [data-theme="dark"] .on-this-day-item {
-            background: rgba(30, 18, 45, 0.68);
+            background: var(--on-this-day-item-bg);
             border-color: rgba(251, 191, 36, 0.22);
             box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
         }
@@ -1114,12 +1114,12 @@ button:disabled {
         @media (hover: hover) and (pointer: fine) {
             .on-this-day-item:hover {
                 transform: translateY(-1px);
-                background: rgba(255, 255, 255, 0.94);
+                background: var(--on-this-day-item-hover);
                 box-shadow: 0 6px 16px rgba(245, 158, 11, 0.15);
             }
             [data-theme='dark'] .on-this-day-item:hover,
             [data-theme="dark"] .on-this-day-item:hover {
-                background: rgba(42, 25, 62, 0.85);
+                background: var(--on-this-day-item-hover);
             }
         }
 
@@ -1174,10 +1174,10 @@ button:disabled {
 
         /* ── [23] 盲盒「📸 生成拍立得纪念卡」轻奢按钮 (.btn-polaroid-share) ── */
         .btn-polaroid-share {
-            background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 50%, #fef3c7 100%);
+            background: var(--polaroid-btn-bg);
             color: var(--primary);
-            border: 1.5px solid rgba(244, 63, 94, 0.32);
-            box-shadow: 0 6px 18px rgba(244, 63, 94, 0.14), inset 0 1px 1px #ffffff;
+            border: 1.5px solid rgba(var(--primary-rgb), 0.32);
+            box-shadow: 0 6px 18px rgba(var(--primary-rgb), 0.14), inset 0 1px 1px var(--glass-highlight);
             font-weight: 700;
             letter-spacing: 0.5px;
             transition:
@@ -1190,26 +1190,26 @@ button:disabled {
 
         [data-theme='dark'] .btn-polaroid-share,
         [data-theme="dark"] .btn-polaroid-share {
-            background: linear-gradient(135deg, rgba(76, 29, 48, 0.78) 0%, rgba(62, 34, 58, 0.85) 100%);
-            color: #fda4af;
-            border-color: rgba(251, 113, 133, 0.4);
+            background: var(--polaroid-btn-bg);
+            color: var(--primary-light);
+            border-color: rgba(var(--primary-rgb), 0.4);
             box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.1);
         }
 
         @media (hover: hover) and (pointer: fine) {
             .btn-polaroid-share:hover {
-                background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%);
-                color: #ffffff;
+                background: var(--brand-gradient);
+                color: var(--on-primary);
                 border-color: transparent;
                 box-shadow: 0 10px 24px var(--primary-glow);
                 transform: translateY(-2px) scale(1.03);
             }
             [data-theme='dark'] .btn-polaroid-share:hover,
             [data-theme="dark"] .btn-polaroid-share:hover {
-                background: linear-gradient(135deg, #fb7185 0%, #e11d48 100%);
-                color: #ffffff;
+                background: var(--brand-gradient);
+                color: var(--on-primary);
                 border-color: transparent;
-                box-shadow: 0 10px 26px rgba(251, 113, 133, 0.38);
+                box-shadow: 0 10px 26px rgba(var(--primary-rgb), 0.38);
             }
         }
 
@@ -1224,7 +1224,7 @@ button:disabled {
             border-radius: 12px;
             overflow: hidden;
             cursor: var(--cursor-pointer);
-            background-color: #1a1518;
+            background-color: var(--video-frame-bg);
             box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
             aspect-ratio: 16 / 9;
             max-height: 380px;
@@ -1252,7 +1252,7 @@ button:disabled {
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            background: linear-gradient(135deg, #241c26 0%, #150f19 100%);
+            background: var(--video-surface-gradient);
             color: rgba(255, 255, 255, 0.75);
             gap: 6px;
         }
@@ -1285,14 +1285,14 @@ button:disabled {
             align-items: center;
             justify-content: center;
             box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
-            color: #d84572;
+            color: var(--primary);
             transition: transform 0.32s var(--ease-spring-snappy), background-color 0.2s ease, box-shadow 0.3s ease;
         }
         @media (hover: hover) and (pointer: fine) {
             .moment-single-video-card:hover .moment-single-video-play-btn {
                 transform: scale(1.14) translateZ(0);
                 background: #ffffff;
-                box-shadow: 0 8px 26px rgba(216, 69, 114, 0.45), 0 0 0 6px rgba(255, 255, 255, 0.28);
+                box-shadow: 0 8px 26px rgba(var(--primary-rgb), 0.45), 0 0 0 6px rgba(255, 255, 255, 0.28);
             }
         }
         .moment-single-video-card:active .moment-single-video-play-btn {
@@ -1325,16 +1325,16 @@ button:disabled {
             display: flex;
             align-items: center;
             justify-content: center;
-            background: linear-gradient(135deg, #2b1f2e 0%, #17111b 100%);
+            background: var(--video-surface-gradient);
             font-size: 26px;
         }
         [data-theme='dark'] .moment-single-video-card {
-            background-color: #120d15;
+            background-color: var(--video-frame-bg);
             box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
         }
         [data-theme='dark'] .moment-single-video-play-btn {
             background: rgba(255, 255, 255, 0.88);
-            color: #c93b66;
+            color: var(--primary-dark);
         }
 
         @media (prefers-reduced-motion: reduce) {

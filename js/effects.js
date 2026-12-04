@@ -315,11 +315,51 @@ const CEREMONY_BUTTERFLY_PALETTES = [
     }
 ];
 
+const CEREMONY_WINTER_BUTTERFLY_PALETTES = [
+    {
+        name: 'glacier-crystal',
+        glow: 'rgba(56, 189, 248, 0.55)',
+        upper: ['#f0f9ff', '#7dd3fc', '#0284c7'],
+        lower: ['#e0f2fe', '#38bdf8', '#0369a1'],
+        vein: 'rgba(255, 255, 255, 0.80)',
+        spark: '#bae6fd'
+    },
+    {
+        name: 'arctic-aurora',
+        glow: 'rgba(129, 140, 248, 0.55)',
+        upper: ['#eef2ff', '#a5b4fc', '#4f46e5'],
+        lower: ['#e0e7ff', '#818cf8', '#3730a3'],
+        vein: 'rgba(255, 255, 255, 0.78)',
+        spark: '#c7d2fe'
+    },
+    {
+        name: 'silver-frost',
+        glow: 'rgba(125, 211, 252, 0.55)',
+        upper: ['#ffffff', '#bae6fd', '#0ea5e9'],
+        lower: ['#f0f9ff', '#93c5fd', '#2563eb'],
+        vein: 'rgba(255, 255, 255, 0.86)',
+        spark: '#e0f2fe'
+    },
+    {
+        name: 'winter-starlight',
+        glow: 'rgba(251, 191, 36, 0.55)',
+        upper: ['#fffbeb', '#fde68a', '#f59e0b'],
+        lower: ['#fef3c7', '#7dd3fc', '#0284c7'],
+        vein: 'rgba(255, 255, 255, 0.82)',
+        spark: '#fef08a'
+    }
+];
+
+function getCurrentCeremonySeason() {
+    return document.documentElement.getAttribute('data-season') === 'winter' ? 'winter' : 'spring';
+}
+
 const ceremonyWingCache = new Map();
 
-function getCeremonyWingSprite(palette) {
-    if (ceremonyWingCache.has(palette.name)) {
-        return ceremonyWingCache.get(palette.name);
+function getCeremonyWingSprite(palette, season = getCurrentCeremonySeason()) {
+    const cacheKey = `${season}_${palette.name}`;
+    if (ceremonyWingCache.has(cacheKey)) {
+        return ceremonyWingCache.get(cacheKey);
     }
 
     // 预烘焙单侧左翼（右翼绘制时通过 scaleX(-1) 镜像复用），含柔和外光晕
@@ -415,7 +455,7 @@ function getCeremonyWingSprite(palette) {
     ctx.restore();
 
     const sprite = { canvas, width: W, height: H };
-    ceremonyWingCache.set(palette.name, sprite);
+    ceremonyWingCache.set(cacheKey, sprite);
     return sprite;
 }
 
@@ -568,10 +608,14 @@ function spawnCeremonyButterfly(options = {}) {
     const w = ceremonyState.width || window.innerWidth;
     const h = ceremonyState.height || window.innerHeight;
     const isMobile = w < 768;
-    const palette = CEREMONY_BUTTERFLY_PALETTES[
-        Math.floor(Math.random() * CEREMONY_BUTTERFLY_PALETTES.length)
+    const season = getCurrentCeremonySeason();
+    const activePalettes = season === 'winter'
+        ? CEREMONY_WINTER_BUTTERFLY_PALETTES
+        : CEREMONY_BUTTERFLY_PALETTES;
+    const palette = activePalettes[
+        Math.floor(Math.random() * activePalettes.length)
     ];
-    const wingSprite = getCeremonyWingSprite(palette);
+    const wingSprite = getCeremonyWingSprite(palette, season);
     const isHero = Boolean(options.isHero);
 
     const startX = options.startX !== undefined

@@ -116,12 +116,8 @@ body.is-scroll-locked {
     overflow: hidden;
     contain: strict;
     isolation: isolate;
-    background: linear-gradient(145deg var(--in-oklab), #fff4f8 0%, #fdeaf4 46%, #f6ebff 100%);
+    background: var(--bg-layer-gradient);
     pointer-events: none;
-}
-
-[data-theme='dark'] #bg-layer {
-    background: linear-gradient(145deg var(--in-oklab), #140c1d 0%, #1d102b 48%, #150b24 100%);
 }
 
 #bg-layer .aurora-orb {
@@ -133,98 +129,36 @@ body.is-scroll-locked {
     transition: opacity 0.8s ease;
 }
 
-/* 晨曦玫瑰主光团（左上） */
+/* 主氛围光团（左上） */
 #bg-layer .aurora-orb-1 {
     top: -18%;
     left: -14%;
     width: clamp(420px, 68vw, 820px);
     height: clamp(420px, 68vw, 820px);
-    background: radial-gradient(
-        circle,
-        rgba(255, 162, 194, 0.64) 0%,
-        rgba(255, 192, 216, 0.34) 36%,
-        rgba(255, 224, 236, 0.10) 62%,
-        transparent 75%
-    );
+    background: var(--aurora-orb-1);
 }
 
-/* 暮光熏衣紫光团（右上） */
+/* 辅助光团（右上） */
 #bg-layer .aurora-orb-2 {
     top: -8%;
     right: -18%;
     width: clamp(400px, 64vw, 780px);
     height: clamp(400px, 64vw, 780px);
-    background: radial-gradient(
-        circle,
-        rgba(216, 180, 254, 0.56) 0%,
-        rgba(232, 208, 255, 0.28) 38%,
-        rgba(244, 230, 255, 0.08) 64%,
-        transparent 76%
-    );
+    background: var(--aurora-orb-2);
 }
 
-/* 暖桃奶霜底光团（中下，双人同频在线时悄然渗入香槟金光辉） */
+/* 柔和底光团（中下，双人同频在线时悄然渗入香槟金光辉） */
 #bg-layer .aurora-orb-3 {
     bottom: -24%;
     left: 16%;
     width: clamp(460px, 74vw, 900px);
     height: clamp(460px, 74vw, 900px);
-    background: radial-gradient(
-        circle,
-        rgba(255, 196, 218, 0.58) 0%,
-        rgba(255, 220, 234, 0.28) 38%,
-        rgba(255, 238, 245, 0.08) 64%,
-        transparent 75%
-    );
-}
-
-[data-theme='dark'] #bg-layer .aurora-orb-1 {
-    background: radial-gradient(
-        circle,
-        rgba(244, 63, 94, 0.26) 0%,
-        rgba(219, 39, 119, 0.12) 38%,
-        rgba(190, 24, 93, 0.03) 62%,
-        transparent 75%
-    );
-}
-
-[data-theme='dark'] #bg-layer .aurora-orb-2 {
-    background: radial-gradient(
-        circle,
-        rgba(168, 85, 247, 0.28) 0%,
-        rgba(139, 92, 246, 0.13) 38%,
-        rgba(109, 40, 217, 0.03) 62%,
-        transparent 75%
-    );
-}
-
-[data-theme='dark'] #bg-layer .aurora-orb-3 {
-    background: radial-gradient(
-        circle,
-        rgba(236, 72, 153, 0.20) 0%,
-        rgba(192, 132, 252, 0.09) 40%,
-        transparent 74%
-    );
+    background: var(--aurora-orb-3);
 }
 
 /* 双人同频在线：暖香槟金光晕悄然流转 */
 [data-resonance='online'] #bg-layer .aurora-orb-3 {
-    background: radial-gradient(
-        circle,
-        rgba(253, 214, 138, 0.52) 0%,
-        rgba(255, 206, 220, 0.26) 38%,
-        rgba(255, 236, 214, 0.06) 64%,
-        transparent 76%
-    );
-}
-
-[data-theme='dark'][data-resonance='online'] #bg-layer .aurora-orb-3 {
-    background: radial-gradient(
-        circle,
-        rgba(251, 191, 36, 0.22) 0%,
-        rgba(244, 114, 182, 0.12) 40%,
-        transparent 75%
-    );
+    background: var(--aurora-orb-3-online);
 }
 
 /* 静态胶片颗粒质感叠层（消除大面积渐变色带，完全静止零性能开销） */
@@ -388,7 +322,7 @@ body.app-page-settled #sakura-canvas {
 }
 
 .btn-locked-login {
-    background: linear-gradient(135deg, var(--primary-light), var(--primary));
+    background: var(--brand-gradient);
     color: var(--on-primary);
     border: none;
     padding: 10px 26px;
@@ -488,7 +422,8 @@ textarea:disabled,
     cursor: var(--cursor-not-allowed) !important;
 }
 
-/* 全端展示：浮屏氛围动效档位设置项 */
+/* 全端展示：季节主题皮肤与浮屏氛围动效设置项 */
+.season-settings-subgroup,
 .ambient-settings-subgroup {
     display: block;
     margin-top: 14px;
@@ -496,6 +431,7 @@ textarea:disabled,
     border-top: 1px dashed var(--border);
 }
 
+.season-settings-subgroup .settings-sublabel,
 .ambient-settings-subgroup .settings-sublabel {
     font-weight: 600;
     font-size: 0.9rem;
@@ -503,6 +439,7 @@ textarea:disabled,
     margin-bottom: 10px;
 }
 
+.theme-options.season-options,
 .theme-options.ambient-options {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -510,6 +447,7 @@ textarea:disabled,
 }
 
 @media (max-width: 480px) {
+    .theme-options.season-options,
     .theme-options.ambient-options {
         grid-template-columns: 1fr;
         gap: 8px;

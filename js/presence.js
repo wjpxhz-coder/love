@@ -66,10 +66,11 @@ function getPartnerProfile() {
 
 function syncHomeSakuraAppearance() {
     const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    const season = document.documentElement.getAttribute('data-season') || 'spring';
     if (typeof window.syncAllAmbientEffects === 'function') {
-        window.syncAllAmbientEffects({ theme, bothOnline });
+        window.syncAllAmbientEffects({ theme, season, bothOnline });
     } else {
-        window.homeSakuraEffect?.setAppearance({ theme, bothOnline });
+        window.homeSakuraEffect?.setAppearance({ theme, season, bothOnline });
     }
 }
 

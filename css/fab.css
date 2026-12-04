@@ -85,7 +85,7 @@
     width: 58px;
     height: 58px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #fb7185, #f43f5e);
+    background: var(--brand-gradient);
     color: white;
     display: flex;
     align-items: center;
@@ -117,7 +117,7 @@
 .fab-container:has(.fab-menu.show) .fab-main,
 .fab-main[aria-expanded='true'] {
     transform: rotate(135deg) scale(1.04);
-    background: linear-gradient(135deg, #f43f5e, #e11d48);
+    background: var(--brand-gradient-deep);
 }
 
 .fab-main:active {
@@ -153,13 +153,13 @@
 .fab-item:active {
     transform: scale(0.92) !important;
 }
-/* 柔和晚霞暮光色相体系 */
-.fab-item-miss       { background: linear-gradient(135deg, #fb7185, #e11d48); } /* 一键想你：心动粉红 */
-.fab-item-topics     { background: linear-gradient(135deg, #fb7185, #e11d48); } /* 恋爱小本本：山茶粉红 */
-.fab-item-chat       { background: linear-gradient(135deg, #c084fc, #9333ea); } /* 感情助手聊天：静谧紫 */
-.fab-item-ai         { background: linear-gradient(135deg, #f472b6, #db2777); } /* 感情小助手：浪漫洋红 */
-.fab-item-filter     { background: linear-gradient(135deg, #818cf8, #6366f1); } /* 检索回忆：晨曦蓝紫 */
-.fab-item-milestones { background: linear-gradient(135deg, #fbbf24, #d97706); } /* 大事记：典雅金黄 */
+/* 随季节主题同步协调的功能悬浮色相体系 */
+.fab-item-miss       { background: var(--fab-miss-bg); }
+.fab-item-topics     { background: var(--fab-topics-bg); }
+.fab-item-chat       { background: var(--fab-chat-bg); }
+.fab-item-ai         { background: var(--fab-ai-bg); }
+.fab-item-filter     { background: var(--fab-filter-bg); }
+.fab-item-milestones { background: var(--fab-milestones-bg); }
 @keyframes pulseHW {
     0% { transform: scale(1); opacity: 0.85; }
     70% { transform: scale(1.4); opacity: 0; }

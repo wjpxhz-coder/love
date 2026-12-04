@@ -397,10 +397,11 @@ async function onLoginSuccess(username, isNewLogin) {
             const response = await fetch('./sw.js', { cache: 'no-store' });
             if (!response.ok) return;
             const source = await response.text();
-            const match = source.match(/const\s+CACHE_NAME\s*=\s*['"]([^'"]+)['"]/);
-            if (!match?.[1]) return;
-
-            const currentCacheVersion = match[1];
+            const literalMatch = source.match(/const\s+CACHE_NAME\s*=\s*['"]([^'"]+)['"]/);
+            const shellVerMatch = source.match(/const\s+APP_SHELL_VERSION\s*=\s*['"]([^'"]+)['"]/);
+            const currentCacheVersion = literalMatch?.[1]
+                || (shellVerMatch?.[1] ? `love-diary-v${shellVerMatch[1]}` : '');
+            if (!currentCacheVersion) return;
             const lastSeen = localStorage.getItem('last_seen_version');
             if (lastSeen && lastSeen !== currentCacheVersion && typeof showVersionModal === 'function') {
                 const normalized = currentCacheVersion.replace('love-diary-', '');
@@ -712,7 +713,14 @@ function startLoginCanvas() {
     const ctrl = ensureLoginAmbientController();
     if (!ctrl) return;
     const ambient = document.documentElement.getAttribute('data-ambient') || 'dream';
+    const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    const season = document.documentElement.getAttribute('data-season') || 'spring';
     ctrl.setAmbientMode(ambient);
+    ctrl.setAppearance({
+        theme,
+        season,
+        bothOnline: typeof bothOnline !== 'undefined' && Boolean(bothOnline)
+    });
     ctrl.setRouteActive(true);
 }
 

@@ -151,17 +151,17 @@
             }
         }
         .notification-item.unread {
-            background: rgba(212, 160, 168, 0.1);
+            background: rgba(var(--primary-rgb), 0.08);
         }
         .notification-item.ai-notification-item {
-            border-left: 3px solid rgba(255, 117, 140, 0.85);
-            background: linear-gradient(90deg, rgba(255, 126, 179, 0.06) 0%, transparent 100%);
+            border-left: 3px solid var(--primary);
+            background: linear-gradient(90deg, rgba(var(--primary-rgb), 0.06) 0%, transparent 100%);
         }
         .notification-item.ai-notification-item.unread {
-            background: linear-gradient(90deg, rgba(255, 126, 179, 0.15) 0%, rgba(212, 160, 168, 0.1) 100%);
+            background: linear-gradient(90deg, rgba(var(--primary-rgb), 0.14) 0%, rgba(var(--primary-rgb), 0.06) 100%);
         }
         .ai-notification-actor {
-            color: #ff5277;
+            color: var(--primary);
             font-weight: 700;
         }
         .mood-reminder-notification {
@@ -181,8 +181,8 @@
             text-overflow: ellipsis;
         }
         .notification-target {
-            background: rgba(164, 95, 107, 0.18) !important;
-            box-shadow: 0 0 0 3px rgba(164, 95, 107, 0.2);
+            background: rgba(var(--primary-rgb), 0.16) !important;
+            box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.22);
             transition: background-color 0.25s ease, box-shadow 0.25s ease;
         }
         .notification-empty {

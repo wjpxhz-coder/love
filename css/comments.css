@@ -42,7 +42,7 @@
 .comment-toggle-btn {
     font-family: 'Nunito', 'PingFang SC', system-ui, sans-serif;
     background: var(--primary-subtle);
-    border: 1px solid rgba(244, 63, 94, 0.12);
+    border: 1px solid var(--border-soft);
     color: var(--text-muted);
     min-height: 30px;
     padding: 0 12px;
@@ -69,28 +69,28 @@
 }
 .comment-toggle-btn[aria-expanded='true'] {
     color: var(--twilight);
-    background: rgba(192, 132, 252, 0.14);
-    border-color: rgba(192, 132, 252, 0.34);
+    background: rgba(var(--accent-rgb), 0.14);
+    border-color: rgba(var(--accent-rgb), 0.34);
 }
 [data-theme='dark'] .comment-toggle-btn {
     border-color: rgba(255, 255, 255, 0.1);
 }
 [data-theme='dark'] .comment-toggle-btn[aria-expanded='true'] {
-    color: #e9d5ff;
-    background: rgba(192, 132, 252, 0.22);
-    border-color: rgba(216, 180, 254, 0.42);
+    color: var(--twilight);
+    background: rgba(var(--accent-rgb), 0.22);
+    border-color: rgba(var(--accent-rgb), 0.42);
 }
 @media (hover: hover) and (pointer: fine) {
     .comment-toggle-btn:hover {
         color: var(--twilight);
-        background: rgba(192, 132, 252, 0.12);
-        border-color: rgba(192, 132, 252, 0.28);
+        background: rgba(var(--accent-rgb), 0.12);
+        border-color: rgba(var(--accent-rgb), 0.28);
         transform: translateY(-1px);
     }
     [data-theme='dark'] .comment-toggle-btn:hover {
-        color: #e9d5ff;
-        background: rgba(192, 132, 252, 0.18);
-        border-color: rgba(216, 180, 254, 0.36);
+        color: var(--twilight);
+        background: rgba(var(--accent-rgb), 0.18);
+        border-color: rgba(var(--accent-rgb), 0.36);
     }
 }
 .comment-toggle-btn::after { display: none !important; }
@@ -132,7 +132,7 @@
 
 .comment-section,
 .comments-section {
-    border-top: 1px solid rgba(220, 180, 190, 0.22);
+    border-top: 1px solid var(--divider-color);
     margin-top: 12px;
     padding-top: 14px;
     box-sizing: border-box;
@@ -185,14 +185,11 @@
     width: 5px;
     height: 5px;
     border-radius: 50%;
-    background: var(--primary-light, #fda4af);
+    background: var(--primary-light);
     animation: thinkingDot 1.25s infinite ease-in-out both;
 }
 .comment-loading-dots span:nth-child(1) { animation-delay: -0.28s; }
 .comment-loading-dots span:nth-child(2) { animation-delay: -0.14s; }
-[data-theme='dark'] .comment-loading-dots span {
-    background: #f9a8d4;
-}
 
 .comment-input-area {
     box-sizing: border-box;
@@ -233,7 +230,7 @@
 }
 
 .comment-bubble {
-    background: rgba(255, 248, 250, 0.96);
+    background: var(--bubble-bg);
     border-radius: 14px;
     padding: 9px 13px;
     font-size: 0.9em;
@@ -241,15 +238,15 @@
     color: var(--text);
     width: 100%;
     box-sizing: border-box;
-    border: 1px solid rgba(230, 195, 205, 0.45);
+    border: 1px solid var(--bubble-border);
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
     word-break: break-word;
     cursor: var(--cursor-text);
 }
 
 [data-theme='dark'] .comment-bubble {
-    background: rgba(45, 28, 66, 0.92);
-    border-color: rgba(255, 255, 255, 0.1);
+    background: var(--bubble-bg);
+    border-color: var(--bubble-border);
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
 }
 
@@ -279,8 +276,8 @@
 
 .comment-write-btn {
     font-family: 'Nunito', 'PingFang SC', system-ui, sans-serif;
-    background: rgba(255, 101, 132, 0.06);
-    border: 1px solid rgba(255, 101, 132, 0.18);
+    background: rgba(var(--primary-soft-rgb), 0.06);
+    border: 1px solid rgba(var(--primary-soft-rgb), 0.18);
     color: var(--text-muted);
     padding: 9px 18px;
     border-radius: 999px;
@@ -314,12 +311,12 @@
     .comment-write-btn:hover {
         border-color: var(--primary);
         color: var(--primary);
-        background: rgba(255, 101, 132, 0.1);
+        background: rgba(var(--primary-soft-rgb), 0.1);
         transform: translateY(-1px);
-        box-shadow: 0 2px 10px rgba(255, 101, 132, 0.12) !important;
+        box-shadow: 0 2px 10px rgba(var(--primary-soft-rgb), 0.12) !important;
     }
     [data-theme='dark'] .comment-write-btn:hover {
-        background: rgba(255, 143, 171, 0.15);
+        background: rgba(var(--primary-mid-rgb), 0.15);
         border-color: var(--primary-light);
         color: var(--primary-light);
     }
@@ -361,7 +358,7 @@
             font-size: 0.82em;
             letter-spacing: 0;
             border-radius: 20px;
-            box-shadow: 0 3px 12px rgba(181, 115, 122, 0.22);
+            box-shadow: 0 3px 12px rgba(var(--primary-rgb), 0.22);
         }
 
         .comment-empty {
@@ -395,7 +392,7 @@
             letter-spacing: 0;
         }
         @media (hover: hover) and (pointer: fine) {
-            .comment-cancel-btn:hover { background: rgba(200,155,155,0.08); transform: none; box-shadow: none; color: var(--text); }
+            .comment-cancel-btn:hover { background: rgba(var(--primary-tint-rgb), 0.12); transform: none; box-shadow: none; color: var(--text); }
         }
 
         /* ── 评论区微型胶囊互动组 (Micro-Pills) ── */
@@ -456,8 +453,8 @@
             color: var(--text-muted);
         }
         .comment-like-btn.liked {
-            color: #e74c6f;
-            background: rgba(231, 76, 111, 0.08);
+            color: var(--primary);
+            background: rgba(var(--primary-rgb), 0.1);
         }
         .comment-like-btn .like-heart {
             font-size: 1em;
@@ -494,9 +491,9 @@
             overflow: hidden;
             font-size: 0.85em;
             line-height: 1;
-            background: rgba(244, 63, 94, 0.12);
-            color: #be123c;
-            border: 1.5px solid rgba(244, 63, 94, 0.34);
+            background: rgba(var(--primary-rgb), 0.12);
+            color: var(--primary-dark);
+            border: 1.5px solid rgba(var(--primary-rgb), 0.34);
             box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
             flex-shrink: 0;
         }
@@ -562,13 +559,13 @@
             color: var(--text-muted);
         }
         [data-theme='dark'] .comment-like-btn.liked {
-            color: #ff8fab;
-            background: rgba(255, 143, 171, 0.15);
+            color: var(--primary-mid);
+            background: rgba(var(--primary-mid-rgb), 0.15);
         }
         [data-theme='dark'] .like-actor-badge {
-            background: rgba(255, 143, 171, 0.22);
-            color: #fda4af;
-            border-color: rgba(255, 143, 171, 0.48);
+            background: rgba(var(--primary-mid-rgb), 0.22);
+            color: var(--primary-light);
+            border-color: rgba(var(--primary-mid-rgb), 0.48);
         }
         [data-theme='dark'] .like-actor-badge.author-snake {
             background: rgba(255, 105, 140, 0.24);
@@ -583,18 +580,18 @@
 
         @media (hover: hover) and (pointer: fine) {
             .comment-like-btn:hover {
-                color: #e74c6f;
-                background: rgba(231, 76, 111, 0.08);
+                color: var(--primary);
+                background: rgba(var(--primary-rgb), 0.1);
                 transform: none;
                 box-shadow: none !important;
             }
             .comment-like-btn.has-likers:not(.liked):hover {
-                background: rgba(231, 76, 111, 0.1);
-                color: #e74c6f;
+                background: rgba(var(--primary-rgb), 0.12);
+                color: var(--primary);
             }
             .comment-reply-btn:hover {
                 color: var(--primary);
-                background: rgba(255, 101, 132, 0.08);
+                background: rgba(var(--primary-soft-rgb), 0.08);
                 transform: none;
                 box-shadow: none !important;
             }
@@ -606,8 +603,8 @@
             }
             [data-theme='dark'] .comment-like-btn:hover,
             [data-theme='dark'] .comment-reply-btn:hover {
-                color: #ff8fab;
-                background: rgba(255, 143, 171, 0.15);
+                color: var(--primary-mid);
+                background: rgba(var(--primary-mid-rgb), 0.15);
             }
             [data-theme='dark'] .comment-recall-btn:hover {
                 color: #f87171;
@@ -622,7 +619,7 @@
             flex-direction: column;
             gap: 8px;
             padding: 10px 0 2px;
-            border-top: 1px solid rgba(220, 180, 190, 0.22);
+            border-top: 1px solid var(--divider-color);
             margin-top: 12px;
         }
         [data-theme='dark'] .moment-actions-bar,
@@ -641,7 +638,7 @@
         .moment-star-btn {
             font-family: 'Nunito', 'PingFang SC', system-ui, sans-serif;
             background: var(--primary-subtle);
-            border: 1px solid rgba(244, 63, 94, 0.12);
+            border: 1px solid var(--border-soft);
             color: var(--text-muted);
             min-height: 30px;
             padding: 0 12px;
@@ -686,7 +683,7 @@
             opacity: 0;
         }
         .moment-like-btn.is-just-liked::before {
-            background: radial-gradient(circle, rgba(244, 63, 94, 0.45) 0%, rgba(244, 63, 94, 0) 70%);
+            background: radial-gradient(circle, rgba(var(--primary-rgb), 0.45) 0%, rgba(var(--primary-rgb), 0) 70%);
             animation: touchRipple 0.48s var(--ios-ease-decel) both;
         }
         .moment-star-btn.is-just-starred::before {
@@ -696,8 +693,8 @@
 
         .moment-like-btn.liked {
             color: var(--primary);
-            background: rgba(244, 63, 94, 0.16);
-            border-color: rgba(244, 63, 94, 0.35);
+            background: rgba(var(--primary-rgb), 0.16);
+            border-color: rgba(var(--primary-rgb), 0.35);
             font-weight: 600;
         }
         .moment-like-btn .ml-heart {
@@ -744,8 +741,8 @@
             color: var(--text-muted);
         }
         [data-theme='dark'] .moment-like-btn.liked {
-            background: rgba(251, 113, 133, 0.25);
-            border-color: rgba(251, 113, 133, 0.45);
+            background: rgba(var(--primary-rgb), 0.25);
+            border-color: rgba(var(--primary-rgb), 0.45);
             color: var(--primary);
         }
         [data-theme='dark'] .moment-star-btn.starred {
@@ -756,11 +753,11 @@
 
         @media (hover: hover) and (pointer: fine) {
             .moment-like-btn:hover {
-                background: rgba(244, 63, 94, 0.12);
-                border-color: rgba(244, 63, 94, 0.25);
+                background: rgba(var(--primary-rgb), 0.12);
+                border-color: rgba(var(--primary-rgb), 0.25);
                 color: var(--primary);
                 transform: translateY(-2px) scale(1.02);
-                box-shadow: 0 4px 12px rgba(244, 63, 94, 0.15) !important;
+                box-shadow: 0 4px 12px rgba(var(--primary-rgb), 0.15) !important;
             }
             .moment-star-btn:hover {
                 background: rgba(245, 158, 11, 0.12);
@@ -770,8 +767,8 @@
                 box-shadow: 0 4px 12px rgba(245, 158, 11, 0.15) !important;
             }
             [data-theme='dark'] .moment-like-btn:hover {
-                background: rgba(251, 113, 133, 0.2);
-                border-color: rgba(251, 113, 133, 0.35);
+                background: rgba(var(--primary-rgb), 0.2);
+                border-color: rgba(var(--primary-rgb), 0.35);
                 color: var(--primary);
             }
             [data-theme='dark'] .moment-star-btn:hover {
@@ -811,7 +808,7 @@
         .comment-img-upload-btn {
             font-family: 'Nunito', 'PingFang SC', system-ui, sans-serif;
             background: none;
-            border: 1px dashed rgba(200,155,155,0.4);
+            border: 1px dashed rgba(var(--primary-tint-rgb), 0.48);
             color: var(--text-muted);
             min-height: 32px;
             padding: 0 12px;
@@ -836,7 +833,7 @@
             .comment-img-upload-btn:hover {
                 border-color: var(--primary-light);
                 color: var(--primary);
-                background: rgba(200,155,155,0.05);
+                background: rgba(var(--primary-tint-rgb), 0.08);
                 transform: none;
                 box-shadow: none;
             }
@@ -883,14 +880,14 @@
             margin-top: 6px;
             display: block;
             cursor: var(--cursor-zoom-in);
-            background-color: rgba(220, 200, 205, 0.2);
+            background-color: var(--media-placeholder-bg);
             background-image: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
             background-size: 200% 100%;
             animation: mediaShimmer 1.8s ease-in-out infinite;
             transition: opacity 0.35s var(--ios-ease-decel);
         }
         [data-theme='dark'] .comment-bubble img {
-            background-color: rgba(60, 45, 50, 0.4);
+            background-color: var(--media-placeholder-bg);
             background-image: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0) 100%);
         }
         .comment-bubble img.media-loaded {
@@ -903,22 +900,22 @@
 
         /* ── 感情助手专属评论样式 ── */
         .comment-item--ai {
-            background: linear-gradient(135deg, rgba(255, 240, 245, 0.45) 0%, rgba(255, 230, 240, 0.25) 100%);
+            background: var(--ai-card-bg);
             border-radius: 12px;
             padding: 8px 10px;
             margin: 6px 0;
-            border: 1px solid rgba(255, 182, 193, 0.3);
+            border: 1px solid var(--ai-card-border);
             transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
         [data-theme='dark'] .comment-item--ai {
-            background: linear-gradient(135deg, rgba(65, 35, 48, 0.35) 0%, rgba(50, 30, 42, 0.2) 100%);
-            border-color: rgba(255, 105, 180, 0.2);
+            background: var(--ai-card-bg);
+            border-color: var(--ai-card-border);
         }
 
         .author-badge.author-ai {
-            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
-            color: #fff;
+            background: var(--brand-gradient-vivid);
+            color: var(--on-primary);
             padding: 2px 8px;
             border-radius: 12px;
             font-size: 0.78em;
@@ -926,21 +923,22 @@
             display: inline-flex;
             align-items: center;
             gap: 3px;
-            box-shadow: 0 2px 6px rgba(255, 117, 140, 0.35);
+            box-shadow: 0 2px 6px rgba(var(--primary-soft-rgb), 0.35);
         }
 
         .comment-bubble--ai {
-            background: rgba(255, 255, 255, 0.9) !important;
-            border: 1px solid rgba(255, 182, 193, 0.5) !important;
-            box-shadow: 0 2px 10px rgba(255, 117, 140, 0.08);
+            background: var(--ai-bubble-bg) !important;
+            border: 1px solid var(--ai-bubble-border) !important;
+            color: var(--ai-bubble-text);
+            box-shadow: 0 2px 10px rgba(var(--primary-soft-rgb), 0.08);
             position: relative;
             line-height: 1.6;
         }
 
         [data-theme='dark'] .comment-bubble--ai {
-            background: rgba(45, 30, 38, 0.85) !important;
-            border-color: rgba(255, 105, 180, 0.25) !important;
-            color: #fce4ec;
+            background: var(--ai-bubble-bg) !important;
+            border-color: var(--ai-bubble-border) !important;
+            color: var(--ai-bubble-text);
         }
 
         /* ── 评论回复引用气泡 ── */
@@ -962,17 +960,17 @@
         }
         [data-theme='dark'] .comment-reply-quote {
             background: rgba(255, 255, 255, 0.06);
-            border-left-color: rgba(255, 138, 163, 0.6);
+            border-left-color: rgba(var(--primary-mid-rgb), 0.6);
         }
         @media (hover: hover) and (pointer: fine) {
             .comment-reply-quote:hover {
-                background: rgba(255, 101, 132, 0.08);
+                background: rgba(var(--primary-soft-rgb), 0.08);
                 border-left-color: var(--primary);
                 color: var(--text);
             }
             [data-theme='dark'] .comment-reply-quote:hover {
-                background: rgba(255, 105, 180, 0.12);
-                border-left-color: #ff758c;
+                background: rgba(var(--primary-rgb), 0.12);
+                border-left-color: var(--primary);
             }
         }
         .reply-quote-author {
@@ -992,7 +990,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            background: rgba(255, 101, 132, 0.08);
+            background: rgba(var(--primary-soft-rgb), 0.08);
             border: 1px dashed var(--primary-light);
             border-radius: 10px;
             padding: 6px 10px;
@@ -1002,8 +1000,8 @@
             animation: replyBannerFadeIn 0.2s ease-out;
         }
         [data-theme='dark'] .comment-reply-banner {
-            background: rgba(255, 105, 180, 0.1);
-            border-color: rgba(255, 105, 180, 0.3);
+            background: rgba(var(--primary-rgb), 0.1);
+            border-color: rgba(var(--primary-rgb), 0.3);
         }
         @keyframes replyBannerFadeIn {
             from { opacity: 0; transform: translateY(-4px); }
@@ -1062,8 +1060,8 @@
             animation: commentHighlightPulse 2s ease-out;
         }
         @keyframes commentHighlightPulse {
-            0% { background-color: rgba(255, 101, 132, 0.25); border-radius: 12px; }
-            50% { background-color: rgba(255, 101, 132, 0.15); border-radius: 12px; }
+            0% { background-color: rgba(var(--primary-soft-rgb), 0.25); border-radius: 12px; }
+            50% { background-color: rgba(var(--primary-soft-rgb), 0.15); border-radius: 12px; }
             100% { background-color: transparent; }
         }
 
@@ -1075,16 +1073,16 @@
             padding: 8px 12px;
             margin: 6px 0;
             border-radius: 12px;
-            background: linear-gradient(135deg, rgba(255, 240, 245, 0.45) 0%, rgba(255, 230, 240, 0.25) 100%);
-            border: 1px dashed rgba(255, 182, 193, 0.6);
+            background: var(--ai-thinking-bg);
+            border: 1px dashed var(--ai-bubble-border);
             color: var(--primary);
             font-size: 0.82em;
             animation: replyBannerFadeIn 0.3s ease-out;
         }
         [data-theme='dark'] .comment-ai-thinking {
-            background: linear-gradient(135deg, rgba(65, 35, 48, 0.35) 0%, rgba(50, 30, 42, 0.2) 100%);
-            border-color: rgba(255, 105, 180, 0.4);
-            color: #ff80ab;
+            background: var(--ai-thinking-bg);
+            border-color: var(--ai-bubble-border);
+            color: var(--primary-mid);
         }
         .comment-ai-thinking-dots {
             display: inline-flex;
@@ -1099,7 +1097,7 @@
             animation: thinkingDot 1.4s infinite ease-in-out both;
         }
         [data-theme='dark'] .comment-ai-thinking-dots span {
-            background-color: #ff80ab;
+            background-color: var(--primary-mid);
         }
         .comment-ai-thinking-dots span:nth-child(1) { animation-delay: -0.32s; }
         .comment-ai-thinking-dots span:nth-child(2) { animation-delay: -0.16s; }

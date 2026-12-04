@@ -323,7 +323,7 @@ function initLightboxZoomHandlers() {
                 img.style.transform = `translate3d(${dismissDragDx.toFixed(1)}px, ${dismissDragDy.toFixed(1)}px, 0) scale(${dragScale.toFixed(3)})`;
                 if (lightbox) {
                     lightbox.style.transition = 'none';
-                    lightbox.style.backgroundColor = `rgba(14, 10, 13, ${(0.95 * (1 - progress * 0.72)).toFixed(3)})`;
+                    lightbox.style.backgroundColor = `rgba(10, 12, 16, ${(0.95 * (1 - progress * 0.72)).toFixed(3)})`;
                 }
                 setLightboxChromeOpacity(Math.max(0, 1 - progress * 1.8).toFixed(3), false);
             } else if (isSwipeActive && hasGallery) {
@@ -659,7 +659,7 @@ function initLightboxVideoGestureHandlers() {
             activeMedia.style.transition = 'none';
             activeMedia.style.transform = `translate3d(${vDismissDx.toFixed(1)}px, ${vDismissDy.toFixed(1)}px, 0) scale(${dragScale.toFixed(3)})`;
             lightbox.style.transition = 'none';
-            lightbox.style.backgroundColor = `rgba(14, 10, 13, ${(0.95 * (1 - progress * 0.72)).toFixed(3)})`;
+            lightbox.style.backgroundColor = `rgba(10, 12, 16, ${(0.95 * (1 - progress * 0.72)).toFixed(3)})`;
             setLightboxChromeOpacity(Math.max(0, 1 - progress * 1.8).toFixed(3), false);
         } else if (vSwipeActive && hasGallery) {
             if (e.cancelable) e.preventDefault();

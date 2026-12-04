@@ -22,6 +22,11 @@ function enterSettingsPage() {
     if (typeof updateSettingsThemeButtons === 'function') {
         updateSettingsThemeButtons(currentTheme);
     }
+    if (typeof updateSettingsSeasonButtons === 'function') {
+        const rawSeasonPref = document.documentElement.getAttribute('data-season-pref')
+            || (typeof getStoredSeasonPreference === 'function' ? getStoredSeasonPreference() : 'auto');
+        updateSettingsSeasonButtons(rawSeasonPref);
+    }
     if (typeof updateSettingsAmbientButtons === 'function') {
         const rawAmbient = document.documentElement.getAttribute('data-ambient');
         const currentAmbient = typeof normalizeAmbientMode === 'function'

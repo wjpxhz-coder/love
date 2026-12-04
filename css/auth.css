@@ -76,7 +76,7 @@
             align-items: center;
             justify-content: center;
             overflow: hidden;
-            box-shadow: 0 2px 12px rgba(181,115,122,0.3);
+            box-shadow: 0 2px 12px var(--shadow-strong-color);
             transition:
                 transform 0.24s var(--ease-spring-snappy),
                 box-shadow 0.24s ease,
@@ -87,7 +87,7 @@
         @media (hover: hover) and (pointer: fine) {
             .user-avatar-btn:hover {
                 transform: scale(1.08);
-                box-shadow: 0 4px 20px rgba(181,115,122,0.5);
+                box-shadow: 0 4px 20px rgba(var(--primary-rgb), 0.38);
             }
         }
         .user-avatar-btn:active {
@@ -157,7 +157,7 @@
         }
         @media (hover: hover) and (pointer: fine) {
             .user-dropdown-item:hover {
-                background: rgba(212,160,168,0.12);
+                background: rgba(var(--primary-tint-rgb), 0.14);
                 color: var(--primary);
             }
         }
@@ -210,7 +210,7 @@
         .login-bg {
             position: absolute;
             inset: 0;
-            background: radial-gradient(ellipse at 30% 40%, rgba(255,182,193,0.7) 0%, rgba(255,105,135,0.5) 40%, rgba(180,50,100,0.6) 100%);
+            background: var(--login-radial-bg);
         }
         .login-canvas {
             position: absolute;
@@ -229,13 +229,13 @@
         .login-box {
             position: relative;
             z-index: 10;
-            background: rgba(255,245,250,0.18);
-            border: 1px solid rgba(255,200,210,0.5);
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid var(--login-input-border);
             border-radius: 28px;
             padding: 44px 36px 36px;
             width: 88%;
             max-width: 360px;
-            box-shadow: 0 0 60px rgba(255,80,120,0.35), 0 20px 50px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.35);
+            box-shadow: 0 0 60px rgba(var(--primary-rgb), 0.35), 0 20px 50px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.35);
             transform: translateY(24px) scale(0.95);
             transition:
                 transform 0.24s var(--ios-ease-nav, cubic-bezier(0.25,0.8,0.25,1)),
@@ -261,7 +261,7 @@
             transform: translateX(-50%);
             width: 120px; height: 120px;
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(255,120,160,0.9) 0%, rgba(255,60,100,0.7) 40%, transparent 70%);
+            background: var(--login-halo-bg);
             filter: blur(20px);
             animation: haloPulse 3s ease-in-out infinite;
             pointer-events: none;
@@ -275,22 +275,22 @@
             margin-bottom: 10px;
             display: block;
             animation: heartbeat 1.6s ease-in-out infinite;
-            filter: drop-shadow(0 0 12px rgba(255,80,120,0.8));
+            filter: drop-shadow(0 0 12px rgba(var(--primary-rgb), 0.8));
         }
         .login-title {
             font-family: 'ZCOOL KuaiLe', cursive;
             font-size: 1.6em;
             letter-spacing: 3px;
             margin-bottom: 4px;
-            background: linear-gradient(135deg, #fff5f8, #ffe0ea, #ffc0d4);
+            background: var(--login-title-gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            filter: drop-shadow(0 0 8px rgba(255,100,140,0.5));
+            filter: drop-shadow(0 0 8px rgba(var(--primary-mid-rgb), 0.5));
         }
         .login-subtitle {
             font-size: 0.82em;
-            color: rgba(255,220,230,0.85);
+            color: var(--login-text-soft);
             letter-spacing: 2px;
             margin-bottom: 28px;
         }
@@ -301,7 +301,7 @@
         .login-field label {
             display: block;
             font-size: 0.78em;
-            color: rgba(255,220,235,0.9);
+            color: var(--login-text-soft);
             letter-spacing: 1px;
             margin-bottom: 6px;
             text-align: left;
@@ -310,7 +310,7 @@
             width: 100%;
             padding: 12px 16px;
             background: rgba(255,255,255,0.15);
-            border: 1px solid rgba(255,200,215,0.5);
+            border: 1px solid var(--login-input-border);
             border-radius: 14px;
             font-size: 1em;
             font-family: 'Nunito','PingFang SC',system-ui,sans-serif;
@@ -323,12 +323,13 @@
                 color 0.24s ease;
         }
         .login-input::placeholder {
-            color: rgba(255,200,215,0.6);
+            color: var(--login-text-soft);
+            opacity: 0.7;
         }
         .login-input:focus {
             background: rgba(255,255,255,0.22);
-            border-color: rgba(255,180,200,0.9);
-            box-shadow: 0 0 0 3px rgba(255,120,160,0.25);
+            border-color: rgba(var(--primary-light-rgb), 0.9);
+            box-shadow: 0 0 0 3px rgba(var(--primary-mid-rgb), 0.25);
         }
         .login-pw-wrap {
             position: relative;
@@ -343,7 +344,7 @@
             transform: translateY(-50%);
             background: none;
             border: none;
-            color: rgba(255,200,220,0.8);
+            color: var(--login-text-soft);
             cursor: var(--cursor-pointer);
             font-size: 1em;
             padding: 0;
@@ -363,7 +364,7 @@
         .login-pw-eye::after { display: none; }
         .login-error {
             font-size: 0.82em;
-            color: #ffb0c0;
+            color: #fecaca;
             min-height: 20px;
             text-align: center;
             margin-bottom: 6px;
@@ -380,7 +381,7 @@
         .login-btn {
             width: 100%;
             padding: 14px;
-            background: linear-gradient(135deg, #ff6b8a, #e84393, #c2185b);
+            background: var(--login-btn-bg);
             border: none;
             border-radius: 50px;
             color: #fff;
@@ -388,7 +389,7 @@
             font-size: 1.1em;
             letter-spacing: 4px;
             cursor: var(--cursor-pointer);
-            box-shadow: 0 6px 24px rgba(232,67,147,0.55), 0 0 20px rgba(255,80,130,0.3);
+            box-shadow: 0 6px 24px var(--login-btn-shadow), 0 0 20px rgba(var(--primary-rgb), 0.3);
             transition:
                 transform 0.24s var(--ease-spring-gentle),
                 box-shadow 0.24s ease,
@@ -400,7 +401,7 @@
         @media (hover: hover) and (pointer: fine) {
             .login-btn:not(:disabled):hover {
                 transform: translateY(-2px);
-                box-shadow: 0 10px 30px rgba(232,67,147,0.7);
+                box-shadow: 0 10px 30px var(--login-btn-shadow);
             }
             .login-btn:hover::after {
                 transform: rotate(25deg) translateX(100%);
@@ -423,8 +424,8 @@
             top: 16px;
             right: 16px;
             background: rgba(255,255,255,0.15);
-            border: 1px solid rgba(255,200,215,0.4);
-            color: rgba(255,220,235,0.9);
+            border: 1px solid var(--login-input-border);
+            color: var(--login-text-soft);
             width: 36px; height: 36px;
             border-radius: 50%;
             font-size: 0.9em;

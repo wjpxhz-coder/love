@@ -33,10 +33,10 @@
 }
 
 .toast-item {
-    background: rgba(255, 255, 255, 0.90);
+    background: var(--toast-bg);
     backdrop-filter: blur(16px) saturate(160%);
     -webkit-backdrop-filter: blur(16px) saturate(160%);
-    color: var(--primary);
+    color: var(--toast-text);
     padding: 11px 22px;
     border-radius: 24px;
     box-shadow: var(--shadow-hover), inset 0 1.5px 1px var(--glass-highlight);
@@ -47,7 +47,7 @@
     transform: translate3d(0, -12px, 0) scale(0.92);
     transition: opacity 0.28s ease,
                 transform 0.42s var(--ease-spring-snappy);
-    border: 1.5px solid var(--border);
+    border: 1.5px solid var(--toast-border);
     max-width: min(90vw, 420px);
     text-align: center;
     line-height: 1.45;
@@ -68,9 +68,9 @@
 }
 
 [data-theme='dark'] .toast-item {
-    background: rgba(38, 22, 54, 0.90);
-    color: #ff8fab;
-    border-color: rgba(255, 143, 171, 0.3);
+    background: var(--toast-bg);
+    color: var(--toast-text);
+    border-color: var(--toast-border);
 }
 
 /* ── 同频共振 UI ── */
@@ -123,7 +123,7 @@
     flex-shrink: 0;
     white-space: nowrap;
     animation: none;
-    filter: drop-shadow(0 2px 8px rgba(255, 101, 132, 0.35));
+    filter: drop-shadow(0 2px 8px rgba(var(--primary-rgb), 0.35));
     line-height: 1;
     user-select: none;
 }
@@ -267,7 +267,7 @@
     border: 1px solid var(--border);
 }
 [data-theme='dark'] .blind-box-text {
-    background: rgba(45, 28, 66, 0.75);
+    background: var(--surface-subtle);
 }
 .blind-box-meta {
     font-size: 0.8em;
@@ -297,7 +297,7 @@
     display: inline-flex;
     padding: 8px 18px;
     border: 1.5px dashed var(--primary-light);
-    background: rgba(255, 101, 132, 0.08);
+    background: rgba(var(--primary-rgb), 0.08);
     color: var(--primary);
     box-shadow: none;
     border-radius: 20px;
@@ -307,7 +307,7 @@
 }
 @media (hover: hover) and (pointer: fine) {
     .blind-box-back button:hover {
-        background: rgba(255, 101, 132, 0.16);
+        background: rgba(var(--primary-rgb), 0.16);
         transform: translateY(-2px);
     }
 }
@@ -422,7 +422,7 @@ button::after {
         opacity: 0;
         background: radial-gradient(
             180px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-            var(--card-spotlight, rgba(244, 63, 94, 0.14)) 0%,
+            var(--card-spotlight) 0%,
             transparent 72%
         );
         transition: opacity 0.28s ease;
@@ -570,24 +570,10 @@ button::after {
     height: 36vh;
     pointer-events: none;
     z-index: 1;
-    background: radial-gradient(
-        ellipse 80% 100% at 50% 100%,
-        rgba(244, 114, 182, 0.24) 0%,
-        rgba(251, 191, 36, 0.14) 38%,
-        transparent 74%
-    );
+    background: var(--ceremony-glow);
     opacity: 0;
     transform: translate3d(0, 12%, 0) scaleY(0.9);
     animation: ceremonyHorizonPulse 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-[data-theme='dark'] .ceremony-horizon-glow {
-    background: radial-gradient(
-        ellipse 80% 100% at 50% 100%,
-        rgba(251, 113, 133, 0.28) 0%,
-        rgba(192, 132, 252, 0.18) 42%,
-        transparent 75%
-    );
 }
 
 @keyframes ceremonyHorizonPulse {
