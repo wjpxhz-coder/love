@@ -38,7 +38,7 @@
     color: var(--primary);
     font-weight: 600;
     text-shadow: 0 0 0.35px currentColor;
-    background: rgba(255, 101, 132, 0.12);
+    background: rgba(var(--primary-soft-rgb), 0.12);
     border-bottom: none;
 }
 
@@ -142,7 +142,7 @@
             .ai-refresh-btn:hover:not(:disabled) {
                 color: var(--primary);
                 border-color: var(--primary-light);
-                background: rgba(212, 160, 168, 0.1);
+                background: rgba(var(--primary-tint-rgb), 0.1);
                 transform: none;
                 box-shadow: none;
             }
@@ -183,7 +183,7 @@
             max-height: 600px;
             display: flex;
             flex-direction: column;
-            box-shadow: 0 20px 50px rgba(181, 115, 122, 0.22);
+            box-shadow: var(--strong-shadow);
             border: 1px solid var(--border);
             transform: translateY(16px) scale(0.97);
             transition:
@@ -288,7 +288,7 @@
         }
         .chat-msg.user {
             align-self: flex-end;
-            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            background: var(--brand-gradient);
             color: var(--on-primary);
             border-bottom-right-radius: 4px;
         }
@@ -310,8 +310,8 @@
             color: var(--primary);
             font-style: normal;
             font-weight: 500;
-            border-color: rgba(244, 63, 94, 0.28);
-            background: linear-gradient(135deg, var(--surface-subtle), rgba(244, 63, 94, 0.07));
+            border-color: rgba(var(--primary-rgb), 0.28);
+            background: linear-gradient(135deg, var(--surface-subtle), rgba(var(--primary-rgb), 0.07));
             animation: aiTypingBreath 1.6s ease-in-out infinite;
             will-change: opacity, transform;
         }
@@ -351,7 +351,7 @@
         
         .ai-chat-input:focus {
             border-color: var(--primary-light);
-            box-shadow: 0 0 0 3px rgba(212, 160, 168, 0.15);
+            box-shadow: 0 0 0 3px rgba(var(--primary-tint-rgb), 0.15);
         }
         .ai-chat-send-btn {
             width: 40px; height: 40px;
@@ -416,7 +416,7 @@
             .ai-diary-load-more:hover:not(:disabled) {
                 border-color: var(--primary-light);
                 color: var(--primary);
-                background: rgba(212, 160, 168, 0.1);
+                background: rgba(var(--primary-tint-rgb), 0.1);
                 transform: none;
                 box-shadow: none;
             }
@@ -510,7 +510,7 @@
         }
         @media (hover: hover) and (pointer: fine) {
             .ai-attachment-remove:hover:not(:disabled) {
-                background: rgba(181, 89, 103, 0.92);
+                background: rgba(var(--danger-rgb), 0.92);
                 transform: none;
                 box-shadow: none;
             }
@@ -614,13 +614,13 @@
         .ai-diary-image-option.selected {
             border-color: var(--primary);
             transform: none;
-            box-shadow: 0 0 0 2px rgba(212, 160, 168, 0.16);
+            box-shadow: 0 0 0 2px rgba(var(--primary-tint-rgb), 0.16);
         }
         @media (hover: hover) and (pointer: fine) {
             .ai-diary-image-option:hover:not(:disabled) {
                 border-color: var(--primary);
                 transform: none;
-                box-shadow: 0 0 0 2px rgba(212, 160, 168, 0.16);
+                box-shadow: 0 0 0 2px rgba(var(--primary-tint-rgb), 0.16);
             }
         }
         .ai-diary-image-option:disabled {
@@ -675,7 +675,6 @@
             padding: 30px 10px;
             line-height: 1.8;
         }
-        .fab-item-chat { background: linear-gradient(135deg, #b8d4f0, #8ab0d8); }
 
         @media (max-width: 520px) {
             .ai-chat-dialog {
@@ -749,7 +748,7 @@
 @media (hover: hover) and (pointer: fine) {
     .ai-tabs-bar .ai-tab:hover {
         color: var(--primary);
-        background: rgba(255, 101, 132, 0.08);
+        background: rgba(var(--primary-soft-rgb), 0.08);
         transform: none;
         box-shadow: none;
     }
@@ -758,8 +757,8 @@
     color: var(--primary);
     font-weight: 600;
     text-shadow: 0 0 0.35px currentColor;
-    background: rgba(255, 101, 132, 0.14);
-    border-color: rgba(255, 101, 132, 0.22);
+    background: rgba(var(--primary-soft-rgb), 0.14);
+    border-color: rgba(var(--primary-soft-rgb), 0.22);
 }
 .ai-feature-panel {
     display: flex;
@@ -798,15 +797,15 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: linear-gradient(135deg, #f472b6, #db2777);
-    color: #fff;
+    background: var(--ai-accent-gradient);
+    color: var(--on-primary);
     border: none;
     border-radius: 24px;
     padding: 9px 22px;
     font-size: 0.92em;
     font-weight: 600;
     cursor: var(--cursor-pointer);
-    box-shadow: 0 4px 14px rgba(219, 39, 119, 0.25);
+    box-shadow: 0 4px 14px var(--ai-accent-shadow);
     transition:
         transform 0.25s var(--ease-spring-snappy),
         box-shadow 0.25s ease,
@@ -815,7 +814,7 @@
 @media (hover: hover) and (pointer: fine) {
     .ai-discuss-btn:hover {
         transform: translateY(-2px) scale(1.02);
-        box-shadow: 0 6px 18px rgba(219, 39, 119, 0.35);
+        box-shadow: 0 6px 18px var(--ai-accent-shadow);
     }
 }
 .ai-discuss-btn:active {

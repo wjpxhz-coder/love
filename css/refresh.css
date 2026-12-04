@@ -133,8 +133,8 @@ body.app-page-active .status-bar-shield {
     .notification-bell,
     .login-trigger-btn
 ) {
-    background: rgba(244, 63, 94, 0.04);
-    border-color: rgba(244, 63, 94, 0.12);
+    background: rgba(var(--primary-rgb), 0.05);
+    border-color: rgba(var(--primary-rgb), 0.14);
 }
 
 [data-theme='dark'] .app-utility-bar :is(
@@ -313,7 +313,7 @@ body.app-page-settled .app-utility-bar {
 .site-header h1 {
     margin: 0;
     font-family: 'ZCOOL KuaiLe', cursive;
-    background: linear-gradient(135deg, #ff4070 0%, #ff7597 35%, var(--gold) 75%, #ff4070 100%);
+    background: var(--title-gradient-shimmer);
     background-size: 200% auto;
     -webkit-background-clip: text;
     background-clip: text;
@@ -322,7 +322,7 @@ body.app-page-settled .app-utility-bar {
     letter-spacing: 0.04em;
     line-height: 1.15;
     white-space: nowrap;
-    filter: drop-shadow(0 4px 16px rgba(255, 64, 112, 0.3));
+    filter: drop-shadow(0 4px 16px var(--primary-glow));
     animation: titleAppear 1.2s cubic-bezier(0.4, 0, 0.2, 1) both, shimmerText 6s ease-in-out 1.2s 2;
 }
 
@@ -386,9 +386,9 @@ body.app-page-settled .app-utility-bar {
 
 .timer-card,
 .anniv-card {
-    border: 1.5px solid rgba(255, 185, 205, 0.55);
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.97) 0%, rgba(255, 242, 248, 0.94) 100%);
-    box-shadow: 0 8px 24px rgba(255, 105, 140, 0.14), inset 0 2px 1px #ffffff;
+    border: 1.5px solid rgba(var(--primary-light-rgb), 0.55);
+    background: var(--card-bg-gradient);
+    box-shadow: 0 8px 24px rgba(var(--primary-soft-rgb), 0.14), inset 0 2px 1px var(--glass-highlight);
     transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease, border-color 0.25s ease;
 }
 
@@ -409,8 +409,8 @@ body.app-page-settled .app-utility-bar {
 
 .timer-card:hover {
     transform: translateY(-4px) scale(1.04);
-    box-shadow: 0 14px 34px rgba(255, 77, 121, 0.25), inset 0 2px 1px #ffffff;
-    border-color: rgba(255, 160, 184, 0.9);
+    box-shadow: 0 14px 34px rgba(var(--primary-rgb), 0.24), inset 0 2px 1px var(--glass-highlight);
+    border-color: rgba(var(--primary-light-rgb), 0.9);
 }
 
 .timer-card::before {
@@ -449,18 +449,18 @@ body.app-page-settled .app-utility-bar {
 
 .anniv-card:hover {
     transform: translateY(-4px) scale(1.04);
-    box-shadow: 0 14px 34px rgba(255, 77, 121, 0.25), inset 0 2px 1px #ffffff;
-    border-color: rgba(255, 160, 184, 0.9);
+    box-shadow: 0 14px 34px rgba(var(--primary-rgb), 0.24), inset 0 2px 1px var(--glass-highlight);
+    border-color: rgba(var(--primary-light-rgb), 0.9);
 }
 
 .anniv-card.today {
     border-color: var(--gold);
-    background: linear-gradient(135deg, rgba(255, 246, 235, 0.96), rgba(255, 240, 246, 0.96));
-    box-shadow: 0 8px 30px rgba(245, 175, 95, 0.35), inset 0 2px 1px #ffffff;
+    background: var(--today-card-gradient);
+    box-shadow: 0 8px 30px rgba(245, 175, 95, 0.35), inset 0 2px 1px var(--glass-highlight);
 }
 
 [data-theme='dark'] .anniv-card.today {
-    background: linear-gradient(135deg, rgba(58, 38, 78, 0.9), rgba(68, 28, 64, 0.9));
+    background: var(--today-card-gradient);
     box-shadow: 0 8px 30px rgba(255, 209, 102, 0.3), inset 0 1.5px 1px rgba(255, 255, 255, 0.15);
 }
 
@@ -468,7 +468,7 @@ body.app-page-settled .app-utility-bar {
     margin-bottom: 6px;
     font-size: 1.55rem;
     display: inline-block;
-    filter: drop-shadow(0 2px 8px rgba(255, 105, 140, 0.3));
+    filter: drop-shadow(0 2px 8px rgba(var(--primary-soft-rgb), 0.3));
     transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
@@ -489,15 +489,15 @@ body.app-page-settled .app-utility-bar {
     font-family: 'ZCOOL KuaiLe', cursive;
     font-size: 1.7rem;
     color: var(--primary);
-    filter: drop-shadow(0 2px 4px rgba(255, 77, 121, 0.18));
+    filter: drop-shadow(0 2px 4px rgba(var(--primary-rgb), 0.18));
 }
 
 .home-auth-skeleton {
     min-height: 176px;
     padding: clamp(24px, 4vw, 38px);
-    border: 2px solid rgba(255, 255, 255, 0.9);
+    border: 2px solid var(--glass-border);
     border-radius: 28px;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 242, 248, 0.92));
+    background: var(--card-bg-gradient);
     box-shadow: var(--soft-shadow);
     display: grid;
     grid-template-columns: minmax(180px, 0.6fr) 1fr;
@@ -510,7 +510,7 @@ body.app-page-settled .app-utility-bar {
     display: block;
     overflow: hidden;
     border-radius: 12px;
-    background: rgba(255, 215, 225, 0.45);
+    background: rgba(var(--primary-light-rgb), 0.32);
 }
 
 .skeleton-line {
@@ -557,10 +557,10 @@ body.app-page-settled .app-utility-bar {
 .mood-section,
 .timeline-section {
     margin: 0;
-    border: 2px solid rgba(255, 255, 255, 0.95);
+    border: 2px solid var(--glass-border);
     border-radius: 30px;
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 242, 248, 0.93) 100%);
-    box-shadow: 0 18px 48px rgba(255, 105, 140, 0.16), inset 0 2px 4px #ffffff;
+    background: var(--section-bg-gradient);
+    box-shadow: 0 18px 48px rgba(var(--primary-soft-rgb), 0.16), inset 0 2px 4px var(--glass-highlight);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
 }
@@ -573,8 +573,8 @@ body.app-page-settled .app-utility-bar {
 
 [data-theme='dark'] .mood-section,
 [data-theme='dark'] .timeline-section {
-    border-color: rgba(255, 143, 171, 0.3);
-    background: linear-gradient(145deg, rgba(42, 26, 60, 0.95) 0%, rgba(32, 18, 48, 0.95) 100%);
+    border-color: rgba(var(--primary-mid-rgb), 0.3);
+    background: var(--section-bg-gradient);
     box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45), inset 0 1.5px 1px rgba(255, 255, 255, 0.1);
 }
 
@@ -600,7 +600,7 @@ body.app-page-settled .app-utility-bar {
     font-size: 1.45rem;
     font-weight: normal;
     letter-spacing: 2px;
-    filter: drop-shadow(0 2px 6px rgba(255, 77, 121, 0.2));
+    filter: drop-shadow(0 2px 6px var(--primary-glow));
 }
 
 .mood-today-btn,
@@ -608,7 +608,7 @@ body.app-page-settled .app-utility-bar {
 .mood-month-picker select {
     border: 1.5px solid var(--border);
     color: var(--primary);
-    background-color: rgba(255, 255, 255, 0.85);
+    background-color: var(--surface);
     border-radius: 16px;
     transition: transform 0.24s var(--ease-spring-snappy), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -618,7 +618,7 @@ body.app-page-settled .app-utility-bar {
     -webkit-appearance: none;
     -moz-appearance: none;
     padding: 6px 24px 6px 12px;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23ff5277' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-image: var(--mood-select-arrow);
     background-repeat: no-repeat;
     background-position: right 8px center;
     background-size: 11px;
@@ -626,7 +626,7 @@ body.app-page-settled .app-utility-bar {
 
 [data-theme='dark'] .mood-month-picker select {
     background-color: var(--surface);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23ff85a2' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-image: var(--mood-select-arrow);
 }
 
 .mood-today-btn {
@@ -639,7 +639,7 @@ body.app-page-settled .app-utility-bar {
 
 .mood-today-btn:hover {
     transform: translateY(-2px) scale(1.05);
-    background: #fff;
+    background: var(--surface-elevated);
     border-color: var(--primary);
     box-shadow: 0 6px 16px var(--shadow);
 }
@@ -650,13 +650,13 @@ body.app-page-settled .app-utility-bar {
 
 .mood-month-nav:hover {
     transform: scale(1.1);
-    background: #fff;
+    background: var(--surface-elevated);
     border-color: var(--primary);
 }
 
 .mood-calendar-day {
-    border: 1px solid rgba(255, 185, 205, 0.3);
-    background: rgba(255, 242, 246, 0.6);
+    border: 1px solid rgba(var(--primary-light-rgb), 0.32);
+    background: var(--mood-day-bg);
     border-radius: 14px;
     transition:
         transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
@@ -669,14 +669,14 @@ body.app-page-settled .app-utility-bar {
 
 .mood-calendar-day:hover {
     transform: translateY(-3px) scale(1.05);
-    background: rgba(255, 220, 232, 0.8);
+    background: var(--mood-day-hover-bg);
     border-color: var(--primary);
     box-shadow: 0 6px 16px var(--shadow);
 }
 
 .mood-calendar-day.has-entries {
-    border-color: rgba(255, 105, 140, 0.4);
-    background: rgba(255, 230, 240, 0.85);
+    border-color: rgba(var(--primary-soft-rgb), 0.4);
+    background: var(--mood-day-has-bg);
 }
 
 .mood-checkin-row {
@@ -689,7 +689,7 @@ body.app-page-settled .app-utility-bar {
     min-height: 44px;
     padding: 10px 22px;
     border-radius: 24px;
-    background: linear-gradient(135deg, var(--primary-light), var(--primary));
+    background: var(--brand-gradient);
     color: var(--on-primary);
     font-weight: 700;
     box-shadow: 0 6px 20px var(--primary-glow);
@@ -728,7 +728,7 @@ body.app-page-settled .app-utility-bar {
     border: 1.5px solid var(--border);
     border-radius: 20px;
     color: var(--primary);
-    background: rgba(255, 255, 255, 0.85);
+    background: var(--surface);
     box-shadow: 0 2px 8px var(--shadow);
     font-weight: 700;
     transition: transform 0.25s var(--ease-spring-snappy), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.22s ease;
@@ -736,7 +736,7 @@ body.app-page-settled .app-utility-bar {
 
 .timeline-filter-button:hover {
     color: #fff;
-    background: linear-gradient(135deg, var(--primary-light), var(--primary));
+    background: var(--brand-gradient);
     border-color: transparent;
     transform: translateY(-2px) scale(1.05);
     box-shadow: 0 6px 18px var(--primary-glow);
@@ -755,18 +755,18 @@ body.app-page-settled .app-utility-bar {
 .moment-card {
     margin-bottom: 18px;
     padding: 20px;
-    border: 1.5px solid rgba(255, 185, 205, 0.55);
+    border: 1.5px solid rgba(var(--primary-light-rgb), 0.55);
     border-radius: var(--jelly-radius-md, 22px);
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.97) 0%, rgba(255, 242, 248, 0.94) 100%);
-    box-shadow: 0 8px 24px rgba(255, 105, 140, 0.12), inset 0 2px 1px #ffffff;
+    background: var(--card-bg-gradient);
+    box-shadow: 0 8px 24px rgba(var(--primary-soft-rgb), 0.12), inset 0 2px 1px var(--glass-highlight);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
     transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease, border-color 0.25s ease;
 }
 
 [data-theme='dark'] .moment-card {
-    border-color: rgba(255, 143, 171, 0.28);
-    background: linear-gradient(180deg, rgba(46, 28, 66, 0.96) 0%, rgba(36, 20, 52, 0.96) 100%);
+    border-color: rgba(var(--primary-mid-rgb), 0.28);
+    background: var(--card-bg-gradient);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), inset 0 1.5px 1px rgba(255, 255, 255, 0.1);
 }
 
@@ -775,8 +775,8 @@ body.app-page-settled .app-utility-bar {
 }
 
 .moment-card.visible:hover {
-    border-color: rgba(255, 143, 171, 0.85);
-    box-shadow: 0 14px 36px rgba(255, 77, 121, 0.22);
+    border-color: rgba(var(--primary-mid-rgb), 0.85);
+    box-shadow: 0 14px 36px rgba(var(--primary-rgb), 0.22);
     transform: translateY(-4px) scale(1.01);
 }
 
@@ -784,7 +784,7 @@ body.app-page-settled .app-utility-bar {
     border-style: solid;
     border-color: var(--primary-light);
     border-radius: 16px;
-    background: rgba(255, 240, 246, 0.85);
+    background: var(--surface-subtle);
 }
 
 .empty-state {
@@ -800,7 +800,7 @@ body.app-page-settled .app-utility-bar {
 .app-page {
     --app-page-content-max: 820px;
     background:
-        radial-gradient(circle at 10% 0, rgba(181, 82, 107, 0.08), transparent 28rem),
+        radial-gradient(circle at 10% 0, rgba(var(--primary-rgb), 0.08), transparent 28rem),
         var(--bg);
 }
 
@@ -813,7 +813,7 @@ body.app-page-settled .app-utility-bar {
     background: var(--surface-elevated);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
-    box-shadow: 0 3px 14px rgba(68, 38, 43, 0.06);
+    box-shadow: 0 3px 14px var(--shadow);
 }
 
 .app-page-back {
@@ -876,7 +876,7 @@ body.app-page-settled .app-utility-bar {
     border-color: var(--border);
     border-radius: 12px;
     background: var(--field-bg);
-    box-shadow: inset 0 1px 1px rgba(68, 38, 43, 0.04);
+    box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.04);
 }
 
 .app-page .modal-input:focus,
@@ -884,7 +884,7 @@ body.app-page-settled .app-utility-bar {
 .app-page .filter-keyword:focus,
 .app-page .edit-input:focus {
     border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(143, 63, 82, 0.12);
+    box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.14);
 }
 
 .mood-note-input {
@@ -909,10 +909,7 @@ body.app-page-settled .app-utility-bar {
 
 /* 登录页梦幻浪漫氛围 */
 #login-overlay.app-page {
-    background:
-        radial-gradient(circle at 16% 12%, rgba(255, 185, 210, 0.45), transparent 28rem),
-        radial-gradient(circle at 84% 82%, rgba(240, 195, 255, 0.4), transparent 28rem),
-        linear-gradient(145deg, #ff758c 0%, #ff7eb3 50%, #7f53ac 100%);
+    background: var(--login-overlay-bg);
 }
 
 #login-overlay.app-page .login-bg {
@@ -920,29 +917,29 @@ body.app-page-settled .app-utility-bar {
 }
 
 #login-overlay.app-page .login-box {
-    border: 2px solid rgba(255, 255, 255, 0.95);
+    border: 2px solid var(--glass-border);
     border-radius: 32px;
     color: var(--text);
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 240, 246, 0.92) 100%);
-    box-shadow: 0 24px 68px rgba(255, 94, 131, 0.32), inset 0 2px 4px #ffffff;
+    background: var(--card-bg-gradient);
+    box-shadow: 0 24px 68px rgba(var(--primary-rgb), 0.32), inset 0 2px 4px var(--glass-highlight);
     backdrop-filter: blur(20px);
 }
 
 [data-theme='dark'] #login-overlay.app-page .login-box {
-    border-color: rgba(255, 143, 171, 0.35);
-    background: linear-gradient(135deg, rgba(42, 26, 60, 0.95) 0%, rgba(32, 18, 48, 0.95) 100%);
+    border-color: rgba(var(--primary-mid-rgb), 0.35);
+    background: var(--card-bg-gradient);
     box-shadow: 0 24px 68px rgba(0, 0, 0, 0.55), inset 0 1.5px 1px rgba(255, 255, 255, 0.12);
 }
 
 #login-overlay.app-page .login-title {
     font-family: 'ZCOOL KuaiLe', cursive;
-    background: linear-gradient(135deg, #ff4070 0%, #ff7597 40%, var(--gold) 75%, #ff4070 100%);
+    background: var(--title-gradient-shimmer);
     background-size: 200% auto;
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
     font-size: 2.2rem;
-    filter: drop-shadow(0 2px 8px rgba(255, 64, 112, 0.25));
+    filter: drop-shadow(0 2px 8px var(--primary-glow));
 }
 
 #login-overlay.app-page .login-subtitle,
@@ -955,7 +952,7 @@ body.app-page-settled .app-utility-bar {
     border: 1.5px solid var(--border);
     border-radius: 16px;
     color: var(--text);
-    background: rgba(255, 255, 255, 0.9);
+    background: var(--field-bg);
     padding: 12px 16px;
     font-size: 0.95rem;
     transition: border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
@@ -963,27 +960,48 @@ body.app-page-settled .app-utility-bar {
 
 #login-overlay.app-page .login-input:focus {
     border-color: var(--primary);
-    background: #ffffff;
+    background: var(--field-bg);
     box-shadow: 0 0 0 3.5px var(--primary-glow);
+}
+
+#login-overlay.app-page .login-input::placeholder {
+    color: var(--text-muted);
+    opacity: 0.78;
+}
+
+#login-overlay.app-page .login-pw-eye {
+    color: var(--text-muted);
 }
 
 #login-overlay.app-page .login-pw-eye:hover {
     color: var(--primary);
 }
 
+#login-overlay.app-page .login-close-btn {
+    color: var(--text-muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+}
+
+#login-overlay.app-page .login-close-btn:hover {
+    color: var(--primary);
+    border-color: var(--primary-light);
+    background: var(--surface-subtle);
+}
+
 #login-overlay.app-page .login-error {
-    color: #ff3366;
+    color: var(--danger);
     font-weight: 600;
 }
 
 [data-theme='dark'] #login-overlay.app-page .login-error {
-    color: #ff8fab;
+    color: var(--danger-light);
 }
 
 #login-overlay.app-page .login-btn {
     border-radius: 20px;
     color: var(--on-primary);
-    background: linear-gradient(135deg, var(--primary-light), var(--primary));
+    background: var(--brand-gradient);
     box-shadow: 0 8px 24px var(--primary-glow);
     font-weight: 700;
     font-size: 1rem;
@@ -1043,23 +1061,23 @@ body.app-page-settled .app-utility-bar {
     height: 90px;
     border: 2px dashed var(--primary-light);
     border-radius: 18px;
-    background: rgba(255, 240, 246, 0.6);
+    background: var(--surface-subtle);
     transition: transform 0.24s var(--ease-spring-snappy), background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .moment-image-add-btn:hover {
-    background: rgba(255, 220, 235, 0.8);
+    background: var(--surface-hover);
     transform: scale(1.06);
     border-color: var(--primary);
 }
 
 [data-theme='dark'] .moment-image-add-btn {
-    background: rgba(45, 28, 66, 0.65);
-    border-color: rgba(251, 113, 133, 0.38);
+    background: var(--surface-subtle);
+    border-color: rgba(var(--primary-rgb), 0.38);
 }
 
 [data-theme='dark'] .moment-image-add-btn:hover {
-    background: rgba(76, 29, 48, 0.78);
+    background: var(--surface-hover);
     border-color: var(--primary);
 }
 
@@ -1084,24 +1102,24 @@ body.app-page-settled .app-utility-bar {
     border: 1.5px solid var(--primary-light);
     border-radius: 18px;
     color: var(--primary);
-    background: rgba(255, 240, 246, 0.7);
+    background: var(--surface-subtle);
     box-shadow: none;
     font-weight: 700;
 }
 
 .moment-audio-button:hover {
-    background: rgba(255, 225, 238, 0.9);
+    background: var(--surface-hover);
     border-color: var(--primary);
 }
 
 [data-theme='dark'] .moment-audio-button {
-    background: rgba(45, 28, 66, 0.72);
-    border-color: rgba(251, 113, 133, 0.38);
+    background: var(--surface-subtle);
+    border-color: rgba(var(--primary-rgb), 0.38);
     color: var(--primary-light);
 }
 
 [data-theme='dark'] .moment-audio-button:hover {
-    background: rgba(76, 29, 48, 0.85);
+    background: var(--surface-hover);
     border-color: var(--primary);
     color: #ffffff;
 }
@@ -1126,7 +1144,7 @@ body.app-page-settled .app-utility-bar {
     padding: 0;
     border: 1.5px solid var(--border);
     border-radius: 14px;
-    color: #ff3366;
+    color: var(--danger);
     background: var(--surface);
     box-shadow: none;
 }
@@ -1174,14 +1192,14 @@ body.app-page-settled .app-utility-bar {
     .mood-emoji-btn:hover {
         transform: scale(1.18);
         border-color: var(--primary);
-        background: rgba(255, 230, 240, 0.8);
+        background: var(--mood-emoji-hover-bg);
         box-shadow: 0 6px 16px var(--shadow);
     }
 }
 
 .mood-emoji-btn.selected {
     border-color: var(--primary);
-    background: rgba(255, 105, 140, 0.2);
+    background: rgba(var(--primary-soft-rgb), 0.2);
     box-shadow: 0 6px 20px var(--shadow);
     transform: scale(1.22);
 }
@@ -1278,7 +1296,7 @@ body.app-page-settled .app-utility-bar {
     border-color: var(--primary-light);
     border-radius: 20px;
     color: var(--primary);
-    background: rgba(255, 240, 246, 0.8);
+    background: var(--surface-subtle);
     font-weight: 700;
 }
 
@@ -1343,9 +1361,9 @@ body.app-page-settled .app-utility-bar {
 }
 
 .theme-opt-btn.active {
-    border-color: var(--primary);
-    color: var(--primary);
-    background: var(--surface-subtle);
+    border-color: var(--theme-opt-active-border);
+    color: var(--theme-opt-active-text);
+    background: var(--theme-opt-active-bg);
 }
 
 .btn-settings-action {
@@ -1394,7 +1412,7 @@ body.app-page-settled .app-utility-bar {
 }
 
 .milestone-badge-top.star {
-    color: #431a28;
+    color: var(--star-badge-text);
 }
 
 /* 个人主页与编辑页 */
@@ -1402,7 +1420,7 @@ body.app-page-settled .app-utility-bar {
 .edit-profile-page.app-page,
 [data-theme='dark'] .profile-page.app-page {
     background:
-        radial-gradient(circle at 50% -10%, rgba(181, 82, 107, 0.16), transparent 28rem),
+        radial-gradient(circle at 50% -10%, rgba(var(--primary-rgb), 0.14), transparent 28rem),
         var(--bg);
 }
 
@@ -1411,7 +1429,7 @@ body.app-page-settled .app-utility-bar {
     min-height: calc(70px + env(safe-area-inset-top));
     border-bottom: 1px solid var(--border);
     background: var(--surface-elevated);
-    box-shadow: 0 3px 14px rgba(68, 38, 43, 0.06);
+    box-shadow: 0 3px 14px var(--shadow);
 }
 
 .profile-back-btn,
@@ -1549,7 +1567,7 @@ body.app-page-settled .app-utility-bar {
     border: 1px solid rgba(255, 255, 255, 0.35);
     border-radius: 13px;
     color: #ffffff;
-    background: rgba(20, 15, 17, 0.72);
+    background: rgba(10, 12, 16, 0.72);
     box-shadow: none;
     font-size: 1.7rem;
     line-height: 1;
@@ -1570,7 +1588,7 @@ body.app-page-settled .app-utility-bar {
     border: 1px solid rgba(255, 255, 255, 0.35);
     border-radius: 50%;
     color: #ffffff;
-    background: rgba(20, 15, 17, 0.72);
+    background: rgba(10, 12, 16, 0.72);
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
     font-size: 2rem;
     line-height: 1;
@@ -1581,7 +1599,7 @@ body.app-page-settled .app-utility-bar {
 }
 
 .lightbox-nav-btn:hover {
-    background: rgba(255, 107, 129, 0.85);
+    background: rgba(var(--primary-soft-rgb), 0.85);
     transform: translateY(-50%) scale(1.08);
 }
 
@@ -1603,7 +1621,7 @@ body.app-page-settled .app-utility-bar {
     left: 50%;
     transform: translateX(-50%);
     z-index: 3;
-    background: rgba(20, 15, 17, 0.72);
+    background: rgba(10, 12, 16, 0.72);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     border: 1px solid rgba(255, 255, 255, 0.25);
@@ -1623,12 +1641,12 @@ body.app-page-settled .app-utility-bar {
         width: 40px;
         height: 40px;
         font-size: 1.6rem;
-        background: rgba(20, 15, 17, 0.55);
+        background: rgba(10, 12, 16, 0.55);
     }
 }
 
 #lightbox {
-    background: rgba(14, 10, 13, 0.95);
+    background: rgba(10, 12, 16, 0.95);
     transition:
         opacity 260ms var(--ios-ease-nav),
         visibility 0s linear 260ms;
@@ -1654,10 +1672,10 @@ body.app-page-settled .app-utility-bar {
     bottom: calc(24px + env(safe-area-inset-bottom, 0px));
     left: 50%;
     transform: translateX(-50%);
-    background: rgba(30, 20, 25, 0.88);
+    background: var(--lightbox-fallback-bg);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 182, 193, 0.35);
+    border: 1px solid rgba(var(--primary-light-rgb), 0.35);
     border-radius: 16px;
     padding: 14px 20px;
     color: #fff;
@@ -1672,7 +1690,7 @@ body.app-page-settled .app-utility-bar {
     font-size: 0.9rem;
     line-height: 1.4;
     margin-bottom: 10px;
-    color: #ffd6de;
+    color: var(--lightbox-fallback-text);
 }
 .lightbox-fallback-actions {
     display: flex;
@@ -1689,9 +1707,9 @@ body.app-page-settled .app-utility-bar {
     font-size: 0.85rem;
     font-weight: 500;
     text-decoration: none;
-    background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+    background: var(--brand-gradient-vivid);
     color: #fff;
-    box-shadow: 0 2px 8px rgba(255, 117, 140, 0.4);
+    box-shadow: 0 2px 8px rgba(var(--primary-rgb), 0.4);
     transition: transform 0.15s ease, opacity 0.15s ease;
 }
 .lightbox-fallback-btn:hover {
@@ -1701,7 +1719,7 @@ body.app-page-settled .app-utility-bar {
 }
 .lightbox-fallback-btn.secondary {
     background: rgba(255, 255, 255, 0.15);
-    color: #ffd6de;
+    color: var(--lightbox-fallback-text);
     box-shadow: none;
     border: 1px solid rgba(255, 255, 255, 0.25);
 }

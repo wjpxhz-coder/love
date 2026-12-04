@@ -2,7 +2,7 @@
 #lightbox {
     position: fixed;
     inset: 0;
-    background: rgba(14, 10, 13, 0.95);
+    background: rgba(10, 12, 16, 0.95);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -73,7 +73,7 @@ dialog.native-dialog[open] {
 }
 
 dialog.native-dialog::backdrop {
-    background: rgba(255, 230, 240, 0);
+    background: transparent;
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     opacity: 0;
@@ -86,12 +86,12 @@ dialog.native-dialog::backdrop {
 }
 
 dialog.native-dialog[open]::backdrop {
-    background: rgba(255, 230, 240, 0.45);
+    background: var(--backdrop-scrim);
     opacity: 1;
 }
 
 [data-theme='dark'] dialog.native-dialog[open]::backdrop {
-    background: rgba(20, 10, 28, 0.65);
+    background: var(--backdrop-scrim);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
 }
@@ -101,8 +101,9 @@ dialog.native-dialog[open]::backdrop {
         backdrop-filter: blur(6px);
         -webkit-backdrop-filter: blur(6px);
     }
-    dialog.native-dialog[open]::backdrop {
-        background: rgba(255, 225, 235, 0.55);
+    dialog.native-dialog[open]::backdrop,
+    [data-theme='dark'] dialog.native-dialog[open]::backdrop {
+        background: var(--backdrop-scrim-mobile);
     }
 }
 
@@ -113,7 +114,7 @@ dialog.native-dialog[open]::backdrop {
     }
     dialog.native-dialog[open]::backdrop {
         opacity: 0;
-        background: rgba(255, 230, 240, 0);
+        background: transparent;
     }
 }
 
@@ -182,7 +183,7 @@ dialog.native-dialog[open]::backdrop {
 
         .modal-input:focus {
             border-color: var(--primary-light);
-            box-shadow: 0 0 0 3px rgba(212, 160, 168, 0.15);
+            box-shadow: 0 0 0 3px rgba(var(--primary-tint-rgb), 0.18);
         }
 
         textarea.modal-input,
@@ -211,7 +212,7 @@ dialog.native-dialog[open]::backdrop {
         }
 
         .btn-cancel:hover {
-            background: rgba(200,155,155,0.08);
+            background: rgba(var(--primary-tint-rgb), 0.1);
             box-shadow: none;
             transform: none;
             color: var(--text);
@@ -286,7 +287,7 @@ dialog.native-dialog[open]::backdrop {
             display: none;
             font-size: 0.8em;
             color: var(--primary);
-            background: rgba(212, 160, 168, 0.15);
+            background: rgba(var(--primary-tint-rgb), 0.15);
             padding: 8px 14px;
             border-radius: 20px;
             margin-bottom: 18px;
@@ -300,7 +301,7 @@ dialog.native-dialog[open]::backdrop {
             box-shadow: none;
         }
         .filter-active-indicator:hover {
-            background: rgba(212, 160, 168, 0.25);
+            background: rgba(var(--primary-tint-rgb), 0.25);
         }
         .filter-active-indicator.show { display: block; }
 
@@ -312,17 +313,17 @@ dialog.native-dialog[open]::backdrop {
 
         .modal-box.version-modal-box {
             position: relative;
-            background: rgba(255, 252, 252, 0.94);
-            border: 2px solid rgba(255, 180, 190, 0.4);
-            box-shadow: 0 20px 60px rgba(212, 107, 122, 0.25);
+            background: var(--modal-surface-bg);
+            border: 2px solid var(--modal-surface-border);
+            box-shadow: 0 20px 60px var(--shadow-strong-color);
             max-width: 360px;
             padding: 40px 28px 30px;
             overflow: visible;
         }
 
         [data-theme='dark'] .modal-box.version-modal-box {
-            background: var(--surface-elevated);
-            border-color: var(--border);
+            background: var(--modal-surface-bg);
+            border-color: var(--modal-surface-border);
             box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
         }
 
@@ -334,14 +335,14 @@ dialog.native-dialog[open]::backdrop {
             left: 50%;
             transform: translateX(-50%);
             background: var(--bg);
-            border: 2px solid rgba(255, 180, 190, 0.4);
+            border: 2px solid var(--modal-surface-border);
             width: 54px;
             height: 54px;
             display: flex;
             align-items: center;
             justify-content: center;
             border-radius: 50%;
-            box-shadow: 0 4px 15px rgba(212, 107, 122, 0.15);
+            box-shadow: 0 4px 15px var(--shadow);
             z-index: 2;
             animation: pulseHeart 2s infinite ease-in-out;
         }
@@ -358,14 +359,14 @@ dialog.native-dialog[open]::backdrop {
 
         .version-tag {
             display: inline-block;
-            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            background: var(--brand-gradient);
             color: var(--on-primary);
             font-size: 0.85em;
             font-weight: 600;
             padding: 3px 12px;
             border-radius: 12px;
             margin-top: 4px;
-            box-shadow: 0 2px 8px rgba(212, 107, 122, 0.2);
+            box-shadow: 0 2px 8px var(--shadow-strong-color);
             letter-spacing: 0.5px;
         }
 
@@ -391,7 +392,7 @@ dialog.native-dialog[open]::backdrop {
             color: var(--text-muted);
             margin-bottom: 12px;
             text-align: center;
-            border-bottom: 1px dashed rgba(212, 107, 122, 0.15);
+            border-bottom: 1px dashed var(--border);
             padding-bottom: 8px;
         }
 
@@ -411,7 +412,7 @@ dialog.native-dialog[open]::backdrop {
         }
 
         .version-changelog li::before {
-            content: "🌸";
+            content: var(--season-bullet, "🌸");
             position: absolute;
             left: 0;
             top: 2px;
@@ -419,7 +420,7 @@ dialog.native-dialog[open]::backdrop {
         }
 
         .btn-version-confirm {
-            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            background: var(--brand-gradient);
             color: var(--on-primary);
             border: none;
             border-radius: 20px;
@@ -427,7 +428,7 @@ dialog.native-dialog[open]::backdrop {
             padding: 10px 28px;
             font-size: 0.92em;
             cursor: var(--cursor-pointer);
-            box-shadow: 0 4px 15px rgba(212, 107, 122, 0.3);
+            box-shadow: 0 4px 15px rgba(var(--primary-rgb), 0.28);
             transition: transform 0.25s var(--ease-spring-gentle), box-shadow 0.25s ease, opacity 0.2s ease;
             outline: none;
         }
@@ -435,7 +436,7 @@ dialog.native-dialog[open]::backdrop {
         @media (hover: hover) and (pointer: fine) {
             .btn-version-confirm:hover {
                 transform: translateY(-2px);
-                box-shadow: 0 6px 20px rgba(212, 107, 122, 0.45);
+                box-shadow: 0 6px 20px rgba(var(--primary-rgb), 0.42);
             }
         }
 
@@ -445,16 +446,16 @@ dialog.native-dialog[open]::backdrop {
 
         /* ── 系统设置弹窗专属样式 ── */
         .settings-modal-box {
-            background: rgba(255, 252, 252, 0.95);
-            border: 2px solid rgba(255, 180, 190, 0.35);
-            box-shadow: 0 20px 50px rgba(181, 115, 122, 0.22);
+            background: var(--modal-surface-bg);
+            border: 2px solid var(--modal-surface-border);
+            box-shadow: 0 20px 50px var(--shadow-strong-color);
             text-align: left;
             max-width: 360px;
         }
 
         [data-theme='dark'] .settings-modal-box {
-            background: var(--surface-elevated);
-            border-color: var(--border);
+            background: var(--modal-surface-bg);
+            border-color: var(--modal-surface-border);
             box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
         }
 
@@ -492,7 +493,7 @@ dialog.native-dialog[open]::backdrop {
 
         .theme-opt-btn {
             flex: 1;
-            background: rgba(255, 255, 255, 0.9);
+            background: var(--surface-elevated);
             border: 1.5px solid var(--border);
             color: var(--text);
             padding: 10px;
@@ -520,24 +521,24 @@ dialog.native-dialog[open]::backdrop {
         }
 
         .theme-opt-btn.active {
-            border-color: var(--primary);
-            background: rgba(212, 160, 168, 0.15);
-            color: var(--primary);
+            border-color: var(--theme-opt-active-border);
+            background: var(--theme-opt-active-bg);
+            color: var(--theme-opt-active-text);
             font-weight: 600;
-            box-shadow: 0 4px 10px rgba(212, 107, 122, 0.1);
+            box-shadow: 0 4px 10px var(--shadow);
         }
 
         [data-theme='dark'] .theme-opt-btn.active {
-            background: rgba(212, 160, 168, 0.2);
-            color: #ff9a9e;
-            border-color: #ff9a9e;
+            background: var(--theme-opt-active-bg);
+            color: var(--theme-opt-active-text);
+            border-color: var(--theme-opt-active-border);
         }
 
         /* 设置操作按钮 */
         .btn-settings-action {
             width: 100%;
             min-height: 44px;
-            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            background: var(--brand-gradient);
             color: var(--on-primary);
             border: none;
             border-radius: 12px;
@@ -545,7 +546,7 @@ dialog.native-dialog[open]::backdrop {
             padding: 10px 16px;
             font-size: 0.9em;
             cursor: var(--cursor-pointer);
-            box-shadow: 0 4px 12px rgba(212, 107, 122, 0.15);
+            box-shadow: 0 4px 12px var(--shadow);
             transition: transform 0.25s var(--ease-spring-gentle), box-shadow 0.25s ease, opacity 0.2s ease;
             outline: none;
             text-align: center;
@@ -554,7 +555,7 @@ dialog.native-dialog[open]::backdrop {
         @media (hover: hover) and (pointer: fine) {
             .btn-settings-action:hover {
                 transform: translateY(-1.5px);
-                box-shadow: 0 6px 16px rgba(212, 107, 122, 0.35);
+                box-shadow: 0 6px 16px rgba(var(--primary-rgb), 0.32);
             }
         }
 
@@ -563,12 +564,12 @@ dialog.native-dialog[open]::backdrop {
         }
 
         .btn-settings-action.logout {
-            background: linear-gradient(135deg, #ff8a9a, #e91e63);
-            box-shadow: 0 4px 12px rgba(233, 30, 99, 0.15);
+            background: linear-gradient(135deg, #f87171, #dc2626);
+            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.22);
         }
 
         .btn-settings-action.logout:hover {
-            box-shadow: 0 6px 16px rgba(233, 30, 99, 0.35);
+            box-shadow: 0 6px 16px rgba(220, 38, 38, 0.38);
         }
 
         .settings-tip {
@@ -623,11 +624,11 @@ dialog.native-dialog[open]::backdrop {
 
         .storage-size-badge:hover {
             border-color: var(--primary-light);
-            background: rgba(212, 160, 168, 0.18);
+            background: rgba(var(--primary-tint-rgb), 0.18);
         }
 
         [data-theme='dark'] .storage-size-badge:hover {
-            background: rgba(255, 154, 158, 0.15);
+            background: rgba(var(--primary-rgb), 0.16);
         }
 
         .ai-privacy-toggle {
@@ -653,15 +654,15 @@ dialog.native-dialog[open]::backdrop {
             font-size: 0.8em;
             color: var(--text-muted);
             margin-top: 20px;
-            border-top: 1px dashed rgba(212, 107, 122, 0.15);
+            border-top: 1px dashed var(--border);
             padding-top: 12px;
         }
 
         /* ── 大事记记录板弹窗专属样式 ── */
         .milestones-modal-box {
-            background: rgba(255, 252, 252, 0.95);
-            border: 2px solid rgba(255, 180, 190, 0.35);
-            box-shadow: 0 20px 50px rgba(181, 115, 122, 0.22);
+            background: var(--modal-surface-bg);
+            border: 2px solid var(--modal-surface-border);
+            box-shadow: 0 20px 50px var(--shadow-strong-color);
             text-align: left;
             width: 90vw;
             max-width: 520px;
@@ -669,8 +670,8 @@ dialog.native-dialog[open]::backdrop {
         }
 
         [data-theme='dark'] .milestones-modal-box {
-            background: var(--surface-elevated);
-            border-color: var(--border);
+            background: var(--modal-surface-bg);
+            border-color: var(--modal-surface-border);
             box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
         }
 
@@ -727,7 +728,7 @@ dialog.native-dialog[open]::backdrop {
         .milestone-line {
             width: 2px;
             flex: 1;
-            background: rgba(212, 160, 168, 0.25);
+            background: rgba(var(--primary-tint-rgb), 0.28);
             margin-top: 4px;
         }
 
@@ -737,8 +738,8 @@ dialog.native-dialog[open]::backdrop {
 
         .milestone-item-card {
             flex: 1;
-            background: rgba(255, 255, 255, 0.6);
-            border: 1px solid rgba(212, 160, 168, 0.15);
+            background: var(--surface);
+            border: 1px solid var(--border-soft);
             border-radius: 16px;
             padding: 14px;
             transition: transform 0.2s, box-shadow 0.2s;
@@ -756,7 +757,7 @@ dialog.native-dialog[open]::backdrop {
         .milestone-item-card:hover,
         .milestone-item-card:focus-visible {
             transform: translateY(-2px);
-            box-shadow: 0 4px 15px rgba(212, 107, 122, 0.1);
+            box-shadow: 0 4px 15px var(--shadow);
         }
 
         .milestone-item-card:focus-visible {
@@ -788,7 +789,8 @@ dialog.native-dialog[open]::backdrop {
         }
 
         .milestone-badge-top.star {
-            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+            background: var(--star-badge-bg);
+            color: var(--star-badge-text);
         }
 
         .milestone-days {
@@ -799,7 +801,7 @@ dialog.native-dialog[open]::backdrop {
         }
 
         [data-theme='dark'] .milestone-days {
-            color: #ff9a9e;
+            color: var(--primary-light);
         }
 
         .milestone-item-body {
@@ -850,7 +852,7 @@ dialog.native-dialog[open]::backdrop {
         .romantic-switch-slider {
             width: 48px;
             height: 26px;
-            background: rgba(200, 180, 190, 0.3);
+            background: var(--switch-track-bg);
             border-radius: var(--radius-pill);
             position: relative;
             transition: background 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -975,8 +977,8 @@ dialog.native-dialog[open]::backdrop {
 }
 
 .has-drop-zone.is-drag-over {
-    border-color: #ff758f !important;
-    box-shadow: 0 0 16px rgba(255, 117, 143, 0.35) !important;
+    border-color: var(--dropzone-border) !important;
+    box-shadow: 0 0 16px rgba(var(--primary-rgb), 0.35) !important;
 }
 
 .drop-zone-overlay {
@@ -1016,12 +1018,12 @@ dialog.native-dialog[open]::backdrop {
     justify-content: center;
     gap: 10px;
     padding: 24px 32px;
-    background: rgba(255, 240, 245, 0.88);
+    background: var(--dropzone-bg);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border: 2px dashed #ff8fab;
+    border: 2px dashed var(--dropzone-border);
     border-radius: 16px;
-    box-shadow: 0 12px 32px rgba(255, 117, 143, 0.22);
+    box-shadow: 0 12px 32px rgba(var(--primary-rgb), 0.22);
     pointer-events: none;
     text-align: center;
     animation: dropZonePulse 2s ease-in-out infinite;
@@ -1030,29 +1032,29 @@ dialog.native-dialog[open]::backdrop {
 
 [data-theme="dark"] .drop-zone-modal-box,
 body.dark-mode .drop-zone-modal-box {
-    background: rgba(46, 26, 36, 0.90);
-    border-color: #ff758f;
+    background: var(--dropzone-bg);
+    border-color: var(--dropzone-border);
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
 }
 
 .drop-zone-icon {
     font-size: 2.2rem;
     line-height: 1;
-    filter: drop-shadow(0 4px 8px rgba(255, 117, 143, 0.3));
+    filter: drop-shadow(0 4px 8px rgba(var(--primary-rgb), 0.3));
     animation: dropZoneFloat 1.8s ease-in-out infinite alternate;
 }
 
 .drop-zone-text {
     font-size: 0.96rem;
     font-weight: 600;
-    color: #ff4d6d;
+    color: var(--dropzone-text);
     letter-spacing: 0.5px;
     text-shadow: 0 1px 2px rgba(255, 255, 255, 0.6);
 }
 
 [data-theme="dark"] .drop-zone-text,
 body.dark-mode .drop-zone-text {
-    color: #ff8fab;
+    color: var(--dropzone-text);
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
 }
 
@@ -1093,7 +1095,7 @@ dialog.confirm-modal-dialog {
     display: none;
     align-items: center;
     justify-content: center;
-    background: rgba(255, 230, 240, 0.42);
+    background: var(--backdrop-scrim);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     opacity: 0;
@@ -1103,7 +1105,7 @@ dialog.confirm-modal-dialog {
 }
 
 [data-theme='dark'] dialog.confirm-modal-dialog {
-    background: rgba(16, 9, 24, 0.64);
+    background: var(--backdrop-scrim);
 }
 
 dialog.confirm-modal-dialog[open] {
@@ -1177,9 +1179,9 @@ dialog.confirm-modal-dialog.is-closing .confirm-modal-box {
 }
 
 .confirm-btn-ok.is-danger {
-    background: linear-gradient(135deg, #fb7185, #e11d48);
+    background: linear-gradient(135deg, #f87171, #dc2626);
     color: #ffffff;
-    box-shadow: 0 6px 18px rgba(225, 29, 72, 0.26);
+    box-shadow: 0 6px 18px rgba(220, 38, 38, 0.28);
 }
 
 @media (prefers-reduced-motion: reduce) {

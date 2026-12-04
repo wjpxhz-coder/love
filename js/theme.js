@@ -1,40 +1,251 @@
 
 // ==========================================
-// 7. 视觉升级模块
+// 7. 视觉升级模块（昼夜明暗 + 四季可扩展皮肤体系）
 // ==========================================
 
-// --- 深色模式 ---
+// --- 可扩展季节皮肤注册表（后续接入夏/秋时，仅需将对应项 enabled 设为 true，
+//     并在 css/variables.css 补充 [data-season="..."] 令牌及 js/animations.js 注册绘制器） ---
+const SEASON_PREFERENCE_KEY = 'season_preference';
+
+const SEASON_REGISTRY = Object.freeze({
+    spring: Object.freeze({
+        id: 'spring',
+        enabled: true,
+        name: '春季樱粉',
+        shortName: '春季',
+        icon: '🌸',
+        ornament: '❀',
+        themeColor: Object.freeze({ light: '#fff7f9', dark: '#150d1e' }),
+        ambientLabels: Object.freeze({
+            dream: '🌸 梦幻流光',
+            light: '🌬️ 轻盈呼吸',
+            calm: '🍃 静谧省电'
+        }),
+        ambientTip: '梦幻流光呈现饱满景深桃花雨与呼吸极光；轻盈模式保留极光与稀疏微风落花；静谧模式纯静态最省电。',
+        themeToast: Object.freeze({
+            light: '已切换至晨曦浅色主题 ☀️',
+            dark: '已切换至星夜深色主题 🌙'
+        })
+    }),
+    winter: Object.freeze({
+        id: 'winter',
+        enabled: true,
+        name: '冬季冰雪',
+        shortName: '冬季',
+        icon: '❄️',
+        ornament: '❄',
+        themeColor: Object.freeze({ light: '#f0f9ff', dark: '#081322' }),
+        ambientLabels: Object.freeze({
+            dream: '❄️ 梦幻雪景',
+            light: '🌬️ 微风疏雪',
+            calm: '🧊 静谧省电'
+        }),
+        ambientTip: '梦幻雪景呈现饱满景深飘雪与冰蓝极光；微风疏雪保留极光与轻盈疏雪；静谧模式纯静态最省电。',
+        themeToast: Object.freeze({
+            light: '已切换至晴雪浅色主题 ❄️',
+            dark: '已切换至极夜深色主题 🌌'
+        })
+    }),
+    summer: Object.freeze({
+        id: 'summer',
+        enabled: false,
+        name: '盛夏晴空',
+        shortName: '夏季',
+        icon: '🌿',
+        ornament: '✦',
+        themeColor: Object.freeze({ light: '#f0fdf9', dark: '#071a18' })
+    }),
+    autumn: Object.freeze({
+        id: 'autumn',
+        enabled: false,
+        name: '金秋枫叶',
+        shortName: '秋季',
+        icon: '🍁',
+        ornament: '❧',
+        themeColor: Object.freeze({ light: '#fff8f0', dark: '#1c120b' })
+    })
+});
+
+function getEnabledSeasonIds() {
+    return Object.keys(SEASON_REGISTRY).filter(id => SEASON_REGISTRY[id]?.enabled);
+}
+
+function getSeasonConfig(seasonId) {
+    const cfg = SEASON_REGISTRY[seasonId];
+    return cfg && cfg.enabled ? cfg : SEASON_REGISTRY.spring;
+}
+
+function resolveAutoSeason(date = new Date()) {
+    const month = date.getMonth() + 1;
+    if ((month === 12 || month === 1 || month === 2) && SEASON_REGISTRY.winter?.enabled) {
+        return 'winter';
+    }
+    if (month >= 6 && month <= 8 && SEASON_REGISTRY.summer?.enabled) {
+        return 'summer';
+    }
+    if (month >= 9 && month <= 11 && SEASON_REGISTRY.autumn?.enabled) {
+        return 'autumn';
+    }
+    return 'spring';
+}
+
+function normalizeSeasonPreference(raw) {
+    if (raw === 'auto') return 'auto';
+    if (raw && SEASON_REGISTRY[raw]?.enabled) return raw;
+    return 'auto';
+}
+
+function getStoredSeasonPreference() {
+    try {
+        return normalizeSeasonPreference(localStorage.getItem(SEASON_PREFERENCE_KEY));
+    } catch (_e) {
+        return 'auto';
+    }
+}
+
+function resolveEffectiveSeason(pref = getStoredSeasonPreference(), date = new Date()) {
+    const normalizedPref = normalizeSeasonPreference(pref);
+    if (normalizedPref === 'auto') {
+        return resolveAutoSeason(date);
+    }
+    return normalizedPref;
+}
+
+function getCurrentSeason() {
+    const attr = document.documentElement.getAttribute('data-season');
+    if (attr && SEASON_REGISTRY[attr]?.enabled) return attr;
+    return resolveEffectiveSeason();
+}
+
+function getCurrentTheme() {
+    return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+}
+
+function getThemeMetaColor(theme = getCurrentTheme(), season = getCurrentSeason()) {
+    const cfg = getSeasonConfig(season);
+    const tone = theme === 'dark' ? 'dark' : 'light';
+    return cfg.themeColor?.[tone] || (tone === 'dark' ? '#150d1e' : '#fff7f9');
+}
+
+function dispatchAppearanceChange(detail) {
+    try {
+        window.dispatchEvent(new CustomEvent('appearancechange', { detail }));
+    } catch (_e) {}
+}
+
+function syncAmbientEffectsAppearance(theme, season) {
+    const isBothOnline = typeof bothOnline !== 'undefined' && Boolean(bothOnline);
+    const payload = { theme, season, bothOnline: isBothOnline };
+    if (typeof window.syncAllAmbientEffects === 'function') {
+        window.syncAllAmbientEffects(payload);
+    } else {
+        window.homeSakuraEffect?.setAppearance?.(payload);
+    }
+}
+
+function syncSeasonVisualCopy(season = getCurrentSeason(), pref = getStoredSeasonPreference()) {
+    const cfg = getSeasonConfig(season);
+
+    // 同步首页分隔符季节小装饰（❀ / ❄）
+    const ornamentEl = document.getElementById('header-divider-ornament')
+        || document.querySelector('.header-divider i');
+    if (ornamentEl && cfg.ornament) {
+        ornamentEl.textContent = cfg.ornament;
+    }
+
+    // 同步无头像时的季节默认占位图标（🌸 / ❄️）
+    const seasonalIcons = new Set(Object.values(SEASON_REGISTRY).map(item => item.icon).filter(Boolean));
+    document.querySelectorAll('.avatar-placeholder, .profile-avatar-placeholder').forEach(el => {
+        const text = (el.textContent || '').trim();
+        if (seasonalIcons.has(text) && cfg.icon) {
+            el.textContent = cfg.icon;
+        }
+    });
+
+    // 同步设置页「浮屏氛围动效」三档文案与提示
+    const labels = cfg.ambientLabels || SEASON_REGISTRY.spring.ambientLabels;
+    const dreamBtn = document.getElementById('ambient-btn-dream');
+    const lightBtn = document.getElementById('ambient-btn-light');
+    const calmBtn = document.getElementById('ambient-btn-calm');
+    if (dreamBtn && labels.dream) dreamBtn.textContent = labels.dream;
+    if (lightBtn && labels.light) lightBtn.textContent = labels.light;
+    if (calmBtn && labels.calm) calmBtn.textContent = labels.calm;
+
+    const ambientTip = document.getElementById('ambient-mode-tip');
+    if (ambientTip && cfg.ambientTip) {
+        ambientTip.textContent = cfg.ambientTip;
+    }
+
+    // 同步设置页「季节皮肤」说明提示
+    const seasonTip = document.getElementById('season-mode-tip');
+    if (seasonTip) {
+        const normalizedPref = normalizeSeasonPreference(pref);
+        const nowMonth = new Date().getMonth() + 1;
+        if (normalizedPref === 'auto') {
+            seasonTip.textContent = `当前为 ${nowMonth} 月，已自动启用「${cfg.name}」皮肤（12–2 月为冬季冰雪，其余月份默认春季樱粉）。`;
+        } else {
+            seasonTip.textContent = `当前已手动固定为「${cfg.name}」皮肤，切换回「随季节自动」即可按月份自动流转。`;
+        }
+    }
+}
+
+// --- 初始化：明暗主题 + 季节皮肤 + 氛围档位 + 专属光标 ---
 function initTheme() {
-    const saved = localStorage.getItem('theme_preference');
-    const theme = saved === 'dark' ? 'dark' : 'light';
-    applyTheme(theme);
+    let savedTheme = null;
+    try {
+        savedTheme = localStorage.getItem('theme_preference');
+    } catch (_e) {}
+    const theme = savedTheme === 'dark' ? 'dark' : 'light';
+    const seasonPref = getStoredSeasonPreference();
+    const season = resolveEffectiveSeason(seasonPref);
+
+    applyAppearance({ theme, season, seasonPref });
     initAmbientMode();
     initCursorStyle();
 }
 
-function applyTheme(theme) {
-    document.documentElement.setAttribute('data-theme', theme);
-    updateThemeIcon(theme);
+function applyAppearance({ theme = getCurrentTheme(), season = getCurrentSeason(), seasonPref = getStoredSeasonPreference() } = {}) {
+    const resolvedTheme = theme === 'dark' ? 'dark' : 'light';
+    const normalizedPref = normalizeSeasonPreference(seasonPref);
+    const resolvedSeason = (season && SEASON_REGISTRY[season]?.enabled)
+        ? season
+        : resolveEffectiveSeason(normalizedPref);
+
+    document.documentElement.setAttribute('data-theme', resolvedTheme);
+    document.documentElement.setAttribute('data-season', resolvedSeason);
+    document.documentElement.setAttribute('data-season-pref', normalizedPref);
+
+    updateThemeIcon(resolvedTheme);
     const themeMeta = document.querySelector('meta[name="theme-color"]');
-    if (themeMeta) themeMeta.content = theme === 'dark' ? '#150d1e' : '#fff7f9';
-    const isBothOnline = typeof bothOnline !== 'undefined' && Boolean(bothOnline);
-    if (typeof window.syncAllAmbientEffects === 'function') {
-        window.syncAllAmbientEffects({ theme, bothOnline: isBothOnline });
-    } else {
-        window.homeSakuraEffect?.setAppearance({ theme, bothOnline: isBothOnline });
-    }
+    if (themeMeta) themeMeta.content = getThemeMetaColor(resolvedTheme, resolvedSeason);
+
+    syncSeasonVisualCopy(resolvedSeason, normalizedPref);
+    syncAmbientEffectsAppearance(resolvedTheme, resolvedSeason);
+    dispatchAppearanceChange({
+        theme: resolvedTheme,
+        season: resolvedSeason,
+        seasonPref: normalizedPref
+    });
+}
+
+function applyTheme(theme) {
+    applyAppearance({
+        theme,
+        season: getCurrentSeason(),
+        seasonPref: getStoredSeasonPreference()
+    });
 }
 
 let activeThemeTransitionToken = 0;
 
-function runSmoothThemeChange(nextTheme, afterApply) {
+function runSmoothAppearanceChange(applyFn, afterApply) {
     const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
     if (!prefersReduced && typeof document.startViewTransition === 'function' && !document.hidden) {
         const token = ++activeThemeTransitionToken;
         document.documentElement.classList.add('is-theme-transitioning');
         try {
             const vt = document.startViewTransition(() => {
-                applyTheme(nextTheme);
+                if (typeof applyFn === 'function') applyFn();
                 if (typeof afterApply === 'function') afterApply();
             });
             vt.finished
@@ -51,14 +262,20 @@ function runSmoothThemeChange(nextTheme, afterApply) {
             }
         }
     }
-    applyTheme(nextTheme);
+    if (typeof applyFn === 'function') applyFn();
     if (typeof afterApply === 'function') afterApply();
 }
 
+function runSmoothThemeChange(nextTheme, afterApply) {
+    runSmoothAppearanceChange(() => applyTheme(nextTheme), afterApply);
+}
+
 function toggleTheme() {
-    const current = document.documentElement.getAttribute('data-theme') || 'light';
+    const current = getCurrentTheme();
     const next = current === 'dark' ? 'light' : 'dark';
-    localStorage.setItem('theme_preference', next);
+    try {
+        localStorage.setItem('theme_preference', next);
+    } catch (_e) {}
     runSmoothThemeChange(next, () => {
         updateSettingsThemeButtons(next);
     });
@@ -88,14 +305,75 @@ function updateSettingsThemeButtons(theme) {
 }
 
 function setThemeDirect(theme) {
-    if (typeof applyTheme !== 'function' || !['light', 'dark'].includes(theme)) return;
-    const current = document.documentElement.getAttribute('data-theme') || 'light';
-    localStorage.setItem('theme_preference', theme);
+    if (!['light', 'dark'].includes(theme)) return;
+    const current = getCurrentTheme();
+    try {
+        localStorage.setItem('theme_preference', theme);
+    } catch (_e) {}
     runSmoothThemeChange(theme, () => {
         updateSettingsThemeButtons(theme);
     });
     if (current !== theme && typeof showToast === 'function') {
-        showToast(theme === 'dark' ? '已切换至星夜深色主题 🌙' : '已切换至晨曦浅色主题 ☀️');
+        const cfg = getSeasonConfig(getCurrentSeason());
+        const toastMsg = cfg.themeToast?.[theme]
+            || (theme === 'dark' ? '已切换至星夜深色主题 🌙' : '已切换至晨曦浅色主题 ☀️');
+        showToast(toastMsg);
+    }
+}
+
+function updateSettingsSeasonButtons(pref = getStoredSeasonPreference()) {
+    const normalized = normalizeSeasonPreference(pref);
+    const buttonMap = {
+        auto: document.getElementById('season-btn-auto'),
+        spring: document.getElementById('season-btn-spring'),
+        winter: document.getElementById('season-btn-winter'),
+        summer: document.getElementById('season-btn-summer'),
+        autumn: document.getElementById('season-btn-autumn')
+    };
+
+    Object.entries(buttonMap).forEach(([key, btn]) => {
+        if (!btn) return;
+        const isActive = key === normalized;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-pressed', String(isActive));
+    });
+    syncSeasonVisualCopy(resolveEffectiveSeason(normalized), normalized);
+}
+
+function setSeasonDirect(pref) {
+    const normalizedPref = normalizeSeasonPreference(pref);
+    const prevPref = normalizeSeasonPreference(
+        document.documentElement.getAttribute('data-season-pref') || getStoredSeasonPreference()
+    );
+    const prevSeason = getCurrentSeason();
+    const nextSeason = resolveEffectiveSeason(normalizedPref);
+
+    try {
+        localStorage.setItem(SEASON_PREFERENCE_KEY, normalizedPref);
+    } catch (_e) {}
+
+    const applyNext = () => {
+        applyAppearance({
+            theme: getCurrentTheme(),
+            season: nextSeason,
+            seasonPref: normalizedPref
+        });
+        updateSettingsSeasonButtons(normalizedPref);
+    };
+
+    if (prevSeason !== nextSeason) {
+        runSmoothAppearanceChange(applyNext);
+    } else {
+        applyNext();
+    }
+
+    if (prevPref !== normalizedPref && typeof showToast === 'function') {
+        const cfg = getSeasonConfig(nextSeason);
+        if (normalizedPref === 'auto') {
+            showToast(`已开启随季节自动切换（当前：${cfg.name} ${cfg.icon}）`);
+        } else {
+            showToast(`已切换至${cfg.name}皮肤 ${cfg.icon}`);
+        }
     }
 }
 
@@ -108,7 +386,11 @@ function normalizeCursorStyle(raw) {
 }
 
 function getStoredCursorStyle() {
-    return normalizeCursorStyle(localStorage.getItem('cursor_preference'));
+    try {
+        return normalizeCursorStyle(localStorage.getItem('cursor_preference'));
+    } catch (_e) {
+        return 'snake';
+    }
 }
 
 function initCursorStyle() {
@@ -145,17 +427,20 @@ function updateSettingsCursorButtons(mode) {
 function setCursorDirect(mode) {
     if (mode === 'cute') mode = 'snake';
     if (!CURSOR_STYLE_MODES.includes(mode)) return;
-    localStorage.setItem('cursor_preference', mode);
+    try {
+        localStorage.setItem('cursor_preference', mode);
+    } catch (_e) {}
     applyCursorStyle(mode);
 }
 
-// --- 浮屏氛围动效档位（梦幻流光 dream / 轻盈呼吸 light / 静谧省电 calm） ---
+// --- 浮屏氛围动效档位（dream / light / calm） ---
 const AMBIENT_MODES = ['dream', 'light', 'calm'];
-const AMBIENT_MODE_LABELS = {
-    dream: '🌸 梦幻流光',
-    light: '🌬️ 轻盈呼吸',
-    calm: '🍃 静谧省电'
-};
+
+function getAmbientModeLabel(mode, season = getCurrentSeason()) {
+    const cfg = getSeasonConfig(season);
+    const labels = cfg.ambientLabels || SEASON_REGISTRY.spring.ambientLabels;
+    return labels[mode] || mode;
+}
 
 function normalizeAmbientMode(raw) {
     if (raw === 'dream' || raw === 'light' || raw === 'calm') return raw;
@@ -178,7 +463,7 @@ function applyAmbientMode(mode) {
     const normalized = normalizeAmbientMode(mode);
     document.documentElement.setAttribute('data-ambient', normalized);
     if (typeof window.syncAllAmbientEffects === 'function') {
-        window.syncAllAmbientEffects({ mode: normalized });
+        window.syncAllAmbientEffects({ mode: normalized, season: getCurrentSeason() });
     } else {
         window.homeSakuraEffect?.setAmbientMode?.(normalized);
     }
@@ -208,6 +493,14 @@ function setAmbientDirect(mode) {
     } catch (_e) {}
     applyAmbientMode(mode);
     if (typeof showToast === 'function') {
-        showToast(`氛围动效已切换为：${AMBIENT_MODE_LABELS[mode] || mode}`);
+        showToast(`氛围动效已切换为：${getAmbientModeLabel(mode)}`);
     }
 }
+
+window.SEASON_REGISTRY = SEASON_REGISTRY;
+window.getEnabledSeasonIds = getEnabledSeasonIds;
+window.resolveAutoSeason = resolveAutoSeason;
+window.getCurrentSeason = getCurrentSeason;
+window.getStoredSeasonPreference = getStoredSeasonPreference;
+window.setSeasonDirect = setSeasonDirect;
+window.updateSettingsSeasonButtons = updateSettingsSeasonButtons;

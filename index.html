@@ -43,43 +43,60 @@
     </script>
     <script>
         (function() {
-            var saved = localStorage.getItem('theme_preference');
+            var root = document.documentElement;
+            var saved = null, savedSeason = null, savedCursor = null, savedAmbient = null;
+            try {
+                saved = localStorage.getItem('theme_preference');
+                savedSeason = localStorage.getItem('season_preference');
+                savedCursor = localStorage.getItem('cursor_preference');
+                savedAmbient = localStorage.getItem('ambient_preference');
+            } catch (_e) {}
             var theme = saved === 'dark' ? 'dark' : 'light';
-            document.documentElement.setAttribute('data-theme', theme);
+            var seasonPref = (savedSeason === 'spring' || savedSeason === 'winter' || savedSeason === 'auto')
+                ? savedSeason
+                : 'auto';
+            var month = new Date().getMonth() + 1;
+            var autoSeason = (month === 12 || month === 1 || month === 2) ? 'winter' : 'spring';
+            var season = seasonPref === 'auto' ? autoSeason : seasonPref;
+            root.setAttribute('data-theme', theme);
+            root.setAttribute('data-season', season);
+            root.setAttribute('data-season-pref', seasonPref);
+            var themeColors = {
+                spring: { light: '#fff7f9', dark: '#150d1e' },
+                winter: { light: '#f0f9ff', dark: '#081322' }
+            };
             var themeMeta = document.querySelector('meta[name="theme-color"]');
-            if (themeMeta) themeMeta.content = theme === 'dark' ? '#150d1e' : '#fff7f9';
-            var savedCursor = localStorage.getItem('cursor_preference');
+            if (themeMeta) themeMeta.content = (themeColors[season] && themeColors[season][theme]) || '#fff7f9';
             if (savedCursor === 'paw' || savedCursor === 'wand' || savedCursor === 'system') {
-                document.documentElement.setAttribute('data-cursor', savedCursor);
+                root.setAttribute('data-cursor', savedCursor);
             } else {
-                document.documentElement.removeAttribute('data-cursor');
+                root.removeAttribute('data-cursor');
             }
-            var savedAmbient = localStorage.getItem('ambient_preference');
             var ambient = (savedAmbient === 'dream' || savedAmbient === 'light' || savedAmbient === 'calm')
                 ? savedAmbient
                 : (navigator.connection && navigator.connection.saveData ? 'light' : 'dream');
-            document.documentElement.setAttribute('data-ambient', ambient);
+            root.setAttribute('data-ambient', ambient);
         })();
     </script>
-    <link rel="stylesheet" href="css/variables.css?v=4.6.1">
-    <link rel="stylesheet" href="css/refresh.css?v=4.6.1">
-    <link rel="stylesheet" href="css/base.css?v=4.6.1">
-    <link rel="stylesheet" href="css/header.css?v=4.6.1">
-    <link rel="stylesheet" href="css/timer.css?v=4.6.1">
-    <link rel="stylesheet" href="css/timeline.css?v=4.6.1">
-    <link rel="stylesheet" href="css/dialogs.css?v=4.6.1">
-    <link rel="stylesheet" href="css/comments.css?v=4.6.1">
-    <link rel="stylesheet" href="css/ai-panel.css?v=4.6.1">
-    <link rel="stylesheet" href="css/fab.css?v=4.6.1">
-    <link rel="stylesheet" href="css/auth.css?v=4.6.1">
-    <link rel="stylesheet" href="css/profile.css?v=4.6.1">
-    <link rel="stylesheet" href="css/notifications.css?v=4.6.1">
-    <link rel="stylesheet" href="css/mood.css?v=4.6.1">
-    <link rel="stylesheet" href="css/anniversary.css?v=4.6.1">
-    <link rel="stylesheet" href="css/effects.css?v=4.6.1">
-    <link rel="stylesheet" href="css/responsive.css?v=4.6.1">
-    <link rel="stylesheet" href="css/pages.css?v=4.6.1">
-    <link rel="stylesheet" href="css/topics.css?v=4.6.1">
+    <link rel="stylesheet" href="css/variables.css?v=4.7.0">
+    <link rel="stylesheet" href="css/refresh.css?v=4.7.0">
+    <link rel="stylesheet" href="css/base.css?v=4.7.0">
+    <link rel="stylesheet" href="css/header.css?v=4.7.0">
+    <link rel="stylesheet" href="css/timer.css?v=4.7.0">
+    <link rel="stylesheet" href="css/timeline.css?v=4.7.0">
+    <link rel="stylesheet" href="css/dialogs.css?v=4.7.0">
+    <link rel="stylesheet" href="css/comments.css?v=4.7.0">
+    <link rel="stylesheet" href="css/ai-panel.css?v=4.7.0">
+    <link rel="stylesheet" href="css/fab.css?v=4.7.0">
+    <link rel="stylesheet" href="css/auth.css?v=4.7.0">
+    <link rel="stylesheet" href="css/profile.css?v=4.7.0">
+    <link rel="stylesheet" href="css/notifications.css?v=4.7.0">
+    <link rel="stylesheet" href="css/mood.css?v=4.7.0">
+    <link rel="stylesheet" href="css/anniversary.css?v=4.7.0">
+    <link rel="stylesheet" href="css/effects.css?v=4.7.0">
+    <link rel="stylesheet" href="css/responsive.css?v=4.7.0">
+    <link rel="stylesheet" href="css/pages.css?v=4.7.0">
+    <link rel="stylesheet" href="css/topics.css?v=4.7.0">
 </head>
 <body class="auth-pending">
 <!-- 内联矢量微光 SVG 图标库 -->
@@ -196,7 +213,7 @@
         <h1 id="home-title" data-page-focus tabindex="-1">小蛇 ♡ 小奚</h1>
         <p class="tagline">愿得一人心，白首不相离</p>
         <div class="header-divider" aria-hidden="true">
-            <span></span><i>❀</i><span></span>
+            <span></span><i id="header-divider-ornament">❀</i><span></span>
         </div>
     </header>
 
@@ -681,7 +698,7 @@
         <div class="login-subtitle">专属空间 · 账户登录</div>
         <form class="login-form" onsubmit="event.preventDefault(); doLogin();">
             <div class="login-field">
-                <label for="login-username">🌸 邮箱</label>
+                <label for="login-username">💌 邮箱</label>
                 <input type="email" id="login-username" class="login-input" placeholder="请输入邮箱" autocomplete="username" inputmode="email" required>
             </div>
             <div class="login-field">
@@ -918,6 +935,15 @@
                 <button class="theme-opt-btn" id="theme-btn-light" type="button" onclick="setThemeDirect('light')" aria-pressed="true">☀️ 浅色</button>
                 <button class="theme-opt-btn" id="theme-btn-dark" type="button" onclick="setThemeDirect('dark')" aria-pressed="false">🌙 深色</button>
             </div>
+            <div class="settings-subgroup season-settings-subgroup">
+                <div class="settings-sublabel">❄️ 季节皮肤</div>
+                <div class="theme-options season-options" role="group" aria-label="季节主题皮肤">
+                    <button class="theme-opt-btn active" id="season-btn-auto" type="button" onclick="setSeasonDirect('auto')" aria-pressed="true">🗓️ 随季节自动</button>
+                    <button class="theme-opt-btn" id="season-btn-spring" type="button" onclick="setSeasonDirect('spring')" aria-pressed="false">🌸 春季</button>
+                    <button class="theme-opt-btn" id="season-btn-winter" type="button" onclick="setSeasonDirect('winter')" aria-pressed="false">❄️ 冬季</button>
+                </div>
+                <div class="settings-tip" id="season-mode-tip">默认随日期自动切换（12–2 月为冬季冰雪，其余月份默认春季樱粉），也可手动固定喜欢的季节皮肤。</div>
+            </div>
             <div class="settings-subgroup ambient-settings-subgroup">
                 <div class="settings-sublabel">✨ 浮屏氛围动效</div>
                 <div class="theme-options ambient-options" role="group" aria-label="浮屏氛围动效档位">
@@ -996,7 +1022,7 @@
         </div>
         
         <div class="settings-footer">
-            <span id="settingsVersion">当前版本：v4.4.2</span>
+            <span id="settingsVersion">当前版本：v4.7.0</span>
         </div>
 
         
@@ -1218,29 +1244,29 @@
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.106.2/dist/umd/supabase.min.js"
         integrity="sha384-nWa0WrJ8Dl90YqhjSU0vNB8IxSO54t6AmEmV83LMTb/Img+Af2MfK7XJE54mwpSR"
         crossorigin="anonymous"></script>
-<script defer src="js/config.js?v=4.6.1"></script>
-<script defer src="js/animations.js?v=4.6.1"></script>
-<script defer src="js/timer.js?v=4.6.1"></script>
-<script defer src="js/auth.js?v=4.6.1"></script>
-<script defer src="js/profile.js?v=4.6.1"></script>
-<script defer src="js/drop-zone.js?v=4.6.1"></script>
-<script defer src="js/moments.js?v=4.6.1"></script>
-<script defer src="js/milestones.js?v=4.6.1"></script>
-<script defer src="js/likes.js?v=4.6.1"></script>
-<script defer src="js/comments.js?v=4.6.1"></script>
-<script defer src="js/mood.js?v=4.6.1"></script>
-<script defer src="js/anniversary.js?v=4.6.1"></script>
-<script defer src="js/lightbox.js?v=4.6.1"></script>
-<script defer src="js/ai.js?v=4.6.1"></script>
-<script defer src="js/blindbox.js?v=4.6.1"></script>
-<script defer src="js/presence.js?v=4.6.1"></script>
-<script defer src="js/theme.js?v=4.6.1"></script>
-<script defer src="js/notifications.js?v=4.6.1"></script>
-<script defer src="js/topics.js?v=4.6.1"></script>
-<script defer src="js/effects.js?v=4.6.1"></script>
-<script defer src="js/settings.js?v=4.6.1"></script>
-<script defer src="js/router.js?v=4.6.1"></script>
-<script defer src="js/app.js?v=4.6.1"></script>
+<script defer src="js/config.js?v=4.7.0"></script>
+<script defer src="js/animations.js?v=4.7.0"></script>
+<script defer src="js/timer.js?v=4.7.0"></script>
+<script defer src="js/auth.js?v=4.7.0"></script>
+<script defer src="js/profile.js?v=4.7.0"></script>
+<script defer src="js/drop-zone.js?v=4.7.0"></script>
+<script defer src="js/moments.js?v=4.7.0"></script>
+<script defer src="js/milestones.js?v=4.7.0"></script>
+<script defer src="js/likes.js?v=4.7.0"></script>
+<script defer src="js/comments.js?v=4.7.0"></script>
+<script defer src="js/mood.js?v=4.7.0"></script>
+<script defer src="js/anniversary.js?v=4.7.0"></script>
+<script defer src="js/lightbox.js?v=4.7.0"></script>
+<script defer src="js/ai.js?v=4.7.0"></script>
+<script defer src="js/blindbox.js?v=4.7.0"></script>
+<script defer src="js/presence.js?v=4.7.0"></script>
+<script defer src="js/theme.js?v=4.7.0"></script>
+<script defer src="js/notifications.js?v=4.7.0"></script>
+<script defer src="js/topics.js?v=4.7.0"></script>
+<script defer src="js/effects.js?v=4.7.0"></script>
+<script defer src="js/settings.js?v=4.7.0"></script>
+<script defer src="js/router.js?v=4.7.0"></script>
+<script defer src="js/app.js?v=4.7.0"></script>
 
 </body>
 </html>

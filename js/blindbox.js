@@ -501,11 +501,44 @@ window.exportBlindBoxPolaroid = async function() {
         canvas.height = height;
         const ctx = canvas.getContext('2d');
 
-        // 1. 柔和渐变暖色背景
+        const isWinterSeason = document.documentElement.getAttribute('data-season') === 'winter';
+        const polaroidTheme = isWinterSeason
+            ? {
+                bgStops: ['#f2f9ff', '#e6f4fe', '#edf2ff'],
+                cardShadow: 'rgba(56, 130, 190, 0.22)',
+                titleColor: '#0284c7',
+                paperStops: ['#f0f9ff', '#e0f2fe'],
+                lineStroke: 'rgba(56, 152, 216, 0.22)',
+                ornamentColor: 'rgba(2, 132, 199, 0.28)',
+                ornamentText: '❄️ 💌 ✨',
+                innerTextColor: '#1e354d',
+                frameStroke: 'rgba(56, 152, 216, 0.25)',
+                captionColor: '#1e354d',
+                metaColor: '#5b7590',
+                stampColor: '#0284c7',
+                stampPrefix: '❄️'
+            }
+            : {
+                bgStops: ['#fff7f9', '#fdf2f7', '#f8eef9'],
+                cardShadow: 'rgba(180, 120, 145, 0.22)',
+                titleColor: '#c97a95',
+                paperStops: ['#fff5f8', '#fcebf2'],
+                lineStroke: 'rgba(217, 138, 167, 0.22)',
+                ornamentColor: 'rgba(201, 122, 149, 0.26)',
+                ornamentText: '🌸 💌 ✨',
+                innerTextColor: '#5e434d',
+                frameStroke: 'rgba(217, 138, 167, 0.25)',
+                captionColor: '#4a353d',
+                metaColor: '#9c7a86',
+                stampColor: '#d46a8c',
+                stampPrefix: '💖'
+            };
+
+        // 1. 柔和渐变季节背景
         const bgGrad = ctx.createLinearGradient(0, 0, width, height);
-        bgGrad.addColorStop(0, '#fff7f9');
-        bgGrad.addColorStop(0.5, '#fdf2f7');
-        bgGrad.addColorStop(1, '#f8eef9');
+        bgGrad.addColorStop(0, polaroidTheme.bgStops[0]);
+        bgGrad.addColorStop(0.5, polaroidTheme.bgStops[1]);
+        bgGrad.addColorStop(1, polaroidTheme.bgStops[2]);
         ctx.fillStyle = bgGrad;
         ctx.fillRect(0, 0, width, height);
 
@@ -516,7 +549,7 @@ window.exportBlindBoxPolaroid = async function() {
         const cardH = height - cardY * 2;
 
         ctx.save();
-        ctx.shadowColor = 'rgba(180, 120, 145, 0.22)';
+        ctx.shadowColor = polaroidTheme.cardShadow;
         ctx.shadowBlur = 34;
         ctx.shadowOffsetX = 0;
         ctx.shadowOffsetY = 16;
@@ -526,7 +559,7 @@ window.exportBlindBoxPolaroid = async function() {
         ctx.restore();
 
         // 3. 顶部专属标题水印
-        ctx.fillStyle = '#c97a95';
+        ctx.fillStyle = polaroidTheme.titleColor;
         ctx.font = '600 22px "Noto Serif SC", "PingFang SC", "Microsoft YaHei", serif';
         ctx.textAlign = 'center';
         ctx.fillText('小蛇 ♡ 小奚 · 时光拍立得', width / 2, cardY + 46);
@@ -555,12 +588,12 @@ window.exportBlindBoxPolaroid = async function() {
             ctx.drawImage(loadedImg, sx, sy, sw, sh, frameX, frameY, frameW, frameH);
         } else {
             const paperGrad = ctx.createLinearGradient(frameX, frameY, frameX + frameW, frameY + frameH);
-            paperGrad.addColorStop(0, '#fff5f8');
-            paperGrad.addColorStop(1, '#fcebf2');
+            paperGrad.addColorStop(0, polaroidTheme.paperStops[0]);
+            paperGrad.addColorStop(1, polaroidTheme.paperStops[1]);
             ctx.fillStyle = paperGrad;
             ctx.fillRect(frameX, frameY, frameW, frameH);
 
-            ctx.strokeStyle = 'rgba(217, 138, 167, 0.22)';
+            ctx.strokeStyle = polaroidTheme.lineStroke;
             ctx.lineWidth = 1.5;
             for (let y = frameY + 76; y < frameY + frameH - 40; y += 46) {
                 ctx.beginPath();
@@ -569,12 +602,12 @@ window.exportBlindBoxPolaroid = async function() {
                 ctx.stroke();
             }
 
-            ctx.fillStyle = 'rgba(201, 122, 149, 0.26)';
+            ctx.fillStyle = polaroidTheme.ornamentColor;
             ctx.font = '48px "Apple Color Emoji", "Segoe UI Emoji", sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText('🌸 💌 ✨', width / 2, frameY + 125);
+            ctx.fillText(polaroidTheme.ornamentText, width / 2, frameY + 125);
 
-            ctx.fillStyle = '#5e434d';
+            ctx.fillStyle = polaroidTheme.innerTextColor;
             ctx.font = '500 26px "Noto Serif SC", "PingFang SC", "Microsoft YaHei", serif';
             const innerLines = wrapPolaroidTextLines(ctx, bodyText, frameW - 96, 6);
             innerLines.forEach((line, idx) => {
@@ -586,13 +619,13 @@ window.exportBlindBoxPolaroid = async function() {
         // 相纸内框细描边
         ctx.save();
         drawRoundedRectPath(ctx, frameX, frameY, frameW, frameH, 16);
-        ctx.strokeStyle = 'rgba(217, 138, 167, 0.25)';
+        ctx.strokeStyle = polaroidTheme.frameStroke;
         ctx.lineWidth = 2;
         ctx.stroke();
         ctx.restore();
 
         // 5. 摘录正文文案
-        ctx.fillStyle = '#4a353d';
+        ctx.fillStyle = polaroidTheme.captionColor;
         ctx.font = '500 24px "Noto Serif SC", "PingFang SC", "Microsoft YaHei", serif';
         ctx.textAlign = 'center';
         const captionText = loadedImg ? (bodyText || '✨ 把这一刻的心动装进拍立得里') : '✨ 愿岁岁年年，都有今日的温柔回响';
@@ -609,7 +642,7 @@ window.exportBlindBoxPolaroid = async function() {
         const profile = (typeof allProfilesCache === 'object' && allProfilesCache?.[moment.author]) || {};
         const authorName = profile.nickname || moment.author || '成员';
 
-        ctx.fillStyle = '#9c7a86';
+        ctx.fillStyle = polaroidTheme.metaColor;
         ctx.font = '400 20px "PingFang SC", "Microsoft YaHei", sans-serif';
         ctx.fillText(`📅 ${dateStr}  ·  来自 ${authorName}`, width / 2, cardY + cardH - 82);
 
@@ -619,9 +652,9 @@ window.exportBlindBoxPolaroid = async function() {
             : new Date(2025, 1, 20, 0, 0, 0);
         const togetherDays = Math.max(1, Math.floor((Date.now() - refStartDate.getTime()) / 86400000));
 
-        ctx.fillStyle = '#d46a8c';
+        ctx.fillStyle = polaroidTheme.stampColor;
         ctx.font = '600 21px "PingFang SC", "Microsoft YaHei", sans-serif';
-        ctx.fillText(`💖 我们已相伴 ${togetherDays} 天`, width / 2, cardY + cardH - 36);
+        ctx.fillText(`${polaroidTheme.stampPrefix} 我们已相伴 ${togetherDays} 天`, width / 2, cardY + cardH - 36);
 
         // 8. 导出 PNG 并触发下载
         const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));

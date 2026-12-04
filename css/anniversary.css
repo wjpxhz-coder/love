@@ -21,7 +21,7 @@
 
 .section-label::before,
 .section-label::after {
-    content: '✿';
+    content: var(--season-ornament, '✿');
     color: var(--primary-light);
     font-size: 0.85em;
 }
@@ -75,7 +75,7 @@
     height: 38px;
     border-radius: 50%;
     background: var(--primary-subtle);
-    box-shadow: 0 3px 10px rgba(244, 63, 94, 0.12);
+    box-shadow: 0 3px 10px var(--shadow);
     transition: transform 0.3s var(--ease-spring-snappy), box-shadow 0.3s ease;
 }
 
@@ -102,7 +102,7 @@
     .anniv-card:hover {
         transform: translateY(-4px) translateZ(0);
         box-shadow: var(--shadow-hover);
-        border-color: rgba(253, 164, 175, 0.6);
+        border-color: var(--border-strong);
     }
     .anniv-card:hover .anniv-icon {
         transform: scale(1.18) rotate(-10deg) translateZ(0);
@@ -126,7 +126,7 @@
     font-size: 0.72rem;
     color: var(--primary);
     background: var(--primary-subtle);
-    border: 1px solid rgba(244, 63, 94, 0.12);
+    border: 1px solid var(--border-soft);
     border-radius: var(--radius-pill);
     padding: 2px 9px;
     margin-top: 6px;
@@ -137,5 +137,5 @@
 [data-theme='dark'] .anniv-card .anniv-unit {
     color: var(--primary-light);
     background: var(--primary-subtle);
-    border-color: rgba(251, 113, 133, 0.25);
+    border-color: var(--border);
 }

@@ -110,7 +110,7 @@
         }
 
         [data-theme='dark'] dialog.native-dialog[open]::backdrop {
-            background: rgba(8, 5, 15, 0.7);
+            background: var(--backdrop-scrim);
         }
 
         [data-theme='dark'] :where(.modal-box, .ai-chat-box, #blindBoxModal .modal-box) {
@@ -241,10 +241,10 @@
             }
 
             .toast-item {
-                background: rgba(255, 255, 255, 0.96) !important;
+                background: var(--toast-bg-solid) !important;
             }
 
             [data-theme='dark'] .toast-item {
-                background: rgba(38, 22, 54, 0.96) !important;
+                background: var(--toast-bg-solid) !important;
             }
         }

@@ -1,14 +1,15 @@
 // ==========================================================================
-// 现代电影景深浮屏水彩桃花雨引擎 (js/animations.js)
-// - 4×3 单张离屏 Texture Atlas 预烘焙（3色水彩单瓣 / 五瓣桃花 / 双瓣并蒂 /
-//   爱心花瓣 / 镜头柔焦虚化大花瓣 Bokeh Petal / 光学星尘）
+// 现代电影景深浮屏四季氛围 Canvas 引擎 (js/animations.js)
+// - 可扩展季节注册表 (SEASON_ATLAS_BUILDERS)：默认内置 spring(水彩桃花雨) 与
+//   winter(冰雪晶花飘雪)，后续新增 summer / autumn 仅需注册对应渲染器即可
+// - 4×3 单张离屏 Texture Atlas 预烘焙（128×128/格，零实时阴影与滤镜）
 // - 全屏单层浮屏 Canvas（浮于卡片之上、严格低于顶栏与弹窗，零毛玻璃冲突）
 // - 薄纱半透明质感 + 矩阵直写 (setTransform) 取代每粒子 save/restore
-// - 对象池零 GC 光学微涟漪与花瓣星屑 + 夜间 lighter 光学叠加 + 掉帧自保护
-// - 支持三档氛围控制：dream(饱满景深桃花雨) / light(稀疏微风落花) / calm(静谧省电)
+// - 对象池零 GC 光学微涟漪与季节星屑 + 夜间 lighter 光学叠加 + 掉帧自保护
+// - 支持三档氛围控制：dream(饱满景深氛围) / light(稀疏微风氛围) / calm(静谧省电)
 // ==========================================================================
 
-(function initModernPeachRainEngine() {
+(function initModernSeasonalAmbientEngine() {
     const reducedMotionQuery = typeof window.matchMedia === 'function'
         ? window.matchMedia('(prefers-reduced-motion: reduce)')
         : null;
@@ -43,8 +44,8 @@
         return isLowPowerDevice() ? Math.min(raw, 1.0) : Math.min(raw, 1.25);
     }
 
-    // ── 轻奢薄纱水彩桃花色盘（低饱和高级通透，昼夜与同频在线自适应） ──
-    function buildPalette(theme, bothOnline) {
+    // ── 春季 (spring)：轻奢薄纱水彩桃花色盘（100% 保留原有视觉效果，零回归） ──
+    function buildSpringPalette(theme, bothOnline) {
         const isDark = theme === 'dark';
         if (isDark) {
             return {
@@ -138,30 +139,7 @@
         }
     }
 
-    // ── 单张离屏 Texture Atlas 预烘焙（4×3 共 12 种电影景深水彩材质） ──
-    const atlasCache = new Map();
-
-    function getSharedAtlas(theme, bothOnline) {
-        const key = `${theme === 'dark' ? 'dark' : 'light'}_${bothOnline ? '1' : '0'}`;
-        if (atlasCache.has(key)) return atlasCache.get(key);
-
-        const palette = buildPalette(theme, bothOnline);
-        const dpr = Math.min(Math.max(window.devicePixelRatio || 1, 1), 2);
-        const canvas = document.createElement('canvas');
-        canvas.width = Math.round(ATLAS_CELL * ATLAS_COLS * dpr);
-        canvas.height = Math.round(ATLAS_CELL * ATLAS_ROWS * dpr);
-        const ctx = canvas.getContext('2d');
-        if (!ctx) return { canvas, palette, dpr, cellPx: Math.round(ATLAS_CELL * dpr) };
-
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-        const drawSlot = (col, row, fn) => {
-            ctx.save();
-            ctx.translate(col * ATLAS_CELL + ATLAS_CELL * 0.5, row * ATLAS_CELL + ATLAS_CELL * 0.5);
-            fn(ctx);
-            ctx.restore();
-        };
-
+    function drawSpringAtlas(_ctx, drawSlot, palette) {
         // Row 0, Col 0..2：3 种水彩半透明单瓣桃花
         for (let i = 0; i < 3; i++) {
             const shade = palette.petals[i];
@@ -310,12 +288,952 @@
         // Row 2, Col 2..3：微光星尘 (2, 3)
         drawDustSlot(2, 2, palette.dust[1]);
         drawDustSlot(3, 2, palette.dust[2]);
+    }
+
+    // ── 冬季 (winter)：晴雪冰晶（浅色高辨识通透冰川蓝晕） & 极夜月光落雪（深色纯白荧光霜晕） ──
+    function buildWinterPalette(theme, bothOnline) {
+        const isDark = theme === 'dark';
+        if (isDark) {
+            return {
+                isDark: true,
+                bothOnline: Boolean(bothOnline),
+                ambientHalo: 'rgba(56, 189, 248, 0.26)',
+                ambientHaloMid: 'rgba(56, 189, 248, 0.10)',
+                glowStroke: 'rgba(125, 211, 252, 0.72)',
+                glowStrokeSoft: 'rgba(125, 211, 252, 0.46)',
+                bodyCore: 'rgba(255, 255, 255, 0.96)',
+                bodyMid: 'rgba(224, 242, 254, 0.92)',
+                bodyEdge: 'rgba(186, 230, 253, 0.84)',
+                vein: 'rgba(255, 255, 255, 0.96)',
+                hexFill: 'rgba(224, 242, 254, 0.82)',
+                accentGlow: bothOnline ? 'rgba(253, 214, 130, 0.72)' : 'rgba(165, 180, 252, 0.68)',
+                accentCore: bothOnline ? '#fef3c7' : '#ffffff',
+                accentVein: bothOnline ? 'rgba(253, 224, 128, 0.90)' : 'rgba(255, 255, 255, 0.96)',
+                heartGrad: ['rgba(255, 255, 255, 0.96)', 'rgba(186, 230, 253, 0.88)', 'rgba(56, 189, 248, 0.78)'],
+                heartOutline: bothOnline ? 'rgba(253, 224, 128, 0.78)' : 'rgba(125, 211, 252, 0.76)',
+                heartFacet: 'rgba(255, 255, 255, 0.64)',
+                dotCore: 'rgba(255, 255, 255, 0.96)',
+                dotMid: 'rgba(186, 230, 253, 0.74)',
+                dotHalo: 'rgba(56, 189, 248, 0.26)',
+                dotSpark: 'rgba(255, 255, 255, 0.78)',
+                bokeh: [
+                    { inner: 'rgba(224, 242, 254, 0.30)', mid: 'rgba(125, 211, 252, 0.16)', outer: 'rgba(56, 189, 248, 0)', ring: 'rgba(186, 230, 253, 0.24)' },
+                    { inner: bothOnline ? 'rgba(253, 224, 128, 0.26)' : 'rgba(165, 180, 252, 0.26)', mid: bothOnline ? 'rgba(251, 191, 36, 0.12)' : 'rgba(129, 140, 248, 0.12)', outer: 'rgba(129, 140, 248, 0)', ring: bothOnline ? 'rgba(254, 240, 138, 0.22)' : 'rgba(199, 210, 254, 0.20)' }
+                ],
+                dust: [
+                    { core: '#ffffff', mid: 'rgba(186, 230, 253, 0.84)', outer: 'rgba(56, 189, 248, 0.24)', ray: 'rgba(255, 255, 255, 0.80)' },
+                    { core: '#fffdf6', mid: bothOnline ? 'rgba(253, 224, 128, 0.90)' : 'rgba(199, 210, 254, 0.80)', outer: bothOnline ? 'rgba(251, 191, 36, 0.24)' : 'rgba(129, 140, 248, 0.22)', ray: bothOnline ? 'rgba(254, 243, 199, 0.86)' : 'rgba(224, 231, 255, 0.76)' },
+                    { core: '#ffffff', mid: 'rgba(125, 211, 252, 0.82)', outer: 'rgba(14, 165, 233, 0.22)', ray: 'rgba(224, 242, 254, 0.78)' }
+                ],
+                rippleStroke: bothOnline ? 'rgba(253, 214, 138, 0.56)' : 'rgba(125, 211, 252, 0.54)',
+                rippleFill: bothOnline ? 'rgba(251, 191, 36, 0.15)' : 'rgba(56, 189, 248, 0.15)'
+            };
+        }
+        return {
+            isDark: false,
+            bothOnline: Boolean(bothOnline),
+            ambientHalo: 'rgba(14, 148, 224, 0.22)',
+            ambientHaloMid: 'rgba(56, 189, 248, 0.09)',
+            glowStroke: 'rgba(14, 148, 224, 0.40)',
+            glowStrokeSoft: 'rgba(14, 148, 224, 0.34)',
+            bodyCore: 'rgba(255, 255, 255, 0.98)',
+            bodyMid: 'rgba(224, 242, 254, 0.96)',
+            bodyEdge: 'rgba(186, 230, 253, 0.92)',
+            vein: 'rgba(2, 132, 199, 0.52)',
+            hexFill: 'rgba(224, 242, 254, 0.94)',
+            accentGlow: bothOnline ? 'rgba(245, 158, 11, 0.40)' : 'rgba(14, 148, 224, 0.38)',
+            accentCore: bothOnline ? '#fef3c7' : '#ffffff',
+            accentVein: bothOnline ? 'rgba(217, 119, 6, 0.54)' : 'rgba(2, 132, 199, 0.52)',
+            heartGrad: ['rgba(255, 255, 255, 0.96)', 'rgba(208, 240, 255, 0.94)', 'rgba(125, 211, 252, 0.88)'],
+            heartOutline: bothOnline ? 'rgba(245, 166, 48, 0.52)' : 'rgba(14, 148, 224, 0.42)',
+            heartFacet: 'rgba(2, 132, 199, 0.44)',
+            dotCore: 'rgba(255, 255, 255, 0.98)',
+            dotMid: 'rgba(208, 238, 255, 0.92)',
+            dotHalo: 'rgba(14, 148, 224, 0.36)',
+            dotSpark: 'rgba(2, 132, 199, 0.36)',
+            bokeh: [
+                { inner: 'rgba(56, 189, 248, 0.28)', mid: 'rgba(125, 211, 252, 0.16)', outer: 'rgba(186, 230, 253, 0)', ring: 'rgba(14, 148, 224, 0.24)' },
+                { inner: bothOnline ? 'rgba(245, 176, 62, 0.28)' : 'rgba(129, 140, 248, 0.26)', mid: bothOnline ? 'rgba(253, 214, 130, 0.14)' : 'rgba(165, 180, 252, 0.14)', outer: 'rgba(165, 180, 252, 0)', ring: bothOnline ? 'rgba(245, 158, 11, 0.22)' : 'rgba(99, 102, 241, 0.20)' }
+            ],
+            dust: [
+                { core: '#ffffff', mid: 'rgba(14, 165, 233, 0.78)', outer: 'rgba(2, 132, 199, 0.20)', ray: 'rgba(2, 132, 199, 0.62)' },
+                { core: '#fffdf4', mid: bothOnline ? 'rgba(245, 158, 11, 0.84)' : 'rgba(99, 102, 241, 0.76)', outer: bothOnline ? 'rgba(245, 158, 11, 0.22)' : 'rgba(99, 102, 241, 0.18)', ray: bothOnline ? 'rgba(217, 119, 6, 0.66)' : 'rgba(79, 70, 229, 0.58)' },
+                { core: '#ffffff', mid: 'rgba(56, 189, 248, 0.78)', outer: 'rgba(14, 148, 224, 0.20)', ray: 'rgba(14, 148, 224, 0.60)' }
+            ],
+            rippleStroke: bothOnline ? 'rgba(245, 158, 11, 0.52)' : 'rgba(2, 132, 199, 0.48)',
+            rippleFill: bothOnline ? 'rgba(251, 191, 36, 0.15)' : 'rgba(56, 189, 248, 0.16)'
+        };
+    }
+
+    function drawWinterAmbientBloom(c, palette, radius = 52) {
+        const bg = c.createRadialGradient(0, 0, 2, 0, 0, radius);
+        bg.addColorStop(0, palette.ambientHalo);
+        bg.addColorStop(0.55, palette.ambientHaloMid);
+        bg.addColorStop(1, 'rgba(56, 189, 248, 0)');
+        c.fillStyle = bg;
+        c.beginPath();
+        c.arc(0, 0, radius, 0, Math.PI * 2);
+        c.fill();
+    }
+
+    function createCrystalRadialGrad(c, palette, radius = 46) {
+        const grad = c.createRadialGradient(0, 0, 1, 0, 0, radius);
+        grad.addColorStop(0, palette.bodyCore);
+        grad.addColorStop(0.58, palette.bodyMid);
+        grad.addColorStop(1, palette.bodyEdge);
+        return grad;
+    }
+
+    function traceHexagonPath(c, radius) {
+        c.beginPath();
+        for (let i = 0; i < 6; i++) {
+            const a = (i * Math.PI) / 3 - Math.PI / 2;
+            const x = Math.cos(a) * radius;
+            const y = Math.sin(a) * radius;
+            if (i === 0) c.moveTo(x, y);
+            else c.lineTo(x, y);
+        }
+        c.closePath();
+    }
+
+    function strokeCrystalThreePass(c, tracePath, palette, widths, useAccent = false) {
+        c.lineCap = 'round';
+        c.lineJoin = 'round';
+
+        // Pass 1：底层折射蓝晕（浅色防隐身 / 深色霜蓝荧光外晕）
+        tracePath(c);
+        c.strokeStyle = useAccent ? palette.accentGlow : palette.glowStroke;
+        c.lineWidth = widths.halo;
+        c.stroke();
+
+        // Pass 2：剔透冰白主体
+        tracePath(c);
+        c.strokeStyle = createCrystalRadialGrad(c, palette, 46);
+        c.lineWidth = widths.body;
+        c.stroke();
+
+        // Pass 3：天蓝晶体主脉（浅色晶莹折光 / 深色纯白亮核）
+        tracePath(c);
+        c.strokeStyle = useAccent ? palette.accentVein : palette.vein;
+        c.lineWidth = widths.vein;
+        c.stroke();
+    }
+
+    function drawSoftSnowPellet(c, cx, cy, r, palette) {
+        const grad = c.createRadialGradient(cx - r * 0.14, cy - r * 0.14, r * 0.08, cx, cy, r);
+        if (palette.isDark) {
+            grad.addColorStop(0, palette.dotCore);
+            grad.addColorStop(0.36, palette.bodyMid);
+            grad.addColorStop(0.62, palette.dotMid);
+            grad.addColorStop(0.84, palette.dotHalo);
+            grad.addColorStop(1, 'rgba(56, 189, 248, 0)');
+        } else {
+            // 浅色模式：雪白绵核过渡至冰川蓝柔和边缘晕，在浅蓝底与纯白卡片上都清晰温润
+            grad.addColorStop(0, palette.dotCore);
+            grad.addColorStop(0.38, palette.bodyMid);
+            grad.addColorStop(0.64, palette.dotMid);
+            grad.addColorStop(0.80, palette.dotHalo);
+            grad.addColorStop(0.92, 'rgba(56, 189, 248, 0.12)');
+            grad.addColorStop(1, 'rgba(56, 189, 248, 0)');
+        }
+        c.fillStyle = grad;
+        c.beginPath();
+        c.arc(cx, cy, r, 0, Math.PI * 2);
+        c.fill();
+
+        // 微弱内晶芒与高光点
+        const sparkR = r * 0.34;
+        c.strokeStyle = palette.dotSpark;
+        c.lineWidth = Math.max(0.9, r * 0.055);
+        c.lineCap = 'round';
+        c.beginPath();
+        for (let k = 0; k < 3; k++) {
+            const a = (k * Math.PI) / 3;
+            c.moveTo(cx - Math.cos(a) * sparkR, cy - Math.sin(a) * sparkR);
+            c.lineTo(cx + Math.cos(a) * sparkR, cy + Math.sin(a) * sparkR);
+        }
+        c.stroke();
+
+        c.fillStyle = 'rgba(255, 255, 255, 0.92)';
+        c.beginPath();
+        c.arc(cx - r * 0.18, cy - r * 0.18, Math.max(1.5, r * 0.14), 0, Math.PI * 2);
+        c.fill();
+    }
+
+    function drawWinterAtlas(_ctx, drawSlot, palette) {
+        // Row 0, Col 0：经典六瓣冰晶雪花（6 主枝 + 两级对称 V 形分枝 + 中心六边形冰核）
+        drawSlot(0, 0, (c) => {
+            drawWinterAmbientBloom(c, palette, 52);
+            const traceClassicDendrite = (ctx2) => {
+                ctx2.beginPath();
+                for (let k = 0; k < 6; k++) {
+                    const a = (k * Math.PI) / 3 - Math.PI / 2;
+                    const ca = Math.cos(a);
+                    const sa = Math.sin(a);
+                    const px = -sa;
+                    const py = ca;
+
+                    // 主枝
+                    ctx2.moveTo(ca * 7, sa * 7);
+                    ctx2.lineTo(ca * 45, sa * 45);
+
+                    // 第一级 V 形分枝
+                    const b1x = ca * 18;
+                    const b1y = sa * 18;
+                    ctx2.moveTo(b1x, b1y);
+                    ctx2.lineTo(b1x + ca * 8.2 + px * 10.6, b1y + sa * 8.2 + py * 10.6);
+                    ctx2.moveTo(b1x, b1y);
+                    ctx2.lineTo(b1x + ca * 8.2 - px * 10.6, b1y + sa * 8.2 - py * 10.6);
+
+                    // 第二级 V 形分枝
+                    const b2x = ca * 31;
+                    const b2y = sa * 31;
+                    ctx2.moveTo(b2x, b2y);
+                    ctx2.lineTo(b2x + ca * 6.5 + px * 8.2, b2y + sa * 6.5 + py * 8.2);
+                    ctx2.moveTo(b2x, b2y);
+                    ctx2.lineTo(b2x + ca * 6.5 - px * 8.2, b2y + sa * 6.5 - py * 8.2);
+
+                    // 末端细叉
+                    const b3x = ca * 40;
+                    const b3y = sa * 40;
+                    ctx2.moveTo(b3x, b3y);
+                    ctx2.lineTo(b3x + ca * 3.8 + px * 4.0, b3y + sa * 3.8 + py * 4.0);
+                    ctx2.moveTo(b3x, b3y);
+                    ctx2.lineTo(b3x + ca * 3.8 - px * 4.0, b3y + sa * 3.8 - py * 4.0);
+                }
+            };
+            strokeCrystalThreePass(c, traceClassicDendrite, palette, { halo: 7.6, body: 4.0, vein: 1.55 });
+
+            // 中心六边形冰核
+            traceHexagonPath(c, 8.6);
+            c.fillStyle = palette.hexFill;
+            c.fill();
+            c.strokeStyle = palette.glowStroke;
+            c.lineWidth = 2.6;
+            c.stroke();
+            c.strokeStyle = palette.vein;
+            c.lineWidth = 1.1;
+            c.stroke();
+
+            c.fillStyle = '#ffffff';
+            c.beginPath();
+            c.arc(0, 0, 2.6, 0, Math.PI * 2);
+            c.fill();
+        });
+
+        // Row 0, Col 1：星芒蕾丝雪花（6 主枝 + 菱形冰晶尖端 + 六角内环连线）
+        drawSlot(1, 0, (c) => {
+            drawWinterAmbientBloom(c, palette, 52);
+            const traceLaceSkeleton = (ctx2) => {
+                ctx2.beginPath();
+                for (let k = 0; k < 6; k++) {
+                    const a = (k * Math.PI) / 3 - Math.PI / 2;
+                    ctx2.moveTo(0, 0);
+                    ctx2.lineTo(Math.cos(a) * 44, Math.sin(a) * 44);
+                }
+                // 双层六角蕾丝内环
+                for (let ring = 0; ring < 2; ring++) {
+                    const rr = ring === 0 ? 15 : 26;
+                    for (let k = 0; k < 6; k++) {
+                        const a0 = (k * Math.PI) / 3 - Math.PI / 2;
+                        const a1 = ((k + 1) * Math.PI) / 3 - Math.PI / 2;
+                        ctx2.moveTo(Math.cos(a0) * rr, Math.sin(a0) * rr);
+                        ctx2.lineTo(Math.cos(a1) * rr, Math.sin(a1) * rr);
+                    }
+                }
+            };
+            strokeCrystalThreePass(c, traceLaceSkeleton, palette, { halo: 6.4, body: 3.3, vein: 1.35 });
+
+            // 6 枚菱形冰晶尖端 + 6 枚交错内角小菱晶
+            const bodyGrad = createCrystalRadialGrad(c, palette, 46);
+            for (let k = 0; k < 6; k++) {
+                c.save();
+                c.rotate((k * Math.PI) / 3);
+
+                // 外尖端大菱形冰晶
+                c.beginPath();
+                c.moveTo(0, -28);
+                c.lineTo(-6.2, -37.2);
+                c.lineTo(0, -46.5);
+                c.lineTo(6.2, -37.2);
+                c.closePath();
+                c.strokeStyle = palette.glowStroke;
+                c.lineWidth = 3.2;
+                c.stroke();
+                c.fillStyle = bodyGrad;
+                c.fill();
+                c.strokeStyle = palette.vein;
+                c.lineWidth = 1.1;
+                c.stroke();
+
+                // 30° 交错小星晶
+                c.rotate(Math.PI / 6);
+                c.beginPath();
+                c.moveTo(0, -14.5);
+                c.lineTo(-3.4, -19.5);
+                c.lineTo(0, -25.2);
+                c.lineTo(3.4, -19.5);
+                c.closePath();
+                c.strokeStyle = palette.glowStrokeSoft;
+                c.lineWidth = 2.4;
+                c.stroke();
+                c.fillStyle = palette.hexFill;
+                c.fill();
+                c.restore();
+            }
+
+            // 中心亮核
+            traceHexagonPath(c, 6.2);
+            c.fillStyle = palette.bodyCore;
+            c.fill();
+            c.strokeStyle = palette.vein;
+            c.lineWidth = 1.1;
+            c.stroke();
+        });
+
+        // Row 0, Col 2：纤巧霜晶雪花（细雅六角分枝 + 末端微珠冰点，同频在线渗入暖金星辉）
+        drawSlot(2, 0, (c) => {
+            drawWinterAmbientBloom(c, palette, 50);
+            const useAccent = palette.bothOnline;
+            const traceDelicateFrost = (ctx2) => {
+                ctx2.beginPath();
+                for (let k = 0; k < 6; k++) {
+                    const a = (k * Math.PI) / 3 - Math.PI / 2;
+                    const ca = Math.cos(a);
+                    const sa = Math.sin(a);
+                    const px = -sa;
+                    const py = ca;
+
+                    ctx2.moveTo(ca * 5, sa * 5);
+                    ctx2.lineTo(ca * 42, sa * 42);
+
+                    const mx = ca * 23;
+                    const my = sa * 23;
+                    ctx2.moveTo(mx, my);
+                    ctx2.lineTo(mx + ca * 6.8 + px * 9.2, my + sa * 6.8 + py * 9.2);
+                    ctx2.moveTo(mx, my);
+                    ctx2.lineTo(mx + ca * 6.8 - px * 9.2, my + sa * 6.8 - py * 9.2);
+                }
+                // 纤细内六角环
+                for (let k = 0; k < 6; k++) {
+                    const a0 = (k * Math.PI) / 3 - Math.PI / 2;
+                    const a1 = ((k + 1) * Math.PI) / 3 - Math.PI / 2;
+                    ctx2.moveTo(Math.cos(a0) * 12, Math.sin(a0) * 12);
+                    ctx2.lineTo(Math.cos(a1) * 12, Math.sin(a1) * 12);
+                }
+            };
+            strokeCrystalThreePass(c, traceDelicateFrost, palette, { halo: 6.2, body: 3.1, vein: 1.3 }, useAccent);
+
+            // 末端与侧枝微珠冰点
+            for (let k = 0; k < 6; k++) {
+                const a = (k * Math.PI) / 3 - Math.PI / 2;
+                const ca = Math.cos(a);
+                const sa = Math.sin(a);
+                const px = -sa;
+                const py = ca;
+
+                const tipX = ca * 44;
+                const tipY = sa * 44;
+                c.beginPath();
+                c.arc(tipX, tipY, 4.0, 0, Math.PI * 2);
+                c.fillStyle = useAccent ? palette.accentGlow : palette.glowStroke;
+                c.fill();
+                c.beginPath();
+                c.arc(tipX, tipY, 2.4, 0, Math.PI * 2);
+                c.fillStyle = useAccent ? palette.accentCore : '#ffffff';
+                c.fill();
+
+                const mx = ca * 23;
+                const my = sa * 23;
+                for (let dir = -1; dir <= 1; dir += 2) {
+                    const bx = mx + ca * 6.8 + px * 9.2 * dir;
+                    const by = my + sa * 6.8 + py * 9.2 * dir;
+                    c.beginPath();
+                    c.arc(bx, by, 2.8, 0, Math.PI * 2);
+                    c.fillStyle = palette.glowStrokeSoft;
+                    c.fill();
+                    c.beginPath();
+                    c.arc(bx, by, 1.6, 0, Math.PI * 2);
+                    c.fillStyle = '#ffffff';
+                    c.fill();
+                }
+            }
+
+            c.beginPath();
+            c.arc(0, 0, 5.2, 0, Math.PI * 2);
+            c.fillStyle = useAccent ? palette.accentGlow : palette.glowStroke;
+            c.fill();
+            c.beginPath();
+            c.arc(0, 0, 3.2, 0, Math.PI * 2);
+            c.fillStyle = useAccent ? palette.accentCore : '#ffffff';
+            c.fill();
+        });
+
+        // Row 0, Col 3：饱满六瓣绒雪团 / 冰晶花簇（柔润多层雪絮，视觉层次丰富）
+        drawSlot(3, 0, (c) => {
+            drawWinterAmbientBloom(c, palette, 54);
+            const petalGrad = createCrystalRadialGrad(c, palette, 42);
+            for (let k = 0; k < 6; k++) {
+                c.save();
+                c.rotate((k * Math.PI) / 3);
+                c.beginPath();
+                c.moveTo(0, -3);
+                c.bezierCurveTo(-13.5, -13, -13.5, -31, 0, -41.5);
+                c.bezierCurveTo(13.5, -31, 13.5, -13, 0, -3);
+                c.closePath();
+
+                c.strokeStyle = palette.glowStrokeSoft;
+                c.lineWidth = 4.2;
+                c.stroke();
+                c.fillStyle = petalGrad;
+                c.fill();
+
+                // 花瓣内部冰晶棱脉
+                c.beginPath();
+                c.moveTo(0, -6);
+                c.lineTo(0, -35);
+                c.moveTo(0, -18);
+                c.lineTo(-5.2, -24.5);
+                c.moveTo(0, -18);
+                c.lineTo(5.2, -24.5);
+                c.strokeStyle = palette.vein;
+                c.lineWidth = 1.25;
+                c.lineCap = 'round';
+                c.stroke();
+                c.restore();
+            }
+
+            // 中心雪蕊冰晶核
+            traceHexagonPath(c, 8.2);
+            c.fillStyle = palette.bothOnline ? palette.accentCore : palette.bodyCore;
+            c.fill();
+            c.strokeStyle = palette.bothOnline ? palette.accentVein : palette.vein;
+            c.lineWidth = 1.3;
+            c.stroke();
+            for (let d = 0; d < 6; d++) {
+                const a = (d * Math.PI) / 3 + Math.PI / 6;
+                c.beginPath();
+                c.arc(Math.cos(a) * 11.8, Math.sin(a) * 11.8, 1.7, 0, Math.PI * 2);
+                c.fillStyle = palette.bothOnline ? palette.accentCore : '#ffffff';
+                c.fill();
+            }
+        });
+
+        // Row 1, Col 0..1：2 款柔和圆润细雪粒 / 绵雪点
+        drawSlot(0, 1, (c) => {
+            drawSoftSnowPellet(c, 0, 0, 36, palette);
+        });
+        drawSlot(1, 1, (c) => {
+            drawSoftSnowPellet(c, -10, -6, 26, palette);
+            drawSoftSnowPellet(c, 18, 11, 17, palette);
+            drawSoftSnowPellet(c, 11, -20, 12, palette);
+        });
+
+        // Row 1, Col 2：浪漫冰雪爱心冰晶（冬日冰雕质感透明心形）
+        drawSlot(2, 1, (c) => {
+            drawWinterAmbientBloom(c, palette, 50);
+            const hs = 30;
+            const traceHeart = (ctx2) => {
+                ctx2.beginPath();
+                ctx2.moveTo(0, hs * 0.80);
+                ctx2.bezierCurveTo(-hs * 1.28, -hs * 0.20, -hs * 0.84, -hs * 1.18, 0, -hs * 0.42);
+                ctx2.bezierCurveTo(hs * 0.84, -hs * 1.18, hs * 1.28, -hs * 0.20, 0, hs * 0.80);
+                ctx2.closePath();
+            };
+
+            // 外冰川蓝折射晕
+            traceHeart(c);
+            c.strokeStyle = palette.glowStroke;
+            c.lineWidth = 5.2;
+            c.lineJoin = 'round';
+            c.stroke();
+
+            // 剔透冰雕渐变填充
+            const hg = c.createRadialGradient(-hs * 0.22, -hs * 0.28, 2, 0, 0, hs * 1.26);
+            hg.addColorStop(0, palette.heartGrad[0]);
+            hg.addColorStop(0.55, palette.heartGrad[1]);
+            hg.addColorStop(1, palette.heartGrad[2]);
+            c.fillStyle = hg;
+            c.fill();
+
+            // 精致内冰晶切面棱线
+            c.strokeStyle = palette.heartFacet;
+            c.lineWidth = 1.2;
+            c.lineCap = 'round';
+            c.beginPath();
+            c.moveTo(0, -hs * 0.40);
+            c.lineTo(0, hs * 0.72);
+            c.moveTo(-hs * 0.54, -hs * 0.26);
+            c.lineTo(0, hs * 0.14);
+            c.lineTo(hs * 0.54, -hs * 0.26);
+            c.stroke();
+
+            // 冰晶轮廓描边
+            traceHeart(c);
+            c.strokeStyle = palette.heartOutline;
+            c.lineWidth = 1.6;
+            c.stroke();
+
+            // 柔润高光与小星芒
+            c.fillStyle = 'rgba(255, 255, 255, 0.62)';
+            c.beginPath();
+            c.ellipse(-hs * 0.36, -hs * 0.32, hs * 0.19, hs * 0.10, -0.52, 0, Math.PI * 2);
+            c.fill();
+        });
+
+        // 冰晶微光星尘 / 霜芒（十字 + 斜向微芒星光）
+        const drawWinterDustSlot = (col, row, ds) => {
+            drawSlot(col, row, (c) => {
+                const rad = 42;
+                const grad = c.createRadialGradient(0, 0, 0, 0, 0, rad);
+                grad.addColorStop(0, ds.core);
+                grad.addColorStop(0.18, ds.mid);
+                grad.addColorStop(0.48, ds.outer);
+                grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+                c.fillStyle = grad;
+                c.beginPath();
+                c.arc(0, 0, rad, 0, Math.PI * 2);
+                c.fill();
+
+                // 主十字冰芒
+                const drawFourStar = (len, waist, angleOffset) => {
+                    c.save();
+                    c.rotate(angleOffset);
+                    c.beginPath();
+                    c.moveTo(0, -len);
+                    c.lineTo(waist, -waist);
+                    c.lineTo(len, 0);
+                    c.lineTo(waist, waist);
+                    c.lineTo(0, len);
+                    c.lineTo(-waist, waist);
+                    c.lineTo(-len, 0);
+                    c.lineTo(-waist, -waist);
+                    c.closePath();
+                    c.fillStyle = ds.ray;
+                    c.fill();
+                    c.restore();
+                };
+                drawFourStar(18, 1.9, 0);
+                drawFourStar(10.5, 1.3, Math.PI / 4);
+
+                // 中心纯白亮核
+                c.fillStyle = '#ffffff';
+                c.beginPath();
+                c.arc(0, 0, 2.8, 0, Math.PI * 2);
+                c.fill();
+            });
+        };
+
+        // Row 1, Col 3 & Row 2, Col 2..3：3 款冰晶微光星尘 / 霜芒
+        drawWinterDustSlot(3, 1, palette.dust[0]);
+        drawWinterDustSlot(2, 2, palette.dust[1]);
+        drawWinterDustSlot(3, 2, palette.dust[2]);
+
+        // Row 2, Col 0：近景镜头柔焦虚化六角大雪花 (Bokeh Hex Snowflake)
+        drawSlot(0, 2, (c) => {
+            const bk = palette.bokeh[0];
+            const layers = [
+                { r: 46, alpha: 0.24 },
+                { r: 39, alpha: 0.36 },
+                { r: 32, alpha: 0.50 },
+                { r: 24, alpha: 0.64 }
+            ];
+            for (let l = 0; l < layers.length; l++) {
+                const rad = layers[l].r;
+                const rMid = rad * 0.88;
+                const startA = -Math.PI / 2 - Math.PI / 6;
+                c.save();
+                c.globalAlpha = layers[l].alpha;
+                c.beginPath();
+                c.moveTo(Math.cos(startA) * rMid, Math.sin(startA) * rMid);
+                for (let k = 0; k < 6; k++) {
+                    const aVert = (k * Math.PI) / 3 - Math.PI / 2;
+                    const aNextMid = aVert + Math.PI / 6;
+                    c.quadraticCurveTo(
+                        Math.cos(aVert) * rad,
+                        Math.sin(aVert) * rad,
+                        Math.cos(aNextMid) * rMid,
+                        Math.sin(aNextMid) * rMid
+                    );
+                }
+                c.closePath();
+
+                const bg = c.createRadialGradient(0, 0, 2, 0, 0, rad * 1.05);
+                bg.addColorStop(0, bk.inner);
+                bg.addColorStop(0.58, bk.mid);
+                bg.addColorStop(1, bk.outer);
+                c.fillStyle = bg;
+                c.fill();
+                c.restore();
+            }
+            // 柔焦镜头边缘光环
+            c.save();
+            c.globalAlpha = 0.55;
+            traceHexagonPath(c, 35);
+            c.strokeStyle = bk.ring;
+            c.lineWidth = 2.6;
+            c.stroke();
+            c.restore();
+        });
+
+        // Row 2, Col 1：近景镜头柔焦虚化圆雪晕 (Bokeh Snow Orb)
+        drawSlot(1, 2, (c) => {
+            const bk = palette.bokeh[1];
+            const layers = [
+                { r: 47, alpha: 0.24 },
+                { r: 40, alpha: 0.36 },
+                { r: 32, alpha: 0.50 },
+                { r: 23, alpha: 0.62 }
+            ];
+            for (let l = 0; l < layers.length; l++) {
+                const rad = layers[l].r;
+                c.save();
+                c.globalAlpha = layers[l].alpha;
+                const bg = c.createRadialGradient(0, 0, 2, 0, 0, rad);
+                bg.addColorStop(0, bk.inner);
+                bg.addColorStop(0.58, bk.mid);
+                bg.addColorStop(1, bk.outer);
+                c.fillStyle = bg;
+                c.beginPath();
+                c.arc(0, 0, rad, 0, Math.PI * 2);
+                c.fill();
+                c.restore();
+            }
+            // 柔和镜头光斑环
+            c.save();
+            c.globalAlpha = 0.52;
+            c.beginPath();
+            c.arc(0, 0, 34, 0, Math.PI * 2);
+            c.strokeStyle = bk.ring;
+            c.lineWidth = 2.4;
+            c.stroke();
+            c.restore();
+        });
+    }
+
+    // ======================================================================
+    // 可扩展四季浮屏渲染器注册表 (SEASON_ATLAS_BUILDERS)
+    // 后续扩展 summer（夏日萤火/荷风）或 autumn（秋日银杏/红枫）时，仅需在此新增：
+    //   summer: {
+    //     buildPalette(theme, bothOnline) { ... },
+    //     drawAtlas(ctx, drawSlot, palette) { ... },
+    //     physics: { windScale, sparkGravity, gustVyBoost, ... },
+    //     assignVisual(p, opts) { ... },
+    //     pickGustKind() { ... },
+    //     assignSparkSlot(sp, opts) { ... }
+    //   }
+    // 即可自动接入全站 Canvas 图集缓存、物理模拟与季节平滑切换。
+    // ======================================================================
+    const SEASON_ATLAS_BUILDERS = {
+        spring: {
+            buildPalette: buildSpringPalette,
+            drawAtlas: drawSpringAtlas,
+            physics: {
+                windScale: 1.0,
+                sparkGravity: 0.055,
+                gustVyBoost: 1.48,
+                gustVxBase: 0.45,
+                gustVxSpan: 0.55,
+                sparkAngleSpeedSpan: 0.08,
+                sparkFlipSpeedBase: 0.05,
+                sparkFlipSpeedSpan: 0.04,
+                flattenFlip: true
+            },
+            assignVisual(p, { darkTone, isMobile, forceKind, preservePhase }) {
+                const roll = Math.random();
+                let kind = forceKind;
+                if (!kind) {
+                    if (roll < 0.52) kind = 'petal';
+                    else if (roll < 0.66) kind = 'twin';
+                    else if (roll < 0.76) kind = 'blossom';
+                    else if (roll < 0.81) kind = 'heart';
+                    else if (roll < 0.90) kind = 'bokeh';
+                    else kind = 'dust';
+                }
+                p.kind = kind;
+
+                if (kind === 'petal') {
+                    p.slotCol = Math.floor(Math.random() * 3);
+                    p.slotRow = 0;
+                    p.isAdditive = false;
+                    p.size = isMobile ? (0.20 + Math.random() * 0.11) : (0.23 + Math.random() * 0.14);
+                    p.vy = 0.85 + Math.random() * 1.15;
+                    p.vx = (Math.random() - 0.5) * 0.45;
+                    p.opacity = darkTone ? (0.54 + Math.random() * 0.28) : (0.64 + Math.random() * 0.24);
+                } else if (kind === 'twin') {
+                    p.slotCol = Math.random() < 0.5 ? 0 : 1;
+                    p.slotRow = 1;
+                    p.isAdditive = false;
+                    p.size = isMobile ? (0.23 + Math.random() * 0.10) : (0.26 + Math.random() * 0.13);
+                    p.vy = 0.80 + Math.random() * 1.02;
+                    p.vx = (Math.random() - 0.5) * 0.42;
+                    p.opacity = darkTone ? (0.52 + Math.random() * 0.26) : (0.62 + Math.random() * 0.22);
+                } else if (kind === 'blossom') {
+                    p.slotCol = 3;
+                    p.slotRow = 0;
+                    p.isAdditive = false;
+                    p.size = isMobile ? (0.20 + Math.random() * 0.10) : (0.24 + Math.random() * 0.12);
+                    p.vy = 0.74 + Math.random() * 0.94;
+                    p.vx = (Math.random() - 0.5) * 0.38;
+                    p.opacity = darkTone ? (0.54 + Math.random() * 0.26) : (0.62 + Math.random() * 0.24);
+                } else if (kind === 'heart') {
+                    p.slotCol = 2;
+                    p.slotRow = 1;
+                    p.isAdditive = false;
+                    p.size = isMobile ? (0.18 + Math.random() * 0.08) : (0.21 + Math.random() * 0.10);
+                    p.vy = 0.78 + Math.random() * 0.96;
+                    p.vx = (Math.random() - 0.5) * 0.4;
+                    p.opacity = darkTone ? (0.52 + Math.random() * 0.24) : (0.60 + Math.random() * 0.22);
+                } else if (kind === 'bokeh') {
+                    // 近景镜头柔焦虚化大花瓣（薄纱低透明度，飘过卡片前方拉出电影景深）
+                    p.slotCol = Math.random() < 0.62 ? 0 : 1;
+                    p.slotRow = 2;
+                    p.isAdditive = false;
+                    p.size = isMobile ? (0.42 + Math.random() * 0.22) : (0.54 + Math.random() * 0.30);
+                    p.vy = 1.18 + Math.random() * 1.25;
+                    p.vx = (Math.random() - 0.5) * 0.55;
+                    p.opacity = darkTone ? (0.30 + Math.random() * 0.16) : (0.36 + Math.random() * 0.18);
+                } else {
+                    // 细腻微光星尘
+                    const dPick = Math.random();
+                    if (dPick < 0.34) { p.slotCol = 3; p.slotRow = 1; }
+                    else if (dPick < 0.68) { p.slotCol = 2; p.slotRow = 2; }
+                    else { p.slotCol = 3; p.slotRow = 2; }
+                    p.isAdditive = true;
+                    p.size = isMobile ? (0.15 + Math.random() * 0.10) : (0.18 + Math.random() * 0.12);
+                    p.vy = -(0.16 + Math.random() * 0.28);
+                    p.vx = (Math.random() - 0.5) * 0.26;
+                    p.opacity = darkTone ? (0.46 + Math.random() * 0.38) : (0.42 + Math.random() * 0.32);
+                }
+
+                if (!preservePhase) {
+                    p.angle = Math.random() * Math.PI * 2;
+                    p.flip = Math.random() * Math.PI * 2;
+                    p.sway = Math.random() * Math.PI * 2;
+                }
+                p.angleSpeed = (Math.random() - 0.5) * (kind === 'bokeh' ? 0.015 : 0.028);
+                p.flipSpeed = 0.018 + Math.random() * 0.032;
+                p.swaySpeed = 0.016 + Math.random() * 0.024;
+                p.swayAmp = kind === 'dust' ? (0.24 + Math.random() * 0.26) : (0.55 + Math.random() * 0.78);
+            },
+            pickGustKind() {
+                const r = Math.random();
+                return r < 0.60 ? 'petal' : (r < 0.78 ? 'twin' : (r < 0.90 ? 'blossom' : 'heart'));
+            },
+            assignSparkSlot(sp, { isMobile, isMain }) {
+                sp.noBreath = false;
+                if (isMain) {
+                    const pType = Math.random();
+                    if (pType < 0.65) {
+                        sp.slotCol = Math.floor(Math.random() * 3);
+                        sp.slotRow = 0;
+                    } else if (pType < 0.85) {
+                        sp.slotCol = 3;
+                        sp.slotRow = 0;
+                    } else {
+                        sp.slotCol = 2;
+                        sp.slotRow = 1;
+                    }
+                    sp.size = isMobile ? (0.18 + Math.random() * 0.09) : (0.21 + Math.random() * 0.10);
+                    sp.isAdditive = false;
+                } else {
+                    sp.slotCol = Math.random() < 0.5 ? 2 : 3;
+                    sp.slotRow = 2;
+                    sp.size = 0.14 + Math.random() * 0.10;
+                    sp.isAdditive = true;
+                }
+            }
+        },
+        winter: {
+            buildPalette: buildWinterPalette,
+            drawAtlas: drawWinterAtlas,
+            physics: {
+                windScale: 0.68,
+                sparkGravity: 0.036,
+                gustVyBoost: 1.38,
+                gustVxBase: 0.32,
+                gustVxSpan: 0.42,
+                sparkAngleSpeedSpan: 0.042,
+                sparkFlipSpeedBase: 0.024,
+                sparkFlipSpeedSpan: 0.024,
+                flattenFlip: false
+            },
+            assignVisual(p, { darkTone, isMobile, forceKind, preservePhase }) {
+                const roll = Math.random();
+                let kind = forceKind;
+                if (!kind) {
+                    if (roll < 0.44) kind = 'flake';
+                    else if (roll < 0.64) kind = 'snowdot';
+                    else if (roll < 0.76) kind = 'rosette';
+                    else if (roll < 0.81) kind = 'heart';
+                    else if (roll < 0.90) kind = 'bokeh';
+                    else kind = 'dust';
+                }
+                p.kind = kind;
+
+                if (kind === 'flake') {
+                    p.slotCol = Math.floor(Math.random() * 3);
+                    p.slotRow = 0;
+                    p.isAdditive = false;
+                    p.size = isMobile ? (0.21 + Math.random() * 0.12) : (0.24 + Math.random() * 0.15);
+                    p.vy = 0.56 + Math.random() * 0.72;
+                    p.vx = (Math.random() - 0.5) * 0.34;
+                    p.opacity = darkTone ? (0.62 + Math.random() * 0.28) : (0.68 + Math.random() * 0.24);
+                } else if (kind === 'snowdot') {
+                    p.slotCol = Math.random() < 0.58 ? 0 : 1;
+                    p.slotRow = 1;
+                    p.isAdditive = false;
+                    p.size = isMobile ? (0.15 + Math.random() * 0.10) : (0.17 + Math.random() * 0.12);
+                    p.vy = 0.46 + Math.random() * 0.62;
+                    p.vx = (Math.random() - 0.5) * 0.30;
+                    p.opacity = darkTone ? (0.58 + Math.random() * 0.30) : (0.66 + Math.random() * 0.24);
+                } else if (kind === 'rosette') {
+                    p.slotCol = 3;
+                    p.slotRow = 0;
+                    p.isAdditive = false;
+                    p.size = isMobile ? (0.22 + Math.random() * 0.10) : (0.25 + Math.random() * 0.13);
+                    p.vy = 0.52 + Math.random() * 0.66;
+                    p.vx = (Math.random() - 0.5) * 0.32;
+                    p.opacity = darkTone ? (0.60 + Math.random() * 0.28) : (0.66 + Math.random() * 0.22);
+                } else if (kind === 'heart') {
+                    p.slotCol = 2;
+                    p.slotRow = 1;
+                    p.isAdditive = false;
+                    p.size = isMobile ? (0.19 + Math.random() * 0.08) : (0.22 + Math.random() * 0.10);
+                    p.vy = 0.54 + Math.random() * 0.64;
+                    p.vx = (Math.random() - 0.5) * 0.32;
+                    p.opacity = darkTone ? (0.58 + Math.random() * 0.26) : (0.64 + Math.random() * 0.22);
+                } else if (kind === 'bokeh') {
+                    // 近景镜头柔焦虚化大雪花（轻盈通透，不遮挡文字）
+                    p.slotCol = Math.random() < 0.58 ? 0 : 1;
+                    p.slotRow = 2;
+                    p.isAdditive = false;
+                    p.size = isMobile ? (0.42 + Math.random() * 0.22) : (0.52 + Math.random() * 0.30);
+                    p.vy = 0.86 + Math.random() * 0.92;
+                    p.vx = (Math.random() - 0.5) * 0.42;
+                    p.opacity = darkTone ? (0.30 + Math.random() * 0.16) : (0.36 + Math.random() * 0.18);
+                } else {
+                    // 冰晶微光星尘 / 霜芒
+                    const dPick = Math.random();
+                    if (dPick < 0.34) { p.slotCol = 3; p.slotRow = 1; }
+                    else if (dPick < 0.68) { p.slotCol = 2; p.slotRow = 2; }
+                    else { p.slotCol = 3; p.slotRow = 2; }
+                    p.isAdditive = true;
+                    p.size = isMobile ? (0.15 + Math.random() * 0.10) : (0.18 + Math.random() * 0.12);
+                    p.vy = -(0.12 + Math.random() * 0.22);
+                    p.vx = (Math.random() - 0.5) * 0.22;
+                    p.opacity = darkTone ? (0.50 + Math.random() * 0.38) : (0.48 + Math.random() * 0.34);
+                }
+
+                if (!preservePhase) {
+                    p.angle = Math.random() * Math.PI * 2;
+                    p.flip = Math.random() * Math.PI * 2;
+                    p.sway = Math.random() * Math.PI * 2;
+                }
+                p.angleSpeed = (Math.random() - 0.5) * (kind === 'bokeh' ? 0.008 : (kind === 'snowdot' ? 0.010 : 0.015));
+                p.flipSpeed = 0.010 + Math.random() * 0.018;
+                p.swaySpeed = 0.013 + Math.random() * 0.018;
+                p.swayAmp = kind === 'dust' ? (0.22 + Math.random() * 0.24) : (0.44 + Math.random() * 0.64);
+            },
+            pickGustKind() {
+                const r = Math.random();
+                return r < 0.54 ? 'flake' : (r < 0.74 ? 'snowdot' : (r < 0.88 ? 'rosette' : 'heart'));
+            },
+            assignSparkSlot(sp, { isMobile, isMain }) {
+                if (isMain) {
+                    const pType = Math.random();
+                    if (pType < 0.52) {
+                        sp.slotCol = Math.floor(Math.random() * 3);
+                        sp.slotRow = 0;
+                        sp.noBreath = false;
+                    } else if (pType < 0.72) {
+                        sp.slotCol = 3;
+                        sp.slotRow = 0;
+                        sp.noBreath = false;
+                    } else if (pType < 0.88) {
+                        sp.slotCol = Math.random() < 0.6 ? 0 : 1;
+                        sp.slotRow = 1;
+                        sp.noBreath = true;
+                    } else {
+                        sp.slotCol = 2;
+                        sp.slotRow = 1;
+                        sp.noBreath = false;
+                    }
+                    sp.size = isMobile ? (0.18 + Math.random() * 0.09) : (0.21 + Math.random() * 0.11);
+                    sp.isAdditive = false;
+                } else {
+                    const dPick = Math.random();
+                    if (dPick < 0.34) { sp.slotCol = 3; sp.slotRow = 1; }
+                    else if (dPick < 0.68) { sp.slotCol = 2; sp.slotRow = 2; }
+                    else { sp.slotCol = 3; sp.slotRow = 2; }
+                    sp.size = 0.14 + Math.random() * 0.10;
+                    sp.isAdditive = true;
+                    sp.noBreath = true;
+                }
+            }
+        }
+    };
+
+    function normalizeSeason(season) {
+        if (typeof season === 'string' && Object.prototype.hasOwnProperty.call(SEASON_ATLAS_BUILDERS, season)) {
+            return season;
+        }
+        return 'spring';
+    }
+
+    function getCurrentSeason() {
+        const attr = document.documentElement.getAttribute('data-season');
+        return normalizeSeason(attr);
+    }
+
+    function getSeasonRenderer(season) {
+        return SEASON_ATLAS_BUILDERS[normalizeSeason(season)] || SEASON_ATLAS_BUILDERS.spring;
+    }
+
+    // ── 单张离屏 Texture Atlas 预烘焙（按 season + theme + bothOnline 缓存，4×3 共 12 格） ──
+    const atlasCache = new Map();
+
+    function getSharedAtlas(theme, bothOnline, season = getCurrentSeason()) {
+        const normalizedSeason = normalizeSeason(season);
+        const key = `${normalizedSeason}_${theme === 'dark' ? 'dark' : 'light'}_${bothOnline ? '1' : '0'}`;
+        if (atlasCache.has(key)) return atlasCache.get(key);
+
+        const renderer = getSeasonRenderer(normalizedSeason);
+        const palette = renderer.buildPalette(theme, bothOnline);
+        const dpr = Math.min(Math.max(window.devicePixelRatio || 1, 1), 2);
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(ATLAS_CELL * ATLAS_COLS * dpr);
+        canvas.height = Math.round(ATLAS_CELL * ATLAS_ROWS * dpr);
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+            return {
+                canvas,
+                palette,
+                dpr,
+                cellPx: Math.round(ATLAS_CELL * dpr),
+                season: normalizedSeason,
+                renderer
+            };
+        }
+
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const drawSlot = (col, row, fn) => {
+            ctx.save();
+            ctx.translate(col * ATLAS_CELL + ATLAS_CELL * 0.5, row * ATLAS_CELL + ATLAS_CELL * 0.5);
+            fn(ctx);
+            ctx.restore();
+        };
+
+        renderer.drawAtlas(ctx, drawSlot, palette);
 
         const entry = {
             canvas,
             palette,
             dpr,
-            cellPx: Math.round(ATLAS_CELL * dpr)
+            cellPx: Math.round(ATLAS_CELL * dpr),
+            season: normalizedSeason,
+            renderer
         };
         atlasCache.set(key, entry);
         return entry;
@@ -350,11 +1268,13 @@
 
         let appearance = {
             theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light',
+            season: getCurrentSeason(),
             bothOnline: false
         };
         let atlasEntry = getSharedAtlas(
             config.alwaysDarkTone ? 'dark' : appearance.theme,
-            appearance.bothOnline
+            appearance.bothOnline,
+            appearance.season
         );
 
         let rafId = null;
@@ -415,7 +1335,8 @@
             decay: 0.015,
             slotCol: 0,
             slotRow: 0,
-            isAdditive: false
+            isAdditive: false,
+            noBreath: false
         }));
 
         // 按斜风投影权重均匀注入屏幕顶部与迎风左侧
@@ -425,7 +1346,7 @@
                 p.y = Math.random() * height;
                 return;
             }
-            const wind = config.baseWind;
+            const wind = config.baseWind * (atlasEntry.renderer?.physics?.windScale ?? 1);
             const drift = Math.abs(wind) * (height / Math.max(0.7, vy));
             if (wind >= 0.15) {
                 const leftWeight = height;
@@ -443,81 +1364,10 @@
             }
         }
 
-        function assignPetalVisual(p, forceKind = null) {
+        function assignPetalVisual(p, forceKind = null, preservePhase = false) {
             const darkTone = appearance.theme === 'dark' || config.alwaysDarkTone;
-            const roll = Math.random();
-            let kind = forceKind;
-            if (!kind) {
-                if (roll < 0.52) kind = 'petal';
-                else if (roll < 0.66) kind = 'twin';
-                else if (roll < 0.76) kind = 'blossom';
-                else if (roll < 0.81) kind = 'heart';
-                else if (roll < 0.90) kind = 'bokeh';
-                else kind = 'dust';
-            }
-            p.kind = kind;
-
-            if (kind === 'petal') {
-                p.slotCol = Math.floor(Math.random() * 3);
-                p.slotRow = 0;
-                p.isAdditive = false;
-                p.size = isMobile ? (0.20 + Math.random() * 0.11) : (0.23 + Math.random() * 0.14);
-                p.vy = 0.85 + Math.random() * 1.15;
-                p.vx = (Math.random() - 0.5) * 0.45;
-                p.opacity = darkTone ? (0.54 + Math.random() * 0.28) : (0.64 + Math.random() * 0.24);
-            } else if (kind === 'twin') {
-                p.slotCol = Math.random() < 0.5 ? 0 : 1;
-                p.slotRow = 1;
-                p.isAdditive = false;
-                p.size = isMobile ? (0.23 + Math.random() * 0.10) : (0.26 + Math.random() * 0.13);
-                p.vy = 0.80 + Math.random() * 1.02;
-                p.vx = (Math.random() - 0.5) * 0.42;
-                p.opacity = darkTone ? (0.52 + Math.random() * 0.26) : (0.62 + Math.random() * 0.22);
-            } else if (kind === 'blossom') {
-                p.slotCol = 3;
-                p.slotRow = 0;
-                p.isAdditive = false;
-                p.size = isMobile ? (0.20 + Math.random() * 0.10) : (0.24 + Math.random() * 0.12);
-                p.vy = 0.74 + Math.random() * 0.94;
-                p.vx = (Math.random() - 0.5) * 0.38;
-                p.opacity = darkTone ? (0.54 + Math.random() * 0.26) : (0.62 + Math.random() * 0.24);
-            } else if (kind === 'heart') {
-                p.slotCol = 2;
-                p.slotRow = 1;
-                p.isAdditive = false;
-                p.size = isMobile ? (0.18 + Math.random() * 0.08) : (0.21 + Math.random() * 0.10);
-                p.vy = 0.78 + Math.random() * 0.96;
-                p.vx = (Math.random() - 0.5) * 0.4;
-                p.opacity = darkTone ? (0.52 + Math.random() * 0.24) : (0.60 + Math.random() * 0.22);
-            } else if (kind === 'bokeh') {
-                // 近景镜头柔焦虚化大花瓣（薄纱低透明度，飘过卡片前方拉出电影景深）
-                p.slotCol = Math.random() < 0.62 ? 0 : 1;
-                p.slotRow = 2;
-                p.isAdditive = false;
-                p.size = isMobile ? (0.42 + Math.random() * 0.22) : (0.54 + Math.random() * 0.30);
-                p.vy = 1.18 + Math.random() * 1.25;
-                p.vx = (Math.random() - 0.5) * 0.55;
-                p.opacity = darkTone ? (0.30 + Math.random() * 0.16) : (0.36 + Math.random() * 0.18);
-            } else {
-                // 细腻微光星尘
-                const dPick = Math.random();
-                if (dPick < 0.34) { p.slotCol = 3; p.slotRow = 1; }
-                else if (dPick < 0.68) { p.slotCol = 2; p.slotRow = 2; }
-                else { p.slotCol = 3; p.slotRow = 2; }
-                p.isAdditive = true;
-                p.size = isMobile ? (0.15 + Math.random() * 0.10) : (0.18 + Math.random() * 0.12);
-                p.vy = -(0.16 + Math.random() * 0.28);
-                p.vx = (Math.random() - 0.5) * 0.26;
-                p.opacity = darkTone ? (0.46 + Math.random() * 0.38) : (0.42 + Math.random() * 0.32);
-            }
-
-            p.angle = Math.random() * Math.PI * 2;
-            p.angleSpeed = (Math.random() - 0.5) * (kind === 'bokeh' ? 0.015 : 0.028);
-            p.flip = Math.random() * Math.PI * 2;
-            p.flipSpeed = 0.018 + Math.random() * 0.032;
-            p.sway = Math.random() * Math.PI * 2;
-            p.swaySpeed = 0.016 + Math.random() * 0.024;
-            p.swayAmp = kind === 'dust' ? (0.24 + Math.random() * 0.26) : (0.55 + Math.random() * 0.78);
+            const renderer = atlasEntry.renderer || getSeasonRenderer(appearance.season);
+            renderer.assignVisual(p, { darkTone, isMobile, forceKind, preservePhase });
         }
 
         function resetParticle(p, initSpawn) {
@@ -646,6 +1496,8 @@
                 slot.maxRadius = optionsOverride.rippleRadius || (isMobile ? 46 : 58);
             }
 
+            const renderer = atlasEntry.renderer || getSeasonRenderer(appearance.season);
+            const physics = renderer.physics;
             const count = Math.min(burstCount, isMobile ? 10 : 14);
             const petalRatio = typeof optionsOverride.petalRatio === 'number' ? optionsOverride.petalRatio : 0.70;
             let spawned = 0;
@@ -664,30 +1516,11 @@
                 sp.life = 1.0;
                 sp.decay = 0.012 + Math.random() * 0.011;
                 sp.angle = Math.random() * Math.PI * 2;
-                sp.angleSpeed = (Math.random() - 0.5) * 0.08;
+                sp.angleSpeed = (Math.random() - 0.5) * physics.sparkAngleSpeedSpan;
                 sp.flip = Math.random() * Math.PI * 2;
-                sp.flipSpeed = 0.05 + Math.random() * 0.04;
+                sp.flipSpeed = physics.sparkFlipSpeedBase + Math.random() * physics.sparkFlipSpeedSpan;
 
-                if (Math.random() < petalRatio) {
-                    const pType = Math.random();
-                    if (pType < 0.65) {
-                        sp.slotCol = Math.floor(Math.random() * 3);
-                        sp.slotRow = 0;
-                    } else if (pType < 0.85) {
-                        sp.slotCol = 3;
-                        sp.slotRow = 0;
-                    } else {
-                        sp.slotCol = 2;
-                        sp.slotRow = 1;
-                    }
-                    sp.size = isMobile ? (0.18 + Math.random() * 0.09) : (0.21 + Math.random() * 0.10);
-                    sp.isAdditive = false;
-                } else {
-                    sp.slotCol = Math.random() < 0.5 ? 2 : 3;
-                    sp.slotRow = 2;
-                    sp.size = 0.14 + Math.random() * 0.10;
-                    sp.isAdditive = true;
-                }
+                renderer.assignSparkSlot(sp, { isMobile, isMain: Math.random() < petalRatio });
                 spawned++;
             }
         }
@@ -721,18 +1554,18 @@
                 petalRatio: 0.75
             });
 
-            // 注入一波浪漫迎风加速水彩桃花瓣（随自然飞出屏幕自动回收，零生硬消失）
+            // 注入一波浪漫迎风加速季节粒子（春季花雨 / 冬季漫天雪晶阵风，随飞出屏幕自动回收）
+            const renderer = atlasEntry.renderer || getSeasonRenderer(appearance.season);
+            const physics = renderer.physics;
             const extraCount = ambientMode === 'light'
                 ? (isMobile ? 6 : 10)
                 : (isMobile ? 11 : 18);
 
             for (let i = 0; i < extraCount && gustPetals.length < MAX_GUST_PETALS; i++) {
                 const gp = {};
-                const r = Math.random();
-                const kind = r < 0.60 ? 'petal' : (r < 0.78 ? 'twin' : (r < 0.90 ? 'blossom' : 'heart'));
-                assignPetalVisual(gp, kind);
-                gp.vy *= 1.48;
-                gp.vx += 0.45 + Math.random() * 0.55;
+                assignPetalVisual(gp, renderer.pickGustKind(), false);
+                gp.vy *= physics.gustVyBoost;
+                gp.vx += physics.gustVxBase + Math.random() * physics.gustVxSpan;
                 gp.opacity = Math.min(0.88, gp.opacity + 0.10);
                 gp.x = Math.random() * (width + 180) - 120;
                 gp.y = -24 - Math.random() * (height * 0.42);
@@ -781,7 +1614,8 @@
         function update(dtSec) {
             simTime += dtSec;
             const step = dtSec * 60;
-            const globalWind = config.baseWind + Math.sin(simTime * 0.65) * 0.30 + Math.cos(simTime * 0.28) * 0.18;
+            const physics = (atlasEntry.renderer || getSeasonRenderer(appearance.season)).physics;
+            const globalWind = (config.baseWind + Math.sin(simTime * 0.65) * 0.30 + Math.cos(simTime * 0.28) * 0.18) * physics.windScale;
 
             for (let i = 0; i < particles.length; i++) {
                 const out = updateSinglePetal(particles[i], step, globalWind, false);
@@ -804,6 +1638,7 @@
             }
 
             const drag = Math.pow(0.955, step);
+            const sparkGravity = physics.sparkGravity;
             for (let i = 0; i < MAX_SPARKS; i++) {
                 const sp = sparks[i];
                 if (!sp.active) continue;
@@ -811,7 +1646,7 @@
                 sp.y += sp.vy * step;
                 sp.vx *= drag;
                 sp.vy *= drag;
-                sp.vy += 0.055 * step; // 轻盈重力沉降
+                sp.vy += sparkGravity * step; // 轻盈重力沉降
                 sp.angle += sp.angleSpeed * step;
                 sp.flip += sp.flipSpeed * step;
                 sp.life -= sp.decay * step;
@@ -827,24 +1662,29 @@
             }
         }
 
-        function drawParticleSprite(p, atlasImg, cellPx, halfCell) {
+        function drawParticleSprite(p, atlasImg, cellPx, halfCell, flattenFlip) {
             const cos = Math.cos(p.angle);
             const sin = Math.sin(p.angle);
             let sx = p.size;
             let sy = p.size;
             let alpha = p.opacity;
 
-            if (p.kind === 'petal' || p.kind === 'twin' || p.kind === 'heart') {
-                const f = Math.sin(p.flip);
-                sx *= (f >= 0 ? Math.max(0.24, f) : Math.min(-0.24, f));
-            } else if (p.kind === 'blossom') {
-                const f = 0.62 + Math.abs(Math.sin(p.flip * 0.8)) * 0.38;
-                sx *= f;
-            } else if (p.kind === 'dust') {
+            if (p.kind === 'dust') {
                 const breath = 0.70 + Math.sin(p.sway * 1.8) * 0.30;
                 sx *= breath;
                 sy *= breath;
                 alpha *= (0.62 + 0.38 * breath);
+            } else if (flattenFlip) {
+                if (p.kind === 'petal' || p.kind === 'twin' || p.kind === 'heart') {
+                    const f = Math.sin(p.flip);
+                    sx *= (f >= 0 ? Math.max(0.24, f) : Math.min(-0.24, f));
+                } else if (p.kind === 'blossom') {
+                    const f = 0.62 + Math.abs(Math.sin(p.flip * 0.8)) * 0.38;
+                    sx *= f;
+                }
+            } else if (p.kind === 'flake' || p.kind === 'rosette' || p.kind === 'heart') {
+                // 冬季六角雪晶：温和缓慢自转 + 极轻微透视呼吸，避免压成细线破坏雪花几何美感
+                sx *= (0.82 + 0.18 * Math.abs(Math.sin(p.flip * 0.5)));
             }
 
             ctx.globalAlpha = alpha;
@@ -876,26 +1716,34 @@
             const cellPx = atlasEntry.cellPx;
             const halfCell = ATLAS_CELL * 0.5;
             const useAdditive = atlasEntry.palette.isDark;
+            const flattenFlip = (atlasEntry.renderer || getSeasonRenderer(appearance.season)).physics.flattenFlip;
 
-            // Pass 1：主水彩半透明桃花雨（普通混合，清晰通透不糊字）
+            // Pass 1：主季节氛围粒子（春季水彩桃花雨 / 冬季晶莹飘雪，普通混合清晰通透不糊字）
             ctx.globalCompositeOperation = 'source-over';
             for (let i = 0; i < particles.length; i++) {
                 const p = particles[i];
                 if (useAdditive && p.isAdditive) continue;
-                drawParticleSprite(p, atlasImg, cellPx, halfCell);
+                drawParticleSprite(p, atlasImg, cellPx, halfCell, flattenFlip);
             }
             for (let i = 0; i < gustPetals.length; i++) {
-                drawParticleSprite(gustPetals[i], atlasImg, cellPx, halfCell);
+                drawParticleSprite(gustPetals[i], atlasImg, cellPx, halfCell, flattenFlip);
             }
 
-            // 点击散开的半透明水彩桃花瓣
+            // 点击散开的半透明花瓣 / 冰雪晶花
             for (let i = 0; i < MAX_SPARKS; i++) {
                 const sp = sparks[i];
                 if (!sp.active || (useAdditive && sp.isAdditive)) continue;
                 const cos = Math.cos(sp.angle);
                 const sin = Math.sin(sp.angle);
-                const f = Math.sin(sp.flip);
-                const flipScale = f >= 0 ? Math.max(0.28, f) : Math.min(-0.28, f);
+                let flipScale = 1;
+                if (!sp.isAdditive) {
+                    if (flattenFlip) {
+                        const f = Math.sin(sp.flip);
+                        flipScale = f >= 0 ? Math.max(0.28, f) : Math.min(-0.28, f);
+                    } else if (!sp.noBreath) {
+                        flipScale = 0.82 + 0.18 * Math.abs(Math.sin(sp.flip * 0.5));
+                    }
+                }
                 const baseScale = sp.size * (0.48 + 0.52 * sp.life);
                 const sx = sp.isAdditive ? baseScale : baseScale * flipScale;
                 const sy = baseScale;
@@ -921,13 +1769,13 @@
                 );
             }
 
-            // Pass 2：深色模式光学叠加微光星尘（lighter 真实星光感）
+            // Pass 2：深色模式光学叠加微光星尘 / 冰晶霜芒（lighter 真实星光感）
             if (useAdditive) {
                 ctx.globalCompositeOperation = 'lighter';
                 for (let i = 0; i < particles.length; i++) {
                     const p = particles[i];
                     if (!p.isAdditive) continue;
-                    drawParticleSprite(p, atlasImg, cellPx, halfCell);
+                    drawParticleSprite(p, atlasImg, cellPx, halfCell, flattenFlip);
                 }
                 for (let i = 0; i < MAX_SPARKS; i++) {
                     const sp = sparks[i];
@@ -1107,14 +1955,46 @@
                 reconcile();
             },
             setAppearance(next = {}) {
-                const nextTheme = next.theme === 'dark' ? 'dark' : 'light';
-                const nextOnline = Boolean(next.bothOnline);
-                if (appearance.theme === nextTheme && appearance.bothOnline === nextOnline) return;
-                appearance = { theme: nextTheme, bothOnline: nextOnline };
+                const nextTheme = next.theme !== undefined
+                    ? (next.theme === 'dark' ? 'dark' : 'light')
+                    : appearance.theme;
+                const nextOnline = next.bothOnline !== undefined
+                    ? Boolean(next.bothOnline)
+                    : appearance.bothOnline;
+                const nextSeason = next.season !== undefined
+                    ? normalizeSeason(next.season)
+                    : (document.documentElement.hasAttribute('data-season')
+                        ? getCurrentSeason()
+                        : appearance.season);
+
+                const themeChanged = appearance.theme !== nextTheme;
+                const onlineChanged = appearance.bothOnline !== nextOnline;
+                const seasonChanged = appearance.season !== nextSeason;
+                if (!themeChanged && !onlineChanged && !seasonChanged) return;
+
+                appearance = { theme: nextTheme, season: nextSeason, bothOnline: nextOnline };
                 atlasEntry = getSharedAtlas(
                     config.alwaysDarkTone ? 'dark' : appearance.theme,
-                    appearance.bothOnline
+                    appearance.bothOnline,
+                    appearance.season
                 );
+
+                // 切换季节时平滑重分配粒子外观属性（保持原有坐标 x/y 不闪烁重排）
+                if (seasonChanged) {
+                    const renderer = atlasEntry.renderer || getSeasonRenderer(appearance.season);
+                    const physics = renderer.physics;
+                    for (let i = 0; i < particles.length; i++) {
+                        assignPetalVisual(particles[i], null, true);
+                    }
+                    for (let i = 0; i < gustPetals.length; i++) {
+                        const gp = gustPetals[i];
+                        assignPetalVisual(gp, renderer.pickGustKind(), true);
+                        gp.vy *= physics.gustVyBoost;
+                        gp.vx += physics.gustVxBase + Math.random() * physics.gustVxSpan;
+                        gp.opacity = Math.min(0.88, gp.opacity + 0.10);
+                    }
+                }
+
                 if (options.syncResonanceAttr) {
                     if (nextOnline) {
                         document.documentElement.setAttribute('data-resonance', 'online');
@@ -1147,6 +2027,7 @@
                 return {
                     running: rafId !== null,
                     ambientMode,
+                    season: appearance.season,
                     particleCount: particles.length,
                     gustCount: gustPetals.length,
                     qualityScale,
@@ -1220,6 +2101,7 @@
         ctrl.setAmbientMode(getAmbientMode());
         ctrl.setAppearance({
             theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light',
+            season: getCurrentSeason(),
             bothOnline: typeof bothOnline !== 'undefined' && Boolean(bothOnline)
         });
         ctrl.setRouteActive(true);
@@ -1230,26 +2112,32 @@
         profileController.setRouteActive(false);
     };
 
-    // ── 3. 全站氛围档位与主题广播同步接口 ──
+    // ── 3. 全站氛围档位、主题与季节广播同步接口 ──
     const extraControllers = new Set();
     window.registerAmbientController = function registerAmbientController(ctrl) {
         if (ctrl) extraControllers.add(ctrl);
         return () => extraControllers.delete(ctrl);
     };
 
-    window.syncAllAmbientEffects = function syncAllAmbientEffects({ mode, theme, bothOnline: online } = {}) {
+    window.syncAllAmbientEffects = function syncAllAmbientEffects({ mode, theme, season, bothOnline: online } = {}) {
         const targets = [homeController, profileController, ...extraControllers].filter(Boolean);
         targets.forEach(ctrl => {
             if (mode !== undefined) ctrl.setAmbientMode(mode);
-            if (theme !== undefined || online !== undefined) {
-                ctrl.setAppearance({
+            if (theme !== undefined || season !== undefined || online !== undefined) {
+                const nextAppearance = {
                     theme: theme !== undefined
                         ? theme
                         : (document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'),
                     bothOnline: online !== undefined
                         ? Boolean(online)
                         : (typeof bothOnline !== 'undefined' && Boolean(bothOnline))
-                });
+                };
+                if (season !== undefined) {
+                    nextAppearance.season = season;
+                } else if (document.documentElement.hasAttribute('data-season')) {
+                    nextAppearance.season = getCurrentSeason();
+                }
+                ctrl.setAppearance(nextAppearance);
             }
         });
     };
