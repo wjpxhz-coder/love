@@ -1906,7 +1906,7 @@ body.app-page-settled .app-utility-bar {
 
     .mood-calendar-day,
     .mood-calendar-spacer {
-        min-height: 68px;
+        min-height: 55px;
     }
 
     .mood-checkin-label {
