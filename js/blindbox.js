@@ -260,7 +260,11 @@ function renderBlindBoxMoment(moment) {
                                 wrap.appendChild(media);
                                 const badge = document.createElement('span');
                                 badge.className = 'moment-video-badge';
-                                badge.textContent = '▶';
+                                if (typeof window.createIconNode === 'function') {
+                                    badge.appendChild(window.createIconNode('video', { tone: 'on-brand', size: 12 }));
+                                } else {
+                                    badge.textContent = '▶';
+                                }
                                 wrap.appendChild(badge);
                                 wrap.dataset.mediaIndex = String(index);
                                 grid.appendChild(wrap);
@@ -294,12 +298,20 @@ function renderBlindBoxMoment(moment) {
 
     const prompt = document.createElement('div');
     prompt.className = 'blind-box-prompt';
-    prompt.textContent = '✨ 还记得这一天吗？';
+    if (typeof window.setIconWithText === 'function') {
+        window.setIconWithText(prompt, 'sparkles', '还记得这一天吗？', { size: 15 });
+    } else {
+        prompt.textContent = '✨ 还记得这一天吗？';
+    }
 
     const locateButton = document.createElement('button');
     locateButton.type = 'button';
     locateButton.className = 'btn-cancel blind-box-locate';
-    locateButton.textContent = '📍 定位到原文';
+    if (typeof window.setIconWithText === 'function') {
+        window.setIconWithText(locateButton, 'pin', '定位到原文', { size: 14 });
+    } else {
+        locateButton.textContent = '📍 定位到原文';
+    }
     locateButton.addEventListener('click', locateToMoment);
     content.append(meta, prompt, locateButton);
 
@@ -460,10 +472,14 @@ window.exportBlindBoxPolaroid = async function() {
     }
 
     const btn = document.getElementById('btn-blindbox-polaroid');
-    const prevLabel = btn ? btn.textContent : '';
+    const prevNodes = btn ? Array.from(btn.childNodes).map(n => n.cloneNode(true)) : [];
     if (btn) {
         btn.disabled = true;
-        btn.textContent = '⏳ 正在显影拍立得...';
+        if (typeof window.setIconWithText === 'function') {
+            window.setIconWithText(btn, 'hourglass', '正在显影拍立得...', { size: 16 });
+        } else {
+            btn.textContent = '⏳ 正在显影拍立得...';
+        }
     }
 
     try {
@@ -683,7 +699,13 @@ window.exportBlindBoxPolaroid = async function() {
     } finally {
         if (btn) {
             btn.disabled = false;
-            btn.textContent = prevLabel || '📸 生成拍立得纪念卡';
+            if (prevNodes.length) {
+                btn.replaceChildren(...prevNodes);
+            } else if (typeof window.setIconWithText === 'function') {
+                window.setIconWithText(btn, 'camera', '生成拍立得纪念卡', { size: 16 });
+            } else {
+                btn.textContent = '📸 生成拍立得纪念卡';
+            }
         }
     }
 };

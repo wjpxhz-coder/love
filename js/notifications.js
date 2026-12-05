@@ -338,7 +338,11 @@ function createNotificationItem(notification) {
     if (isAIComment) {
         const aiActor = document.createElement('strong');
         aiActor.className = 'ai-notification-actor';
-        aiActor.textContent = '🤖 感情小助手';
+        if (typeof window.setIconWithText === 'function') {
+            window.setIconWithText(aiActor, 'ai-bot', '感情小助手', { size: 15 });
+        } else {
+            aiActor.textContent = '🤖 感情小助手';
+        }
         headline.append(aiActor, document.createTextNode(' 发表了评论'));
     } else if (isLikeAIComment) {
         const actor = document.createElement('strong');
@@ -413,7 +417,11 @@ function createMoodReminderItem(reminder) {
 
     const headline = document.createElement('div');
     const title = document.createElement('strong');
-    title.textContent = '🌈 今日心情提醒';
+    if (typeof window.setIconWithText === 'function') {
+        window.setIconWithText(title, 'rainbow', '今日心情提醒', { size: 15 });
+    } else {
+        title.textContent = '🌈 今日心情提醒';
+    }
     headline.appendChild(title);
     item.appendChild(headline);
 

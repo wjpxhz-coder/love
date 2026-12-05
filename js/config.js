@@ -13,9 +13,9 @@ let hasMore = true;
 
 
 const ANNIVERSARIES = [
-    { name: '在一起', icon: '💑', month: 5,  day: 23 },
-    { name: '小奚生日', icon: '🎂', month: 7,  day: 11 },
-    { name: '小蛇生日', icon: '🎂', month: 8,  day: 15 },
+    { name: '在一起', icon: '💑', iconId: 'couple', month: 5,  day: 23 },
+    { name: '小奚生日', icon: '🎂', iconId: 'cake', month: 7,  day: 11 },
+    { name: '小蛇生日', icon: '🎂', iconId: 'cake', month: 8,  day: 15 },
 ];
 
 const SUPABASE_URL = 'https://tveiegolbotlqpjpwpes.supabase.co';
@@ -625,12 +625,14 @@ window.getSafeFileExtension = getSafeFileExtension;
 window.removeStorageObjects = removeStorageObjects;
 
 // ── 版本与更新日志 ──
-const APP_VERSION = 'v4.7.1';
+const APP_VERSION = 'v4.8.0';
 const CONFIG = {
-    version: 'v4.7.1',
+    version: 'v4.8.0',
     date: '2026-12-05',
-    title: '心情日历格子比例与移动端排版精调 🌈📱',
+    title: '全站软萌双色粉彩风定制图标系统上线 ✨🎨',
     features: [
+        '全新设计并落地 68 枚软萌双色粉彩风 SVG 矢量图标（覆盖动态互动、评论赞/回复/撤回、感情小助手、悬浮球、恋爱手账、个人主页与系统设置），全量绑定「春季樱粉 / 冬季冰雪 × 浅色 / 深色」四套皮肤令牌，彻底告别不同设备上的生硬系统 Emoji 🎨✨',
+        '重点打磨高频情感互动细节：点赞爱心全站统一柔暖莓果粉红、区分温柔「时光回卷撤回」与「可掀盖彻底删除萌桶」、Agnes 感情小助手头顶天线随季节自动切换五瓣樱花或六瓣冰晶彩蛋，并配套轻盈 Q 弹微交互动画 💖❄️',
         '优化全端心情日历格子高度与排版细节：取消固定 6 行高度导致的 4/5 周月格子纵向拉长，按当月实际周数自然贴合；移动端单格收紧至 55px 紧凑比例，同时精调日期数字、✨📷 双徽标、双表情与三字摘要的间距留白，一屏观感更精致舒适 🌈📱',
         '全新「冬季冰雪」冰蓝主题皮肤上线，并搭建可扩展的四季皮肤架构：默认按日期自动流转（12–2 月为冬季冰雪，其余月份暂用春季樱粉），同时支持在「系统设置 → 空间主题」随时手动切换随季节自动 / 春季 / 冬季，配合 View Transition 丝滑过渡与首屏防闪屏 ❄️🌸',
         '全站浅色（晴雪冰蓝）与深色（极夜霜蓝）深度主题化改造：将首页、恋爱手账、心情日历、评论区、个人主页、登录页、AI 面板与各类弹窗中原本写死的粉色统一收口至语义化设计令牌，彻底告别跨季节串色 🧊💙',

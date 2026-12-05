@@ -146,10 +146,22 @@ function setMomentStarButtonState(button, isStarred) {
     button.setAttribute('aria-label', isStarred ? '取消收藏' : '收藏此动态');
     let iconSpan = button.querySelector('.star-btn-icon');
     let textSpan = button.querySelector('.star-btn-text');
+    const targetHref = isStarred ? '#icon-star-filled' : '#icon-star';
     if (iconSpan && textSpan) {
+        const svgEl = iconSpan.querySelector('svg');
+        const useEl = iconSpan.querySelector('use');
+        if (svgEl && useEl) {
+            svgEl.classList.add('k-icon', 'svg-icon');
+            svgEl.classList.toggle('k-icon--gold', isStarred);
+            if (useEl.getAttribute('href') !== targetHref) {
+                useEl.setAttribute('href', targetHref);
+            }
+        }
         textSpan.textContent = isStarred ? '已收藏' : '收藏';
     } else {
-        const icon = '<span class="star-btn-icon"><svg class="svg-icon" aria-hidden="true"><use href="#icon-star"/></svg></span>';
+        const icon = typeof window.renderIconHtml === 'function'
+            ? `<span class="star-btn-icon">${window.renderIconHtml(isStarred ? 'star-filled' : 'star', { tone: isStarred ? 'gold' : '', size: 15 })}</span>`
+            : `<span class="star-btn-icon"><svg class="k-icon svg-icon${isStarred ? ' k-icon--gold' : ''}" style="--k-icon-size:15px;" aria-hidden="true"><use href="${targetHref}"/></svg></span>`;
         button.innerHTML = `${icon}<span class="star-btn-text">${isStarred ? '已收藏' : '收藏'}</span>`;
     }
 }

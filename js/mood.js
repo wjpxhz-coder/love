@@ -319,7 +319,7 @@ function initMoodDropZone() {
         target,
         accept: 'image/*',
         promptText: '松开即可添加心情照片 🌸',
-        promptIcon: '📸',
+        promptIconId: 'camera',
         isEnabled: () => {
             const modal = document.getElementById('moodModal');
             return !!(modal && (modal.classList.contains('is-active') || modal.style.display !== 'none' || !modal.hidden));
@@ -718,11 +718,23 @@ async function enterMoodPage(route) {
         if (entry) {
             title.textContent = `编辑 ${formatMoodDateTitle(entry.date)} 的心情`;
         } else if (checkinDate < today) {
-            title.textContent = `补记 ${formatMoodDateTitle(checkinDate)} 的心情 📝`;
+            if (typeof window.setIconWithText === 'function') {
+                window.setIconWithText(title, 'note', `补记 ${formatMoodDateTitle(checkinDate)} 的心情`, { size: 19 });
+            } else {
+                title.textContent = `补记 ${formatMoodDateTitle(checkinDate)} 的心情 📝`;
+            }
         } else if (checkinDate > today) {
-            title.textContent = `预支 ${formatMoodDateTitle(checkinDate)} 的心情 🌱`;
+            if (typeof window.setIconWithText === 'function') {
+                window.setIconWithText(title, 'sparkles', `预支 ${formatMoodDateTitle(checkinDate)} 的心情`, { size: 19 });
+            } else {
+                title.textContent = `预支 ${formatMoodDateTitle(checkinDate)} 的心情 🌱`;
+            }
         } else {
-            title.textContent = '今日心情打卡 🌈';
+            if (typeof window.setIconWithText === 'function') {
+                window.setIconWithText(title, 'rainbow', '今日心情打卡', { size: 20 });
+            } else {
+                title.textContent = '今日心情打卡 🌈';
+            }
         }
     }
     if (submitButton) {
@@ -816,12 +828,24 @@ async function submitMood() {
             const totalFiles = moodSelectedFiles.length;
             for (let i = 0; i < totalFiles; i++) {
                 let file = moodSelectedFiles[i];
-                if (submitButton) submitButton.textContent = `⏳ 优化画质 (${i + 1}/${totalFiles})…`;
+                if (submitButton) {
+                    if (typeof window.setIconWithText === 'function') {
+                        window.setIconWithText(submitButton, 'hourglass', `优化画质 (${i + 1}/${totalFiles})…`, { size: 15 });
+                    } else {
+                        submitButton.textContent = `⏳ 优化画质 (${i + 1}/${totalFiles})…`;
+                    }
+                }
                 if (typeof compressImageFile === 'function') {
                     file = await compressImageFile(file);
                 }
 
-                if (submitButton) submitButton.textContent = `⏳ 上传照片 (${i + 1}/${totalFiles})…`;
+                if (submitButton) {
+                    if (typeof window.setIconWithText === 'function') {
+                        window.setIconWithText(submitButton, 'hourglass', `上传照片 (${i + 1}/${totalFiles})…`, { size: 15 });
+                    } else {
+                        submitButton.textContent = `⏳ 上传照片 (${i + 1}/${totalFiles})…`;
+                    }
+                }
                 const ext = getMoodFileExtension(file);
                 const fileName = `${storageDirectory}/${Date.now()}_${i}_${Math.random().toString(36).substring(2, 9)}.${ext}`;
                 const { error: upErr } = await supabaseClient.storage
@@ -1022,7 +1046,11 @@ function updateMoodCalendarCell(cell, dateKey, dayNumber, entries) {
             if (!star) {
                 star = document.createElement('span');
                 star.className = 'mood-special-star';
-                star.textContent = '✨';
+                if (typeof window.createIconNode === 'function') {
+                    star.appendChild(window.createIconNode('sparkles', { tone: 'gold', size: 10 }));
+                } else {
+                    star.textContent = '✨';
+                }
                 badges.prepend(star);
             }
         } else if (star) {
@@ -1034,7 +1062,11 @@ function updateMoodCalendarCell(cell, dateKey, dayNumber, entries) {
             if (!cam) {
                 cam = document.createElement('span');
                 cam.className = 'mood-camera-badge';
-                cam.textContent = '📷';
+                if (typeof window.createIconNode === 'function') {
+                    cam.appendChild(window.createIconNode('camera', { size: 10 }));
+                } else {
+                    cam.textContent = '📷';
+                }
                 badges.appendChild(cam);
             }
         } else if (cam) {
@@ -1175,7 +1207,14 @@ function updateMoodCheckinPrompt() {
     const label = document.getElementById('mood-checkin-label');
     const button = document.getElementById('mood-checkin-button');
     if (label) label.textContent = todayOwnMoodCount ? `今天已记录 ${todayOwnMoodCount} 次` : '今天心情怎么样？';
-    if (button) button.textContent = todayOwnMoodCount ? '✨ 再记一条' : '✨ 打卡心情';
+    if (button) {
+        const text = todayOwnMoodCount ? '再记一条' : '打卡心情';
+        if (typeof window.setIconWithText === 'function') {
+            window.setIconWithText(button, 'sparkles', text, { tone: 'on-brand', size: 16 });
+        } else {
+            button.textContent = `✨ ${text}`;
+        }
+    }
 }
 
 async function loadMoods(monthKey = currentMoodMonthKey || getCurrentMoodMonthKey(), options = {}) {
@@ -1382,7 +1421,11 @@ function createMoodDayEntry(entry) {
     if (isSpecial) {
         const specialBadge = document.createElement('span');
         specialBadge.className = 'mood-day-special-tag';
-        specialBadge.textContent = '✨ 特别纪念';
+        if (typeof window.setIconWithText === 'function') {
+            window.setIconWithText(specialBadge, 'sparkles', '特别纪念', { tone: 'gold', size: 13 });
+        } else {
+            specialBadge.textContent = '✨ 特别纪念';
+        }
         identity.appendChild(document.createTextNode(' '));
         identity.appendChild(specialBadge);
     }
@@ -1390,7 +1433,11 @@ function createMoodDayEntry(entry) {
     if (isMoodRetroactive(entry)) {
         const retroBadge = document.createElement('span');
         retroBadge.className = 'mood-day-retro-tag';
-        retroBadge.textContent = '📝 补记';
+        if (typeof window.setIconWithText === 'function') {
+            window.setIconWithText(retroBadge, 'note', '补记', { size: 13 });
+        } else {
+            retroBadge.textContent = '📝 补记';
+        }
         const createdDateKey = getAppDateKey(new Date(entry.created_at));
         retroBadge.title = createdDateKey ? `于 ${formatMoodDateTitle(createdDateKey)} 弥补记录` : '事后弥补记录';
         identity.appendChild(document.createTextNode(' '));
@@ -1506,11 +1553,23 @@ function createMoodDayEntry(entry) {
         const hugIcon = document.createElement('span');
         hugIcon.className = 'hug-icon';
         hugIcon.setAttribute('aria-hidden', 'true');
-        hugIcon.textContent = '🫂';
+        if (typeof window.createIconNode === 'function') {
+            hugIcon.appendChild(window.createIconNode('hug', { tone: 'heart', size: 16, anim: 'heart' }));
+        } else {
+            hugIcon.textContent = '🫂';
+        }
 
         const hugLabel = document.createElement('span');
         hugLabel.className = 'hug-label';
-        hugLabel.textContent = alreadyHugged ? '已抱抱 TA 💕' : '抱抱 TA';
+        if (alreadyHugged) {
+            if (typeof window.setIconWithText === 'function') {
+                window.setIconWithText(hugLabel, 'heart-filled', '已抱抱 TA', { tone: 'heart', size: 14, position: 'after' });
+            } else {
+                hugLabel.textContent = '已抱抱 TA 💕';
+            }
+        } else {
+            hugLabel.textContent = '抱抱 TA';
+        }
 
         if (alreadyHugged) {
             hugButton.classList.add('is-hugged');
@@ -1541,7 +1600,11 @@ function createMoodDayEntry(entry) {
                 }
                 if (entryKey) huggedMoodEntryIds.add(entryKey);
                 hugButton.classList.add('is-hugged');
-                hugLabel.textContent = '已抱抱 TA 💕';
+                if (typeof window.setIconWithText === 'function') {
+                    window.setIconWithText(hugLabel, 'heart-filled', '已抱抱 TA', { tone: 'heart', size: 14, position: 'after' });
+                } else {
+                    hugLabel.textContent = '已抱抱 TA 💕';
+                }
                 if (typeof spawnHearts === 'function') {
                     spawnHearts(originX, originY);
                 }
@@ -1574,13 +1637,23 @@ function updateMoodDayMarkButton(isSpecial) {
     const markButton = document.getElementById('mood-day-mark-button');
     if (markButton) {
         markButton.classList.toggle('is-active', Boolean(isSpecial));
-        markButton.textContent = isSpecial ? '✨ 已点亮金光' : '✨ 标记这天';
+        const markText = isSpecial ? '已点亮金光' : '标记这天';
+        if (typeof window.setIconWithText === 'function') {
+            window.setIconWithText(markButton, 'sparkles', markText, { tone: 'gold', size: 15 });
+        } else {
+            markButton.textContent = `✨ ${markText}`;
+        }
         markButton.title = isSpecial ? '点击取消这天的金光标记' : '点击为这一天点亮金光';
     }
     const emptyMarkBtn = document.getElementById('mood-day-empty-mark-btn');
     if (emptyMarkBtn) {
         emptyMarkBtn.classList.toggle('is-active', Boolean(isSpecial));
-        emptyMarkBtn.textContent = isSpecial ? '✨ 取消金光' : '✨ 点亮金光';
+        const emptyText = isSpecial ? '取消金光' : '点亮金光';
+        if (typeof window.setIconWithText === 'function') {
+            window.setIconWithText(emptyMarkBtn, 'sparkles', emptyText, { tone: 'gold', size: 16 });
+        } else {
+            emptyMarkBtn.textContent = `✨ ${emptyText}`;
+        }
     }
 }
 
@@ -1669,18 +1742,39 @@ async function enterMoodDayPage(route) {
         if (appendBox) appendBox.hidden = true;
 
         if (isFuture) {
-            if (emptyDecor) emptyDecor.textContent = '🌱';
+            if (emptyDecor) {
+                if (typeof window.createIconNode === 'function') {
+                    emptyDecor.replaceChildren(window.createIconNode('leaf-peace', { size: 34 }));
+                } else {
+                    emptyDecor.textContent = '🌱';
+                }
+            }
             if (emptyTip) emptyTip.textContent = '这是未来的日子，提前预支一份好心情吧～';
             if (emptyBtnGroup) emptyBtnGroup.hidden = false;
             if (emptyAddBtn) {
-                emptyAddBtn.textContent = '🌱 预支这天的心情';
+                if (typeof window.setIconWithText === 'function') {
+                    window.setIconWithText(emptyAddBtn, 'leaf-peace', '预支这天的心情', { size: 16 });
+                } else {
+                    emptyAddBtn.textContent = '🌱 预支这天的心情';
+                }
             }
         } else {
-            if (emptyDecor) emptyDecor.textContent = '✨';
+            if (emptyDecor) {
+                if (typeof window.createIconNode === 'function') {
+                    emptyDecor.replaceChildren(window.createIconNode('sparkles', { tone: 'gold', size: 34 }));
+                } else {
+                    emptyDecor.textContent = '✨';
+                }
+            }
             if (emptyTip) emptyTip.textContent = '这一天还没有心情记录～';
             if (emptyBtnGroup) emptyBtnGroup.hidden = false;
             if (emptyAddBtn) {
-                emptyAddBtn.textContent = isToday ? '✨ 记录今天的心情' : '🌈 补记这天的心情';
+                const btnText = isToday ? '记录今天的心情' : '补记这天的心情';
+                if (typeof window.setIconWithText === 'function') {
+                    window.setIconWithText(emptyAddBtn, isToday ? 'sparkles' : 'rainbow', btnText, { size: 16 });
+                } else {
+                    emptyAddBtn.textContent = `${isToday ? '✨' : '🌈'} ${btnText}`;
+                }
             }
         }
         updateMoodDayMarkButton(hasSpecialInDay);

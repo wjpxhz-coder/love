@@ -245,9 +245,22 @@ function setLoginErrorMessage(message) {
 function enterLoginPage() {
     const emailInput = document.getElementById('login-username');
     const passwordInput = document.getElementById('login-password');
+    const pwEyeBtn = document.getElementById('login-pw-eye');
 
     if (emailInput) emailInput.value = '';
-    if (passwordInput) passwordInput.value = '';
+    if (passwordInput) {
+        passwordInput.value = '';
+        passwordInput.type = 'password';
+    }
+    if (pwEyeBtn) {
+        if (typeof window.createIconNode === 'function') {
+            pwEyeBtn.replaceChildren(window.createIconNode('eye', { size: 17 }));
+        } else {
+            pwEyeBtn.textContent = '👁';
+        }
+        pwEyeBtn.setAttribute('aria-label', '显示密码');
+        pwEyeBtn.setAttribute('aria-pressed', 'false');
+    }
     setLoginErrorMessage('');
 
     const activateAfterTransition = () => {
@@ -290,7 +303,11 @@ function toggleLoginPwEye() {
 
     const showing = passwordInput.type === 'text';
     passwordInput.type = showing ? 'password' : 'text';
-    button.textContent = showing ? '👁' : '🙈';
+    if (typeof window.createIconNode === 'function') {
+        button.replaceChildren(window.createIconNode(showing ? 'eye' : 'eye-off', { size: 17 }));
+    } else {
+        button.textContent = showing ? '👁' : '🙈';
+    }
     button.setAttribute('aria-label', showing ? '显示密码' : '隐藏密码');
     button.setAttribute('aria-pressed', String(!showing));
 }
@@ -314,7 +331,7 @@ async function doLogin() {
         return;
     }
 
-    const originalText = button?.textContent || '进入我们的世界';
+    const originalContent = button ? Array.from(button.childNodes).map(n => n.cloneNode(true)) : [];
     if (button) {
         button.textContent = '登录中…';
         button.disabled = true;
@@ -332,7 +349,11 @@ async function doLogin() {
         setLoginErrorMessage('登录失败，请检查邮箱、密码和网络后重试。');
     } finally {
         if (button) {
-            button.textContent = originalText;
+            if (originalContent.length) {
+                button.replaceChildren(...originalContent);
+            } else {
+                button.textContent = '进入我们的世界';
+            }
             button.disabled = false;
         }
     }
@@ -451,7 +472,11 @@ function scrubPrivateDom() {
         profileAvatar.replaceChildren();
         const placeholder = document.createElement('div');
         placeholder.className = 'profile-avatar-placeholder';
-        placeholder.textContent = '🌸';
+        if (typeof window.createIconNode === 'function') {
+            placeholder.appendChild(window.createIconNode('season-emblem', { size: 34 }));
+        } else {
+            placeholder.textContent = '🌸';
+        }
         profileAvatar.appendChild(placeholder);
     }
     const editAvatar = document.getElementById('edit-avatar-circle');
@@ -460,7 +485,11 @@ function scrubPrivateDom() {
         const placeholder = document.createElement('span');
         placeholder.className = 'avatar-ph';
         placeholder.setAttribute('aria-hidden', 'true');
-        placeholder.textContent = '🌸';
+        if (typeof window.createIconNode === 'function') {
+            placeholder.appendChild(window.createIconNode('season-emblem', { size: 34 }));
+        } else {
+            placeholder.textContent = '🌸';
+        }
         editAvatar.appendChild(placeholder);
     }
 
@@ -510,7 +539,13 @@ function scrubPrivateDom() {
     }
 
     const momentTitle = document.getElementById('moment-modal-title');
-    if (momentTitle) momentTitle.textContent = '✨ 发布动态';
+    if (momentTitle) {
+        if (typeof window.setIconWithText === 'function') {
+            window.setIconWithText(momentTitle, 'sparkles', '发布动态', { size: 19 });
+        } else {
+            momentTitle.textContent = '✨ 发布动态';
+        }
+    }
     if (typeof selectedMoodScore !== 'undefined') selectedMoodScore = 0;
     document.querySelectorAll('.mood-emoji-btn').forEach(button => {
         button.classList.remove('selected');
@@ -577,7 +612,11 @@ async function resetAuthenticatedUI() {
         avatarButton.replaceChildren();
         const placeholder = document.createElement('div');
         placeholder.className = 'avatar-placeholder';
-        placeholder.textContent = '🌸';
+        if (typeof window.createIconNode === 'function') {
+            placeholder.appendChild(window.createIconNode('season-emblem', { size: 18 }));
+        } else {
+            placeholder.textContent = '🌸';
+        }
         avatarButton.appendChild(placeholder);
     }
 
