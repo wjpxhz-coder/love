@@ -56,6 +56,8 @@
     justify-content: center;
     gap: 6px;
     border-radius: var(--radius-pill);
+    white-space: nowrap;
+    flex-shrink: 0;
     transition:
         transform 0.25s var(--ease-spring-snappy),
         background-color 0.22s ease,
@@ -102,6 +104,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
     transition: transform 0.28s var(--ease-spring-snappy);
 }
 .comment-toggle-btn.is-toggling .comment-btn-icon {
@@ -631,7 +634,8 @@
             display: flex;
             align-items: center;
             gap: 8px;
-            flex-wrap: wrap;
+            flex-wrap: nowrap;
+            width: 100%;
         }
 
         .moment-like-btn,
@@ -651,6 +655,8 @@
             justify-content: center;
             gap: 6px;
             border-radius: var(--radius-pill);
+            white-space: nowrap;
+            flex-shrink: 0;
             transition:
                 transform 0.25s var(--ease-spring-snappy),
                 background-color 0.2s ease,
@@ -661,6 +667,15 @@
             font-weight: 600;
             outline: none;
             position: relative;
+        }
+
+        .moment-like-btn .ml-count,
+        .comment-toggle-btn .comment-btn-count,
+        .moment-star-btn .star-btn-text {
+            display: inline-flex;
+            align-items: center;
+            line-height: 1;
+            white-space: nowrap;
         }
 
         .moment-like-btn::after,
@@ -701,6 +716,8 @@
             transition: transform 0.35s var(--ease-spring-snappy);
             display: inline-flex;
             align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
         }
         .moment-like-btn.is-just-liked .ml-heart {
             animation: likePopIn 0.45s var(--ease-spring-snappy) both;
@@ -720,6 +737,8 @@
             transition: transform 0.35s var(--ease-spring-snappy);
             display: inline-flex;
             align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
         }
         .moment-star-btn.is-just-starred .star-btn-icon {
             animation: starPopIn 0.48s var(--ease-spring-snappy) both;
@@ -775,6 +794,117 @@
                 background: rgba(253, 224, 71, 0.15);
                 border-color: rgba(253, 224, 71, 0.3);
                 color: #fde047;
+            }
+        }
+
+        /* 移动端动态操作三连：严格单行三列网格，与卡片左右边界视觉齐平 */
+        @media (max-width: 480px) {
+            .moment-buttons-group {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) minmax(32%, auto) minmax(0, 1fr);
+                align-items: center;
+                gap: 8px;
+            }
+
+            .moment-buttons-group > .moment-like-btn,
+            .moment-buttons-group > .comment-toggle-btn,
+            .moment-buttons-group > .moment-star-btn {
+                width: 100%;
+                min-width: 0;
+                min-height: 32px;
+                padding: 0 6px;
+                font-size: 0.78rem;
+                gap: 4px;
+            }
+
+            .moment-buttons-group > .comment-toggle-btn {
+                padding: 0 10px;
+            }
+
+            .moment-buttons-group > .moment-like-btn .svg-icon,
+            .moment-buttons-group > .comment-toggle-btn .svg-icon,
+            .moment-buttons-group > .moment-star-btn .svg-icon {
+                width: 14px;
+                height: 14px;
+                --k-icon-size: 14px;
+            }
+
+            .moment-buttons-group > .comment-toggle-btn .comment-btn-chevron {
+                width: 11px;
+                height: 11px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .moment-buttons-group {
+                gap: 6px;
+            }
+
+            .moment-buttons-group > .comment-toggle-btn {
+                padding: 0 9px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .moment-buttons-group {
+                gap: 5px;
+            }
+
+            .moment-buttons-group > .moment-like-btn,
+            .moment-buttons-group > .comment-toggle-btn,
+            .moment-buttons-group > .moment-star-btn {
+                min-height: 30px;
+                padding: 0 5px;
+                font-size: 0.74rem;
+                gap: 3px;
+            }
+
+            .moment-buttons-group > .comment-toggle-btn {
+                padding: 0 7px;
+            }
+
+            .moment-buttons-group > .moment-like-btn .svg-icon,
+            .moment-buttons-group > .comment-toggle-btn .svg-icon,
+            .moment-buttons-group > .moment-star-btn .svg-icon {
+                width: 13px;
+                height: 13px;
+                --k-icon-size: 13px;
+            }
+
+            .moment-buttons-group > .comment-toggle-btn .comment-btn-chevron {
+                width: 10px;
+                height: 10px;
+            }
+        }
+
+        @media (max-width: 340px) {
+            .moment-buttons-group {
+                gap: 4px;
+            }
+
+            .moment-buttons-group > .moment-like-btn,
+            .moment-buttons-group > .comment-toggle-btn,
+            .moment-buttons-group > .moment-star-btn {
+                padding: 0 3px;
+                font-size: 0.7rem;
+                gap: 2px;
+            }
+
+            .moment-buttons-group > .comment-toggle-btn {
+                padding: 0 5px;
+            }
+
+            .moment-buttons-group > .moment-like-btn .svg-icon,
+            .moment-buttons-group > .comment-toggle-btn .svg-icon,
+            .moment-buttons-group > .moment-star-btn .svg-icon {
+                width: 12px;
+                height: 12px;
+                --k-icon-size: 12px;
+            }
+
+            .moment-buttons-group > .comment-toggle-btn .comment-btn-chevron {
+                width: 9px;
+                height: 9px;
             }
         }
 
