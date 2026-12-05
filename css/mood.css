@@ -283,11 +283,11 @@ body[data-auth-state="pending"] .mood-today-btn,
     font-size: 0.72em;
 }
 
-/* 6 行标准月历高度稳定锚定（6 × 74px + 5 × 5px = 469px），消除 4/5/6 周与首屏加载 CLS */
+/* 行高固定为舒适方正比例（74px），按当月实际 4/5/6 周自然贴合，避免将 4/5 周格子垂直拉长 */
 .mood-calendar-grid {
-    min-height: 469px;
-    grid-auto-rows: minmax(74px, 1fr);
-    align-content: stretch;
+    min-height: 0;
+    grid-auto-rows: minmax(74px, auto);
+    align-content: start;
     transition: opacity 0.22s var(--ios-ease-decel, ease);
 }
 
@@ -464,6 +464,8 @@ body[data-auth-state="pending"] .mood-today-btn,
     cursor: var(--cursor-text);
     display: -webkit-box;
     width: 100%;
+    padding: 0 2px;
+    box-sizing: border-box;
     overflow: hidden;
     color: var(--text-muted);
     font-size: 0.66rem;
@@ -487,6 +489,11 @@ body[data-auth-state="pending"] .mood-today-btn,
     color: var(--text-muted);
     font-size: 0.76em;
     text-align: center;
+}
+
+.mood-calendar-status:empty {
+    min-height: 0;
+    margin: 0;
 }
 
 .mood-checkin-row { gap: 10px; }
@@ -1317,19 +1324,58 @@ body[data-auth-state="pending"] .mood-today-btn,
     color: var(--primary);
 }
 
+@media (max-width: 680px) {
+    .mood-weekdays, .mood-calendar-grid { gap: 4px; }
+    .mood-calendar-grid {
+        min-height: 0;
+        grid-auto-rows: minmax(55px, auto);
+        align-content: start;
+    }
+    .mood-calendar-day, .mood-calendar-spacer {
+        min-height: 55px;
+        border-radius: 10px;
+    }
+    .mood-calendar-day {
+        gap: 2.5px;
+        padding: 4.5px 0 4.5px;
+    }
+    .mood-calendar-day-number {
+        margin-left: 3.5px;
+        font-size: 0.66rem;
+    }
+    .mood-calendar-previews {
+        font-size: 0.82rem;
+        line-height: 1.05;
+    }
+    .mood-calendar-preview + .mood-calendar-preview {
+        margin-left: -2.5px;
+    }
+    .mood-calendar-note-preview {
+        padding: 0 1.5px;
+        font-size: 0.6rem;
+        line-height: 1.2;
+    }
+    .mood-calendar-badges {
+        top: 2.5px;
+        right: 2.5px;
+        gap: 0;
+    }
+    .mood-special-star {
+        font-size: 0.52rem;
+    }
+    .mood-camera-badge {
+        font-size: 0.5rem;
+    }
+    .mood-entry-count { display: none; }
+}
+
 @media (max-width: 480px) {
     .anniv-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .anniv-card { padding: 12px 6px; }
     .anniv-card .anniv-days { font-size: 1.3em; }
     .mood-section { padding: 19px 14px 16px; }
     .mood-weekdays, .mood-calendar-grid { gap: 3px; }
-    .mood-calendar-grid {
-        min-height: 423px;
-        grid-auto-rows: minmax(68px, 1fr);
-    }
-    .mood-calendar-day, .mood-calendar-spacer { min-height: 68px; border-radius: 9px; }
-    .mood-calendar-day { padding-right: 0; padding-left: 0; }
-    .mood-entry-count { display: none; }
+    .mood-calendar-day, .mood-calendar-spacer { border-radius: 9px; }
     .mood-emoji-row { grid-template-columns: repeat(4, 1fr); gap: 10px 6px; }
     .mood-emoji-btn { width: 46px; height: 46px; font-size: 1.4em; }
     .mood-special-toggle { padding: 8px 10px; gap: 9px; }
