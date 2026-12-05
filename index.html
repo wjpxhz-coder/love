@@ -78,77 +78,653 @@
             root.setAttribute('data-ambient', ambient);
         })();
     </script>
-    <link rel="stylesheet" href="css/variables.css?v=4.7.1">
-    <link rel="stylesheet" href="css/refresh.css?v=4.7.1">
-    <link rel="stylesheet" href="css/base.css?v=4.7.1">
-    <link rel="stylesheet" href="css/header.css?v=4.7.1">
-    <link rel="stylesheet" href="css/timer.css?v=4.7.1">
-    <link rel="stylesheet" href="css/timeline.css?v=4.7.1">
-    <link rel="stylesheet" href="css/dialogs.css?v=4.7.1">
-    <link rel="stylesheet" href="css/comments.css?v=4.7.1">
-    <link rel="stylesheet" href="css/ai-panel.css?v=4.7.1">
-    <link rel="stylesheet" href="css/fab.css?v=4.7.1">
-    <link rel="stylesheet" href="css/auth.css?v=4.7.1">
-    <link rel="stylesheet" href="css/profile.css?v=4.7.1">
-    <link rel="stylesheet" href="css/notifications.css?v=4.7.1">
-    <link rel="stylesheet" href="css/mood.css?v=4.7.1">
-    <link rel="stylesheet" href="css/anniversary.css?v=4.7.1">
-    <link rel="stylesheet" href="css/effects.css?v=4.7.1">
-    <link rel="stylesheet" href="css/responsive.css?v=4.7.1">
-    <link rel="stylesheet" href="css/pages.css?v=4.7.1">
-    <link rel="stylesheet" href="css/topics.css?v=4.7.1">
+    <link rel="stylesheet" href="css/variables.css?v=4.8.0">
+    <link rel="stylesheet" href="css/refresh.css?v=4.8.0">
+    <link rel="stylesheet" href="css/base.css?v=4.8.0">
+    <link rel="stylesheet" href="css/header.css?v=4.8.0">
+    <link rel="stylesheet" href="css/timer.css?v=4.8.0">
+    <link rel="stylesheet" href="css/timeline.css?v=4.8.0">
+    <link rel="stylesheet" href="css/dialogs.css?v=4.8.0">
+    <link rel="stylesheet" href="css/comments.css?v=4.8.0">
+    <link rel="stylesheet" href="css/ai-panel.css?v=4.8.0">
+    <link rel="stylesheet" href="css/fab.css?v=4.8.0">
+    <link rel="stylesheet" href="css/auth.css?v=4.8.0">
+    <link rel="stylesheet" href="css/profile.css?v=4.8.0">
+    <link rel="stylesheet" href="css/notifications.css?v=4.8.0">
+    <link rel="stylesheet" href="css/mood.css?v=4.8.0">
+    <link rel="stylesheet" href="css/anniversary.css?v=4.8.0">
+    <link rel="stylesheet" href="css/effects.css?v=4.8.0">
+    <link rel="stylesheet" href="css/responsive.css?v=4.8.0">
+    <link rel="stylesheet" href="css/pages.css?v=4.8.0">
+    <link rel="stylesheet" href="css/topics.css?v=4.8.0">
+    <link rel="stylesheet" href="css/icons.css?v=4.8.0">
 </head>
 <body class="auth-pending">
-<!-- 内联矢量微光 SVG 图标库 -->
-<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
-  <!-- 心动图标 -->
-  <symbol id="icon-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
-  </symbol>
-  <!-- 实心心动图标（点赞高亮） -->
-  <symbol id="icon-heart-filled" viewBox="0 0 24 24" fill="currentColor" stroke="none">
-    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
-  </symbol>
-  <!-- 萌系治愈小铃铛通知 -->
-  <symbol id="icon-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M10.2 4.2a2 2 0 0 1 3.6 0"/>
-    <path d="M12 4.5c-3.6 0-6.2 2.8-6.2 7 0 2.6-.7 4.3-1.8 5.3-.4.4-.1 1.2.5 1.2 2.5 0 4.5.8 7.5.8s5-.8 7.5-.8c.6 0 .9-.8.5-1.2-1.1-1-1.8-2.7-1.8-5.3 0-4.2-2.6-7-6.2-7z"/>
-    <path d="M10 18.8a2.2 2.2 0 0 0 4 0"/>
-    <path d="M8.5 13c1.1.4 2.2.6 3.5.6s2.4-.2 3.5-.6" opacity="0.45"/>
-  </symbol>
-  <!-- 治愈抱星小弯月 -->
-  <symbol id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M12.5 3.2c-4.8 0-8.5 3.8-8.5 8.6 0 4.8 3.9 8.7 8.7 8.7 2.3 0 4.4-.9 6-2.4.5-.5.2-1.3-.5-1.4-4-.4-7.2-3.8-7.2-7.9 0-2.8 1.4-5.2 3.6-6.6.6-.4.5-1.3-.2-1.5-.6-.2-1.3-.3-1.9-.3z"/>
-    <path d="M18.8 4c0 1.2.7 1.8 1.8 1.8-1.1 0-1.8.6-1.8 1.8 0-1.2-.7-1.8-1.8-1.8 1.1 0 1.8-.6 1.8-1.8z" fill="currentColor" stroke="none"/>
-    <circle cx="14.2" cy="8.5" r="0.8" fill="currentColor" stroke="none"/>
-  </symbol>
-  <!-- 暖萌向日葵小太阳 -->
-  <symbol id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="12" cy="12" r="4.2"/>
-    <path d="M12 2.8v2m0 14.4v2M2.8 12h2m14.4 0h2m-13.6-5.5 1.5 1.5m9.8 9.8 1.5 1.5m-12.8 0 1.5-1.5m9.8-9.8 1.5-1.5"/>
-    <circle cx="18.5" cy="5.5" r="0.8" fill="currentColor" stroke="none"/>
-  </symbol>
-  <!-- 萌系用户主页 -->
-  <symbol id="icon-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M18.2 20.5v-1.2c0-2.8-2.6-4.8-6.2-4.8s-6.2 2-6.2 4.8v1.2"/>
-    <circle cx="12" cy="7.2" r="4"/>
-  </symbol>
-  <!-- 闪耀大事记 -->
-  <symbol id="icon-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/>
-  </symbol>
-  <!-- 回忆盲盒礼盒 -->
-  <symbol id="icon-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/>
-  </symbol>
-  <!-- 评论气泡 -->
-  <symbol id="icon-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>
-  </symbol>
-  <!-- 星标/特别关注 -->
-  <symbol id="icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
-  </symbol>
+<!-- 内联软萌双色粉彩 SVG 图标库 (68 枚) -->
+<svg id="kawaii-icon-sprite" xmlns="http://www.w3.org/2000/svg" style="position:absolute; width:0; height:0; overflow:hidden;" aria-hidden="true">
+  <defs>
+    <!-- ── 组一：核心高频互动 & 原有 10 图标焕新 ── -->
+
+    <!-- 1. 空心心动（未点赞） -->
+    <symbol id="icon-heart" viewBox="0 0 24 24">
+      <path d="M12 20.2C12 20.2 3.8 15.1 3.8 9.2C3.8 6.4 6 4.4 8.5 4.4C10.1 4.4 11.4 5.2 12 6.4C12.6 5.2 13.9 4.4 15.5 4.4C18 4.4 20.2 6.4 20.2 9.2C20.2 15.1 12 20.2 12 20.2Z"
+            fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M6.8 8.7C6.8 7.6 7.5 6.9 8.4 6.8" fill="none" stroke="var(--icon-highlight)" stroke-width="1.5" stroke-linecap="round" opacity="0.85"/>
+    </symbol>
+
+    <!-- 2. 实心甜心（已喜欢） -->
+    <symbol id="icon-heart-filled" viewBox="0 0 24 24">
+      <path d="M12 20.4C12 20.4 3.5 15.2 3.5 9.1C3.5 6.2 5.8 4.1 8.4 4.1C10.1 4.1 11.4 5 12 6.3C12.6 5 13.9 4.1 15.6 4.1C18.2 4.1 20.5 6.2 20.5 9.1C20.5 15.2 12 20.4 12 20.4Z"
+            fill="var(--icon-accent)" stroke="var(--icon-stroke)" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M6.7 8.4C6.8 7.2 7.6 6.5 8.6 6.3" fill="none" stroke="var(--icon-highlight)" stroke-width="1.65" stroke-linecap="round" opacity="0.92"/>
+      <circle cx="9.8" cy="10.2" r="0.7" fill="var(--icon-highlight)" opacity="0.85"/>
+    </symbol>
+
+    <!-- 3. 星光心动（觉得很赞 / 同频共振 / 登录欢迎，含春樱/冬雪彩蛋） -->
+    <symbol id="icon-heart-spark" viewBox="0 0 24 24">
+      <path d="M11 20C11 20 3.3 15.3 3.3 9.7C3.3 7.1 5.4 5.2 7.8 5.2C9.3 5.2 10.4 6 11 7.1C11.6 6 12.7 5.2 14.2 5.2C16.6 5.2 18.7 7.1 18.7 9.7C18.7 15.3 11 20 11 20Z"
+            fill="var(--icon-accent)" stroke="var(--icon-stroke)" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M6.3 9.2C6.4 8.1 7.1 7.4 8 7.2" fill="none" stroke="var(--icon-highlight)" stroke-width="1.5" stroke-linecap="round" opacity="0.9"/>
+      <!-- 春季彩蛋：樱花瓣/粉星点 -->
+      <g style="opacity: var(--icon-spring-opacity, 1);">
+        <path d="M19 3.2L19.6 4.8L21.2 5.4L19.6 6L19 7.6L18.4 6L16.8 5.4L18.4 4.8Z" fill="var(--gold, #f59e0b)" stroke="none"/>
+        <circle cx="20.4" cy="10.5" r="1.15" fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1"/>
+      </g>
+      <!-- 冬季彩蛋：晶莹小冰星 -->
+      <g style="opacity: var(--icon-winter-opacity, 0);">
+        <path d="M19.2 3.2V7.8M17.2 4.4L21.2 6.6M21.2 4.4L17.2 6.6" fill="none" stroke="#38bdf8" stroke-width="1.45" stroke-linecap="round"/>
+        <circle cx="20.5" cy="10.8" r="1.05" fill="#bae6fd" stroke="#0284c7" stroke-width="0.9"/>
+      </g>
+    </symbol>
+
+    <!-- 4. 一键想你心动脉冲 -->
+    <symbol id="icon-miss-heart" viewBox="0 0 24 24">
+      <path d="M12 20C12 20 4 15.1 4 9.3C4 6.6 6.2 4.6 8.6 4.6C10.1 4.6 11.4 5.4 12 6.5C12.6 5.4 13.9 4.6 15.4 4.6C17.8 4.6 20 6.6 20 9.3C20 15.1 12 20 12 20Z"
+            fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.85" stroke-linejoin="round"/>
+      <path d="M7.5 11.5H9.6L10.8 9.2L12.6 14L14 11.5H16.5" fill="none" stroke="var(--icon-stroke)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+
+    <!-- 5. 软萌评论气泡（现有 icon-chat 焕新） -->
+    <symbol id="icon-chat" viewBox="0 0 24 24">
+      <path d="M4.5 11.6C4.5 7.4 7.9 4.2 12.2 4.2C16.5 4.2 19.8 7.4 19.8 11.6C19.8 15.8 16.5 19 12.2 19C10.9 19 9.6 18.7 8.5 18.1L4.6 19.6L5.7 15.9C4.9 14.6 4.5 13.2 4.5 11.6Z"
+            fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="9.2" cy="11.6" r="1.05" fill="var(--icon-stroke)"/>
+      <circle cx="12.2" cy="11.6" r="1.05" fill="var(--icon-stroke)"/>
+      <circle cx="15.2" cy="11.6" r="1.05" fill="var(--icon-stroke)"/>
+    </symbol>
+
+    <!-- 6. 软萌气泡回复（圆润气泡内嵌柔和回话小箭头） -->
+    <symbol id="icon-reply" viewBox="0 0 24 24">
+      <path d="M4.2 11.2C4.2 7.1 7.7 4 12 4C16.3 4 19.8 7.1 19.8 11.2C19.8 15.3 16.3 18.4 12 18.4C10.6 18.4 9.3 18.1 8.2 17.5L4.4 19.3L5.4 15.6C4.6 14.3 4.2 12.8 4.2 11.2Z"
+            fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M11 8.4L8.2 11L11 13.6" fill="none" stroke="var(--icon-stroke)" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M8.5 11H13.4C14.8 11 15.8 12 15.8 13.3V14.2" fill="none" stroke="var(--icon-stroke)" stroke-width="1.85" stroke-linecap="round"/>
+    </symbol>
+
+    <!-- 7. 时光回卷撤回（柔和逆时针回卷箭头 + 星点尾迹） -->
+    <symbol id="icon-recall" viewBox="0 0 24 24">
+      <circle cx="12.4" cy="12.4" r="6.8" fill="var(--icon-fill)" stroke="none"/>
+      <path d="M5.6 9.8C6.9 6.3 10.6 4.4 14.3 5.2C17.8 6 20.1 9.4 19.6 13C19.1 16.7 15.9 19.4 12.1 19.2C9.8 19.1 7.8 18 6.5 16.2"
+            fill="none" stroke="var(--icon-stroke)" stroke-width="1.9" stroke-linecap="round"/>
+      <path d="M4.4 6.5L5.2 10.3L9 9.5" fill="none" stroke="var(--icon-stroke)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="4.8" cy="13.4" r="1.05" fill="var(--icon-stroke)" opacity="0.75"/>
+      <circle cx="12.3" cy="12" r="1.45" fill="var(--icon-accent)" opacity="0.9"/>
+    </symbol>
+
+    <!-- 8. 彻底删除萌桶（圆鼓鼓带盖小桶，支持悬停轻掀盖） -->
+    <symbol id="icon-trash" viewBox="0 0 24 24">
+      <!-- 桶身 -->
+      <path d="M6.4 9.2H17.6L16.7 18.2C16.5 19.6 15.3 20.5 13.9 20.5H10.1C8.7 20.5 7.5 19.6 7.3 18.2L6.4 9.2Z"
+            fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.85" stroke-linejoin="round"/>
+      <path d="M10.2 12.4V17.2M13.8 12.4V17.2" fill="none" stroke="var(--icon-stroke)" stroke-width="1.7" stroke-linecap="round"/>
+      <!-- 独立桶盖（支持 icon-lid-transform 掀盖） -->
+      <g style="transform: var(--icon-lid-transform, none); transform-origin: 12px 7.5px; transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);">
+        <path d="M9.6 6.8V5.4C9.6 4.6 10.2 4 11 4H13C13.8 4 14.4 4.6 14.4 5.4V6.8" fill="none" stroke="var(--icon-stroke)" stroke-width="1.85" stroke-linecap="round"/>
+        <rect x="4.6" y="6.8" width="14.8" height="2.4" rx="1.2" fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.85"/>
+      </g>
+    </symbol>
+
+    <!-- 9. 软萌胖铅笔（写评论 / 编辑） -->
+    <symbol id="icon-pencil" viewBox="0 0 24 24">
+      <path d="M14.8 5.2L18.8 9.2L9.4 18.6L4.6 19.4L5.4 14.6L14.8 5.2Z"
+            fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M13 7L17 11" fill="none" stroke="var(--icon-stroke)" stroke-width="1.7" stroke-linecap="round"/>
+      <path d="M5.6 14.8L9.2 18.4" fill="none" stroke="var(--icon-stroke)" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M16.2 3.8C17 3 18.2 3 19 3.8L20.2 5C21 5.8 21 7 20.2 7.8L18.8 9.2L14.8 5.2L16.2 3.8Z"
+            fill="var(--icon-blush)" stroke="var(--icon-stroke)" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M18.6 15.2L19 16.3L20.1 16.7L19 17.1L18.6 18.2L18.2 17.1L17.1 16.7L18.2 16.3Z" fill="var(--icon-accent)"/>
+    </symbol>
+
+    <!-- 10. 空心星星（未收藏） -->
+    <symbol id="icon-star" viewBox="0 0 24 24">
+      <path d="M12 3.6L14.4 8.6C14.6 9 15 9.3 15.4 9.3L20.8 10.1L16.9 14C16.6 14.3 16.5 14.7 16.5 15.2L17.4 20.5L12.6 18C12.2 17.8 11.8 17.8 11.4 18L6.6 20.5L7.5 15.2C7.5 14.7 7.4 14.3 7.1 14L3.2 10.1L8.6 9.3C9 9.3 9.4 9 9.6 8.6L12 3.6Z"
+            fill="none" stroke="var(--icon-stroke)" stroke-width="1.85" stroke-linejoin="round"/>
+    </symbol>
+
+    <!-- 11. 实心香槟星星（已收藏） -->
+    <symbol id="icon-star-filled" viewBox="0 0 24 24">
+      <path d="M12 3.4L14.5 8.5C14.7 8.9 15.1 9.2 15.5 9.2L21 10L17 14C16.7 14.3 16.6 14.7 16.6 15.2L17.5 20.6L12.6 18C12.2 17.8 11.8 17.8 11.4 18L6.5 20.6L7.4 15.2C7.4 14.7 7.3 14.3 7 14L3 10L8.5 9.2C8.9 9.2 9.3 8.9 9.5 8.5L12 3.4Z"
+            fill="var(--icon-accent)" fill-opacity="0.88" stroke="var(--icon-stroke)" stroke-width="1.75" stroke-linejoin="round"/>
+      <path d="M8.8 10.7L11.1 7.6" fill="none" stroke="var(--icon-highlight)" stroke-width="1.6" stroke-linecap="round" opacity="0.92"/>
+      <circle cx="19.5" cy="5.2" r="1.1" fill="var(--icon-stroke)" opacity="0.9"/>
+    </symbol>
+
+    <!-- 12. 感情小助手 Agnes（圆滚滚笑眼小机器人 + 春樱/冬雪天线彩蛋） -->
+    <symbol id="icon-ai-bot" viewBox="0 0 24 24">
+      <!-- 天线杆 -->
+      <path d="M12 8.2V5.6" fill="none" stroke="var(--icon-stroke)" stroke-width="1.8" stroke-linecap="round"/>
+      <!-- 小圆耳 -->
+      <rect x="2.8" y="11.2" width="2.4" height="4.4" rx="1.2" fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.6"/>
+      <rect x="18.8" y="11.2" width="2.4" height="4.4" rx="1.2" fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.6"/>
+      <!-- 圆滚滚大脑袋 -->
+      <rect x="5" y="8.2" width="14" height="11.8" rx="5.5" fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.85"/>
+      <!-- 腮红 -->
+      <ellipse cx="7.8" cy="15.2" rx="1.35" ry="0.8" fill="var(--icon-blush)"/>
+      <ellipse cx="16.2" cy="15.2" rx="1.35" ry="0.8" fill="var(--icon-blush)"/>
+      <!-- 弯弯笑眼 -->
+      <path d="M8.1 13.1C8.6 12.2 9.7 12.2 10.2 13.1" fill="none" stroke="var(--icon-stroke)" stroke-width="1.7" stroke-linecap="round"/>
+      <path d="M13.8 13.1C14.3 12.2 15.4 12.2 15.9 13.1" fill="none" stroke="var(--icon-stroke)" stroke-width="1.7" stroke-linecap="round"/>
+      <!-- 软萌小微笑 -->
+      <path d="M10.7 15.8C11.4 16.6 12.6 16.6 13.3 15.8" fill="none" stroke="var(--icon-stroke)" stroke-width="1.55" stroke-linecap="round"/>
+      <!-- 春季彩蛋：头顶五瓣小樱花 -->
+      <g style="opacity: var(--icon-spring-opacity, 1);">
+        <circle cx="12" cy="2.9" r="1.2" fill="var(--icon-blush)" stroke="var(--icon-stroke)" stroke-width="1"/>
+        <circle cx="13.8" cy="4.2" r="1.2" fill="var(--icon-blush)" stroke="var(--icon-stroke)" stroke-width="1"/>
+        <circle cx="10.2" cy="4.2" r="1.2" fill="var(--icon-blush)" stroke="var(--icon-stroke)" stroke-width="1"/>
+        <circle cx="13.1" cy="5.8" r="1.1" fill="var(--icon-blush)" stroke="var(--icon-stroke)" stroke-width="1"/>
+        <circle cx="10.9" cy="5.8" r="1.1" fill="var(--icon-blush)" stroke="var(--icon-stroke)" stroke-width="1"/>
+        <circle cx="12" cy="4.5" r="1" fill="#fef08a"/>
+      </g>
+      <!-- 冬季彩蛋：头顶晶莹六瓣小冰晶 -->
+      <g style="opacity: var(--icon-winter-opacity, 0);">
+        <path d="M12 2.2V6.6M10.1 3.3L13.9 5.5M13.9 3.3L10.1 5.5" fill="none" stroke="var(--icon-stroke)" stroke-width="1.55" stroke-linecap="round"/>
+        <circle cx="12" cy="4.4" r="1.05" fill="#e0f2fe" stroke="var(--icon-stroke)" stroke-width="1"/>
+      </g>
+    </symbol>
+
+    <!-- 13. 萌系双色小铃铛（现有 icon-bell 升级） -->
+    <symbol id="icon-bell" viewBox="0 0 24 24">
+      <path d="M10.4 4.2C10.8 3.2 13.2 3.2 13.6 4.2" fill="none" stroke="var(--icon-stroke)" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M12 4.6C8.4 4.6 5.9 7.3 5.9 11.4C5.9 14 5.2 15.6 4.1 16.6C3.7 17 4 17.8 4.6 17.8C7.1 17.8 9.1 18.5 12 18.5C14.9 18.5 16.9 17.8 19.4 17.8C20 17.8 20.3 17 19.9 16.6C18.8 15.6 18.1 14 18.1 11.4C18.1 7.3 15.6 4.6 12 4.6Z"
+            fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M10 18.7C10.4 20.2 13.6 20.2 14 18.7" fill="var(--icon-accent)" stroke="var(--icon-stroke)" stroke-width="1.75" stroke-linecap="round"/>
+      <path d="M8.3 9.2C8.6 7.8 9.4 7 10.4 6.6" fill="none" stroke="var(--icon-highlight)" stroke-width="1.45" stroke-linecap="round" opacity="0.88"/>
+      <circle cx="18.2" cy="5.6" r="1.2" fill="var(--icon-accent)"/>
+    </symbol>
+
+    <!-- 14. 治愈抱星小弯月（现有 icon-moon 升级） -->
+    <symbol id="icon-moon" viewBox="0 0 24 24">
+      <path d="M12.6 3.5C7.9 3.5 4.2 7.2 4.2 12C4.2 16.8 8 20.5 12.8 20.5C15.1 20.5 17.2 19.6 18.7 18.1C19.2 17.6 18.9 16.8 18.2 16.7C14.3 16.3 11.1 13 11.1 8.9C11.1 6.2 12.5 3.9 14.6 2.6C14 3 13.3 3.5 12.6 3.5Z"
+            fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M18.3 4.2L19 6L20.8 6.7L19 7.4L18.3 9.2L17.6 7.4L15.8 6.7L17.6 6Z" fill="var(--icon-accent)" stroke="var(--icon-stroke)" stroke-width="1" stroke-linejoin="round"/>
+      <circle cx="14.5" cy="9.5" r="0.95" fill="var(--icon-stroke)"/>
+    </symbol>
+
+    <!-- 15. 暖萌向日葵小太阳（现有 icon-sun 升级） -->
+    <symbol id="icon-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4.5" fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.85"/>
+      <circle cx="10.4" cy="10.5" r="0.9" fill="var(--icon-highlight)" opacity="0.85"/>
+      <path d="M12 3V4.9M12 19.1V21M3 12H4.9M19.1 12H21M5.6 5.6L7 7M17 17L18.4 18.4M5.6 18.4L7 17M17 7L18.4 5.6"
+            fill="none" stroke="var(--icon-stroke)" stroke-width="1.85" stroke-linecap="round"/>
+      <circle cx="18.6" cy="5.4" r="1" fill="var(--icon-accent)"/>
+    </symbol>
+
+    <!-- ── 组二：首页区块、发布、媒体与导航 ── -->
+
+    <!-- 16. 闪耀 / 发布动态 / FAB 主球（含春樱/冬冰彩蛋） -->
+    <symbol id="icon-sparkles" viewBox="0 0 24 24">
+      <path d="M11.2 3.2L13.1 8.9C13.3 9.5 13.7 9.9 14.3 10.1L20 12L14.3 13.9C13.7 14.1 13.3 14.5 13.1 15.1L11.2 20.8L9.3 15.1C9.1 14.5 8.7 14.1 8.1 13.9L2.4 12L8.1 10.1C8.7 9.9 9.1 9.5 9.3 8.9L11.2 3.2Z"
+            fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.8" stroke-linejoin="round"/>
+      <!-- 春季彩蛋：柔粉小星 & 小花点 -->
+      <g style="opacity: var(--icon-spring-opacity, 1);">
+        <circle cx="19" cy="5.2" r="1.45" fill="var(--icon-accent)" stroke="var(--icon-stroke)" stroke-width="1"/>
+        <circle cx="5.2" cy="18.6" r="1.1" fill="var(--icon-blush)"/>
+      </g>
+      <!-- 冬季彩蛋：菱形小冰晶 -->
+      <g style="opacity: var(--icon-winter-opacity, 0);">
+        <path d="M19 3.6L20 5.4L19 7.2L18 5.4Z" fill="var(--icon-accent)" stroke="var(--icon-stroke)" stroke-width="1" stroke-linejoin="round"/>
+        <circle cx="5.2" cy="18.6" r="1.15" fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1"/>
+      </g>
+    </symbol>
+
+    <!-- 17. 回忆盲盒礼盒（现有 icon-gift 升级） -->
+    <symbol id="icon-gift" viewBox="0 0 24 24">
+      <rect x="4" y="10.5" width="16" height="9.2" rx="2.4" fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.85"/>
+      <rect x="3" y="7.5" width="18" height="3.6" rx="1.5" fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.85"/>
+      <path d="M12 7.5V19.7" fill="none" stroke="var(--icon-stroke)" stroke-width="1.85"/>
+      <path d="M12 7.5C12 5.2 10.2 3.6 8.3 4.2C6.8 4.7 6.8 7.5 9.2 7.5H12ZM12 7.5C12 5.2 13.8 3.6 15.7 4.2C17.2 4.7 17.2 7.5 14.8 7.5H12Z"
+            fill="var(--icon-blush)" stroke="var(--icon-stroke)" stroke-width="1.7" stroke-linejoin="round"/>
+    </symbol>
+
+    <!-- 18. 温柔沙漏（时光足迹 / 显影中） -->
+    <symbol id="icon-hourglass" viewBox="0 0 24 24">
+      <path d="M6.5 4.2H17.5M6.5 19.8H17.5" fill="none" stroke="var(--icon-stroke)" stroke-width="1.95" stroke-linecap="round"/>
+      <path d="M7.8 4.4V6.8C7.8 9.2 10.4 10.8 12 12C13.6 10.8 16.2 9.2 16.2 6.8V4.4Z"
+            fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M7.8 19.6V17.2C7.8 14.8 10.4 13.2 12 12C13.6 13.2 16.2 14.8 16.2 17.2V19.6Z"
+            fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M9.8 18.4C10.5 17 13.5 17 14.2 18.4Z" fill="var(--icon-accent)"/>
+    </symbol>
+
+    <!-- 19. 彩虹云朵（心情日历） -->
+    <symbol id="icon-rainbow" viewBox="0 0 24 24">
+      <path d="M4.5 14.8C4.5 10.6 7.9 7.2 12 7.2C16.1 7.2 19.5 10.6 19.5 14.8" fill="none" stroke="var(--icon-stroke)" stroke-width="1.95" stroke-linecap="round"/>
+      <path d="M7.4 14.8C7.4 12.2 9.5 10.1 12 10.1C14.5 10.1 16.6 12.2 16.6 14.8" fill="none" stroke="var(--icon-accent)" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M3.5 16.5C3.5 15.1 4.6 14 6 14C7.2 14 8.2 14.8 8.5 15.9C9.1 15.6 9.8 15.8 10.2 16.4C10.5 17.3 9.8 18.3 8.8 18.3H5.5C4.4 18.3 3.5 17.5 3.5 16.5Z"
+            fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.6"/>
+      <path d="M13.8 16.4C14.2 15.8 14.9 15.6 15.5 15.9C15.8 14.8 16.8 14 18 14C19.4 14 20.5 15.1 20.5 16.5C20.5 17.5 19.6 18.3 18.5 18.3H15.2C14.2 18.3 13.5 17.3 13.8 16.4Z"
+            fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.6"/>
+    </symbol>
+
+    <!-- 20. 翻开的恋爱手账 -->
+    <symbol id="icon-book" viewBox="0 0 24 24">
+      <path d="M12 6.8C9.8 5.2 6.5 4.8 4.2 5.6C3.7 5.8 3.4 6.2 3.4 6.7V17.4C3.4 18 4 18.5 4.6 18.3C6.8 17.6 9.8 18 12 19.4C14.2 18 17.2 17.6 19.4 18.3C20 18.5 20.6 18 20.6 17.4V6.7C20.6 6.2 20.3 5.8 19.8 5.6C17.5 4.8 14.2 5.2 12 6.8Z"
+            fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.85" stroke-linejoin="round"/>
+      <path d="M12 6.8V19.4" fill="none" stroke="var(--icon-stroke)" stroke-width="1.75" stroke-linecap="round"/>
+      <path d="M6.2 9.8H9.2M6.2 12.6H9.2M14.8 9.8H17.8" fill="none" stroke="var(--icon-stroke)" stroke-width="1.5" stroke-linecap="round" opacity="0.78"/>
+      <circle cx="16.3" cy="12.8" r="1.2" fill="var(--icon-blush)"/>
+    </symbol>
+
+    <!-- 21. 贴纸小日记本（从日记选择） -->
+    <symbol id="icon-diary" viewBox="0 0 24 24">
+      <rect x="5.4" y="3.8" width="13.8" height="16.4" rx="2.8" fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.85"/>
+      <path d="M8.6 3.8V20.2" fill="none" stroke="var(--icon-stroke)" stroke-width="1.6"/>
+      <path d="M11.6 9.6C11.6 8.6 12.5 8 13.3 8.5C13.8 8.8 14 9 14 9C14 9 14.2 8.8 14.7 8.5C15.5 8 16.4 8.6 16.4 9.6C16.4 11.4 14 12.8 14 12.8C14 12.8 11.6 11.4 11.6 9.6Z"
+            fill="var(--icon-blush)" stroke="var(--icon-stroke)" stroke-width="1.35" stroke-linejoin="round"/>
+      <path d="M4.2 8H6.4M4.2 12H6.4M4.2 16H6.4" fill="none" stroke="var(--icon-stroke)" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+
+    <!-- 22. 殿堂大事记奖杯 -->
+    <symbol id="icon-trophy" viewBox="0 0 24 24">
+      <path d="M7.2 4.6H16.8V9.6C16.8 12.4 14.7 14.6 12 14.6C9.3 14.6 7.2 12.4 7.2 9.6V4.6Z"
+            fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.85" stroke-linejoin="round"/>
+      <path d="M7.2 6.4H4.8C4 6.4 3.6 7 3.7 7.8C3.9 9.5 5 10.6 7.2 10.8M16.8 6.4H19.2C20 6.4 20.4 7 20.3 7.8C20.1 9.5 19 10.6 16.8 10.8"
+            fill="none" stroke="var(--icon-stroke)" stroke-width="1.75" stroke-linecap="round"/>
+      <path d="M12 14.6V18.2M8.4 19.6H15.6" fill="none" stroke="var(--icon-stroke)" stroke-width="1.9" stroke-linecap="round"/>
+      <circle cx="12" cy="9.2" r="1.25" fill="var(--icon-accent)"/>
+    </symbol>
+
+    <!-- 23. 时光留声钟（那年今日） -->
+    <symbol id="icon-clock-memory" viewBox="0 0 24 24">
+      <circle cx="12" cy="12.4" r="8.2" fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.85"/>
+      <path d="M12 8.2V12.5L15 14.2" fill="none" stroke="var(--icon-stroke)" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M5.2 6.6L7.4 4.4M18.8 6.6L16.6 4.4" fill="none" stroke="var(--icon-stroke)" stroke-width="1.85" stroke-linecap="round"/>
+      <circle cx="12" cy="12.5" r="1.05" fill="var(--icon-accent)"/>
+    </symbol>
+
+    <!-- 24. 萌系照片相册（图片按钮） -->
+    <symbol id="icon-image" viewBox="0 0 24 24">
+      <rect x="3.8" y="4.8" width="16.4" height="14.4" rx="3.5" fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.85"/>
+      <circle cx="8.6" cy="9.5" r="1.5" fill="var(--icon-accent)"/>
+      <path d="M4.8 16.4L9.2 12.2C9.8 11.6 10.8 11.6 11.4 12.2L13.8 14.5L15.6 12.9C16.2 12.4 17 12.4 17.6 13L19.8 15.4"
+            fill="none" stroke="var(--icon-stroke)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+
+    <!-- 25. 圆润拍立得相机（拍照 / 生成拍立得） -->
+    <symbol id="icon-camera" viewBox="0 0 24 24">
+      <path d="M4.2 8.8C4.2 7.5 5.2 6.6 6.4 6.6H8.1L9.3 4.8C9.6 4.4 10 4.2 10.5 4.2H13.5C14 4.2 14.4 4.4 14.7 4.8L15.9 6.6H17.6C18.8 6.6 19.8 7.5 19.8 8.8V17C19.8 18.2 18.8 19.2 17.6 19.2H6.4C5.2 19.2 4.2 18.2 4.2 17V8.8Z"
+            fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.85" stroke-linejoin="round"/>
+      <circle cx="12" cy="12.8" r="3.4" fill="var(--icon-highlight)" fill-opacity="0.65" stroke="var(--icon-stroke)" stroke-width="1.8"/>
+      <circle cx="16.8" cy="9.4" r="0.95" fill="var(--icon-accent)"/>
+    </symbol>
+
+    <!-- 26. 软萌胶囊麦克风（录制声音） -->
+    <symbol id="icon-mic" viewBox="0 0 24 24">
+      <rect x="8.8" y="3.8" width="6.4" height="10" rx="3.2" fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.85"/>
+      <path d="M5.8 11.4C5.8 14.8 8.6 17.4 12 17.4C15.4 17.4 18.2 14.8 18.2 11.4" fill="none" stroke="var(--icon-stroke)" stroke-width="1.85" stroke-linecap="round"/>
+      <path d="M12 17.4V20.4M9 20.4H15" fill="none" stroke="var(--icon-stroke)" stroke-width="1.85" stroke-linecap="round"/>
+      <path d="M10.8 7.2H13.2" fill="none" stroke="var(--icon-highlight)" stroke-width="1.4" stroke-linecap="round" opacity="0.85"/>
+    </symbol>
+
+    <!-- 27. 圆角胶片播放（视频） -->
+    <symbol id="icon-video" viewBox="0 0 24 24">
+      <rect x="3.8" y="5.2" width="16.4" height="13.6" rx="3.6" fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.85"/>
+      <path d="M10.3 9.4C10.3 8.8 10.9 8.4 11.5 8.8L15.4 11.4C15.9 11.7 15.9 12.3 15.4 12.6L11.5 15.2C10.9 15.6 10.3 15.2 10.3 14.6V9.4Z"
+            fill="var(--icon-stroke)" stroke="var(--icon-stroke)" stroke-width="1.2" stroke-linejoin="round"/>
+    </symbol>
+
+    <!-- 28. 贴心小情书信封（发送留言 / 邮箱） -->
+    <symbol id="icon-send-letter" viewBox="0 0 24 24">
+      <rect x="3.6" y="5.8" width="16.8" height="12.4" rx="3" fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.85"/>
+      <path d="M4.4 7.2L11.2 12.2C11.7 12.6 12.3 12.6 12.8 12.2L19.6 7.2" fill="none" stroke="var(--icon-stroke)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M12 12.8C12 12.8 10.3 11.7 10.3 10.6C10.3 10 10.8 9.6 11.3 9.6C11.6 9.6 11.9 9.8 12 10.1C12.1 9.8 12.4 9.6 12.7 9.6C13.2 9.6 13.7 10 13.7 10.6C13.7 11.7 12 12.8 12 12.8Z"
+            fill="var(--icon-blush)" stroke="var(--icon-stroke)" stroke-width="1.15" stroke-linejoin="round"/>
+    </symbol>
+
+    <!-- 29. 圆润放大镜（检索回忆） -->
+    <symbol id="icon-search" viewBox="0 0 24 24">
+      <circle cx="10.8" cy="10.8" r="6.2" fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.85"/>
+      <path d="M15.4 15.4L19.8 19.8" fill="none" stroke="var(--icon-stroke)" stroke-width="2.1" stroke-linecap="round"/>
+      <path d="M8.3 8.8C8.7 7.9 9.5 7.3 10.5 7.2" fill="none" stroke="var(--icon-highlight)" stroke-width="1.5" stroke-linecap="round" opacity="0.9"/>
+    </symbol>
+
+    <!-- ── 组三：恋爱手账分类、共识与情感互动 ── -->
+
+    <!-- 30. 温柔橄榄嫩芽（矛盾和解） -->
+    <symbol id="icon-leaf-peace" viewBox="0 0 24 24">
+      <path d="M6.2 18.6C6.2 11.8 10.6 5.6 19.2 4.8C19.4 12.6 14.8 18.4 6.2 18.6Z"
+            fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.85" stroke-linejoin="round"/>
+      <path d="M4.6 19.8C7.6 16.2 11.4 12.4 15.6 9.4" fill="none" stroke="var(--icon-stroke)" stroke-width="1.75" stroke-linecap="round"/>
+      <circle cx="8" cy="7.6" r="1.15" fill="var(--icon-accent)"/>
+    </symbol>
+
+    <!-- 31. 叠叠甜书本（学习备考） -->
+    <symbol id="icon-study" viewBox="0 0 24 24">
+      <rect x="4.5" y="5" width="14.5" height="6.2" rx="2" fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.8"/>
+      <rect x="5.8" y="12.2" width="14.2" height="6.4" rx="2" fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.8"/>
+      <path d="M8.2 5V11.2M9.5 12.2V18.6" fill="none" stroke="var(--icon-stroke)" stroke-width="1.6"/>
+      <circle cx="15" cy="8.1" r="1" fill="var(--icon-accent)"/>
+    </symbol>
+
+    <!-- 32. 纸飞机小航班（旅行规划） -->
+    <symbol id="icon-plane" viewBox="0 0 24 24">
+      <path d="M20.2 4.4L3.8 10.6C3.2 10.8 3.2 11.7 3.9 11.9L9.8 13.7L12.1 19.4C12.4 20.1 13.3 20.1 13.6 19.4L20.2 4.4Z"
+            fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M9.8 13.7L19.4 5.2" fill="none" stroke="var(--icon-stroke)" stroke-width="1.65" stroke-linecap="round"/>
+    </symbol>
+
+    <!-- 33. 闪耀约定对戒（未来约定） -->
+    <symbol id="icon-ring" viewBox="0 0 24 24">
+      <circle cx="12" cy="14" r="5.8" fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.9"/>
+      <path d="M9.2 6.8L10.6 4.6H13.4L14.8 6.8L12 9.4L9.2 6.8Z"
+            fill="var(--icon-accent)" fill-opacity="0.35" stroke="var(--icon-stroke)" stroke-width="1.65" stroke-linejoin="round"/>
+      <circle cx="17.8" cy="6.2" r="1" fill="var(--icon-accent)"/>
+    </symbol>
+
+    <!-- 34. 牵手约定双心结（达成共识） -->
+    <symbol id="icon-handshake" viewBox="0 0 24 24">
+      <path d="M3.8 12.2L7.2 8.8C8 8 9.2 8 10 8.8L12 10.8L14 8.8C14.8 8 16 8 16.8 8.8L20.2 12.2L16.2 16.8C15 18 13.2 18.2 12 17.2C10.8 18.2 9 18 7.8 16.8L3.8 12.2Z"
+            fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M9.6 13.8L12 16.1L14.4 13.8" fill="none" stroke="var(--icon-stroke)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="12" cy="5.2" r="1.25" fill="var(--icon-accent)"/>
+    </symbol>
+
+    <!-- 35. 暖光小灯泡（今日话题） -->
+    <symbol id="icon-lightbulb" viewBox="0 0 24 24">
+      <path d="M8.5 14.2C7 13 6.2 11.2 6.2 9.4C6.2 6.1 8.8 3.6 12 3.6C15.2 3.6 17.8 6.1 17.8 9.4C17.8 11.2 17 13 15.5 14.2C14.8 14.8 14.4 15.6 14.4 16.4H9.6C9.6 15.6 9.2 14.8 8.5 14.2Z"
+            fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.85" stroke-linejoin="round"/>
+      <path d="M9.8 19.2H14.2M10.5 11.2L12 9.6L13.5 11.2" fill="none" stroke="var(--icon-stroke)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+
+    <!-- 36. 暖暖抱抱小云团（抱抱 TA） -->
+    <symbol id="icon-hug" viewBox="0 0 24 24">
+      <circle cx="9.2" cy="8.2" r="2.4" fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.75"/>
+      <circle cx="14.8" cy="8.2" r="2.4" fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.75"/>
+      <path d="M4.6 17.8C4.6 14.2 6.8 12 9.6 12C10.8 12 11.6 12.4 12 12.9C12.4 12.4 13.2 12 14.4 12C17.2 12 19.4 14.2 19.4 17.8C19.4 19 18.4 19.8 17.2 19.8H6.8C5.6 19.8 4.6 19 4.6 17.8Z"
+            fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.85" stroke-linejoin="round"/>
+      <path d="M12 17.2C12 17.2 10 15.9 10 14.6C10 13.9 10.5 13.4 11.1 13.4C11.5 13.4 11.8 13.6 12 14C12.2 13.6 12.5 13.4 12.9 13.4C13.5 13.4 14 13.9 14 14.6C14 15.9 12 17.2 12 17.2Z"
+            fill="var(--icon-blush)" stroke="var(--icon-stroke)" stroke-width="1.2"/>
+    </symbol>
+
+    <!-- 37. 手账便签卡（补记 / 动态统计） -->
+    <symbol id="icon-note" viewBox="0 0 24 24">
+      <rect x="4.8" y="4" width="14.4" height="16" rx="3" fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.85"/>
+      <path d="M8.2 9.2H15.8M8.2 12.8H15.8M8.2 16.2H12.4" fill="none" stroke="var(--icon-stroke)" stroke-width="1.75" stroke-linecap="round"/>
+      <circle cx="15.8" cy="16.2" r="1.2" fill="var(--icon-accent)"/>
+    </symbol>
+
+    <!-- 38. 圆润小定位针（定位 / 所在地 / 状态） -->
+    <symbol id="icon-pin" viewBox="0 0 24 24">
+      <path d="M12 20.5C12 20.5 18 14.8 18 10C18 6.7 15.3 4 12 4C8.7 4 6 6.7 6 10C6 14.8 12 20.5 12 20.5Z"
+            fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.85" stroke-linejoin="round"/>
+      <circle cx="12" cy="10" r="2.2" fill="var(--icon-highlight)" stroke="var(--icon-stroke)" stroke-width="1.65"/>
+    </symbol>
+
+    <!-- 39. 糖果小标签（类型 / 分类） -->
+    <symbol id="icon-tag" viewBox="0 0 24 24">
+      <path d="M4.6 11.4V6.2C4.6 5.2 5.4 4.4 6.4 4.4H11.6C12.2 4.4 12.8 4.6 13.2 5L19.4 11.2C20.2 12 20.2 13.3 19.4 14.1L14.1 19.4C13.3 20.2 12 20.2 11.2 19.4L5 13.2C4.7 12.8 4.6 12.1 4.6 11.4Z"
+            fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.85" stroke-linejoin="round"/>
+      <circle cx="8.6" cy="8.4" r="1.35" fill="var(--icon-accent)" stroke="var(--icon-stroke)" stroke-width="1.2"/>
+    </symbol>
+
+    <!-- ── 组四：个人主页、安全、季节、光标与设置 ── -->
+
+    <!-- 40. 萌系用户头像（现有 icon-user 升级） -->
+    <symbol id="icon-user" viewBox="0 0 24 24">
+      <circle cx="12" cy="8.2" r="3.8" fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.85"/>
+      <path d="M5.6 19.8C5.6 16.4 8.3 14.2 12 14.2C15.7 14.2 18.4 16.4 18.4 19.8" fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.85" stroke-linecap="round"/>
+    </symbol>
+
+    <!-- 41. 小公主皇冠（个人主页头像皇冠） -->
+    <symbol id="icon-crown" viewBox="0 0 24 24">
+      <path d="M4.2 17.5L3.4 8.2L8.4 11.8L12 6.2L15.6 11.8L20.6 8.2L19.8 17.5C19.7 18.3 19 18.8 18.2 18.8H5.8C5 18.8 4.3 18.3 4.2 17.5Z"
+            fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.8" stroke-linejoin="round"/>
+      <circle cx="12" cy="5.2" r="1.2" fill="var(--icon-accent)"/>
+      <circle cx="3.4" cy="7.4" r="1" fill="var(--icon-accent)"/>
+      <circle cx="20.6" cy="7.4" r="1" fill="var(--icon-accent)"/>
+    </symbol>
+
+    <!-- 42. 甜心小蛋糕（生日纪念） -->
+    <symbol id="icon-cake" viewBox="0 0 24 24">
+      <rect x="4.5" y="11.2" width="15" height="8.2" rx="2.4" fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.85"/>
+      <path d="M4.8 14.2C6.4 15.6 8 15.6 9.6 14.2C11.2 15.6 12.8 15.6 14.4 14.2C16 15.6 17.6 15.6 19.2 14.2" fill="none" stroke="var(--icon-stroke)" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M12 11.2V8.2" fill="none" stroke="var(--icon-stroke)" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M12 4.2C13.2 5.4 13.4 6.8 12 7.4C10.6 6.8 10.8 5.4 12 4.2Z" fill="var(--icon-accent)" stroke="var(--icon-stroke)" stroke-width="1.2" stroke-linejoin="round"/>
+    </symbol>
+
+    <!-- 43. 双心相伴（在一起纪念日） -->
+    <symbol id="icon-couple" viewBox="0 0 24 24">
+      <path d="M9.2 17.5C9.2 17.5 4 14.3 4 10.6C4 8.8 5.4 7.5 7 7.5C8 7.5 8.8 8 9.2 8.7C9.6 8 10.4 7.5 11.4 7.5C13 7.5 14.4 8.8 14.4 10.6C14.4 14.3 9.2 17.5 9.2 17.5Z"
+            fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.75" stroke-linejoin="round"/>
+      <path d="M15.2 19C15.2 19 10.6 16.2 10.6 13C10.6 11.4 11.8 10.3 13.2 10.3C14.1 10.3 14.8 10.8 15.2 11.4C15.6 10.8 16.3 10.3 17.2 10.3C18.6 10.3 19.8 11.4 19.8 13C19.8 16.2 15.2 19 15.2 19Z"
+            fill="var(--icon-accent)" fill-opacity="0.35" stroke="var(--icon-stroke)" stroke-width="1.75" stroke-linejoin="round"/>
+    </symbol>
+
+    <!-- 44. 纪念日礼炮（纪念日庆祝） -->
+    <symbol id="icon-celebrate" viewBox="0 0 24 24">
+      <path d="M5.2 19.2L9.2 8.4L15.8 15L5.2 19.2Z" fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.85" stroke-linejoin="round"/>
+      <path d="M14.2 6.8C15.2 5.4 16.8 5 18.2 5.6M16.8 10.8C18.2 10.4 19.6 11 20.2 12.2" fill="none" stroke="var(--icon-stroke)" stroke-width="1.75" stroke-linecap="round"/>
+      <circle cx="13.5" cy="4.2" r="1.05" fill="var(--icon-accent)"/>
+      <circle cx="19.6" cy="8.2" r="1.15" fill="var(--icon-blush)"/>
+    </symbol>
+
+    <!-- 45. 甜心小锁（锁屏 / 密码） -->
+    <symbol id="icon-lock" viewBox="0 0 24 24">
+      <path d="M8.2 10.2V7.8C8.2 5.6 9.9 4 12 4C14.1 4 15.8 5.6 15.8 7.8V10.2" fill="none" stroke="var(--icon-stroke)" stroke-width="1.85" stroke-linecap="round"/>
+      <rect x="5.4" y="10.2" width="13.2" height="9.6" rx="3" fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.85"/>
+      <circle cx="12" cy="14.6" r="1.45" fill="var(--icon-stroke)"/>
+      <path d="M12 15.6V17.4" fill="none" stroke="var(--icon-stroke)" stroke-width="1.65" stroke-linecap="round"/>
+    </symbol>
+
+    <!-- 46. 亮晶晶眼睛（显示密码） -->
+    <symbol id="icon-eye" viewBox="0 0 24 24">
+      <path d="M3.6 12C5.6 7.8 8.6 6 12 6C15.4 6 18.4 7.8 20.4 12C18.4 16.2 15.4 18 12 18C8.6 18 5.6 16.2 3.6 12Z"
+            fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.85" stroke-linejoin="round"/>
+      <circle cx="12" cy="12" r="2.7" fill="var(--icon-stroke)"/>
+      <circle cx="11.1" cy="11.1" r="0.9" fill="var(--icon-highlight)"/>
+    </symbol>
+
+    <!-- 47. 害羞眯眼（隐藏密码） -->
+    <symbol id="icon-eye-off" viewBox="0 0 24 24">
+      <path d="M4.2 11.4C6.4 14.8 9 16 12 16C15 16 17.6 14.8 19.8 11.4" fill="none" stroke="var(--icon-stroke)" stroke-width="1.9" stroke-linecap="round"/>
+      <path d="M6.4 13.8L5 15.8M12 16V18.4M17.6 13.8L19 15.8" fill="none" stroke="var(--icon-stroke)" stroke-width="1.75" stroke-linecap="round"/>
+    </symbol>
+
+    <!-- 48. 花朵小齿轮（系统设置） -->
+    <symbol id="icon-settings" viewBox="0 0 24 24">
+      <path d="M12 3.6L13.6 5.4L16 5L16.6 7.4L19 8.4L18.4 10.8L20 12.6L18.2 14.4L18.6 16.8L16.2 17.4L15.2 19.6L12.8 19L11.2 20.4L9.4 18.8L7 19.2L6.4 16.8L4.2 15.8L4.8 13.4L3.4 11.6L5.2 9.8L4.8 7.4L7.2 6.8L8.2 4.6L10.6 5.2L12 3.6Z"
+            fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.7" stroke-linejoin="round"/>
+      <circle cx="12" cy="12" r="3" fill="var(--icon-highlight)" fill-opacity="0.7" stroke="var(--icon-stroke)" stroke-width="1.75"/>
+    </symbol>
+
+    <!-- 49. 奶油调色盘（空间主题） -->
+    <symbol id="icon-palette" viewBox="0 0 24 24">
+      <path d="M12 4.2C7.4 4.2 3.8 7.6 3.8 12C3.8 16.4 7.2 19.8 11.6 19.8C13.2 19.8 14.2 18.8 14.2 17.4C14.2 16.6 13.8 16.2 13.8 15.6C13.8 14.8 14.4 14.2 15.4 14.2H17C19 14.2 20.2 12.8 20.2 10.8C20.2 7.1 16.5 4.2 12 4.2Z"
+            fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.85" stroke-linejoin="round"/>
+      <circle cx="8.2" cy="10.4" r="1.2" fill="var(--icon-stroke)"/>
+      <circle cx="11.8" cy="8" r="1.2" fill="var(--icon-accent)"/>
+      <circle cx="15.6" cy="9.8" r="1.2" fill="var(--icon-blush)" stroke="var(--icon-stroke)" stroke-width="0.9"/>
+    </symbol>
+
+    <!-- 50. 春季五瓣小樱花 -->
+    <symbol id="icon-season-spring" viewBox="0 0 24 24">
+      <path d="M12 4.2C13.8 4.2 14.8 6.4 13.6 8.2C15.8 7.5 18 8.8 18 10.6C18 12.2 16.2 13.2 14.5 12.8C15.8 14.4 15.2 16.8 13.4 17.6C12 18.2 10.6 17.2 10.4 15.8C9.8 17.4 7.8 18.2 6.4 17C5 15.8 5.2 13.4 7 12.6C5.2 12 4.2 10.2 5 8.6C5.8 7 8 7.2 9.4 8.2C9.2 6.2 10.2 4.2 12 4.2Z"
+            fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.7" stroke-linejoin="round"/>
+      <circle cx="11.6" cy="11.2" r="2.1" fill="var(--icon-accent)" stroke="var(--icon-stroke)" stroke-width="1.2"/>
+    </symbol>
+
+    <!-- 51. 冬季六瓣晶莹雪花 -->
+    <symbol id="icon-season-winter" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="3.4" fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.5"/>
+      <path d="M12 3.4V20.6M4.6 7.7L19.4 16.3M19.4 7.7L4.6 16.3" fill="none" stroke="var(--icon-stroke)" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M10.2 5.4L12 7.2L13.8 5.4M10.2 18.6L12 16.8L13.8 18.6" fill="none" stroke="var(--icon-stroke)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+
+    <!-- 52. 日历小本本（随季节自动 / 按时间） -->
+    <symbol id="icon-season-auto" viewBox="0 0 24 24">
+      <rect x="4" y="5.4" width="16" height="14.6" rx="3.2" fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.85"/>
+      <path d="M4.2 9.8H19.8M8.4 3.8V6.8M15.6 3.8V6.8" fill="none" stroke="var(--icon-stroke)" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="12" cy="14.6" r="2" fill="var(--icon-accent)"/>
+    </symbol>
+
+    <!-- 53. 梦幻流光 / 梦幻雪景（季节联动） -->
+    <symbol id="icon-ambient-dream" viewBox="0 0 24 24">
+      <path d="M12 4.2L13.4 8.2L17.4 9.6L13.4 11L12 15L10.6 11L6.6 9.6L10.6 8.2Z"
+            fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.75" stroke-linejoin="round"/>
+      <g style="opacity: var(--icon-spring-opacity, 1);">
+        <circle cx="6.2" cy="17.2" r="1.8" fill="var(--icon-blush)" stroke="var(--icon-stroke)" stroke-width="1.2"/>
+        <circle cx="18" cy="16.4" r="1.4" fill="var(--icon-accent)"/>
+      </g>
+      <g style="opacity: var(--icon-winter-opacity, 0);">
+        <path d="M6.4 15.4V19M4.9 16.3L7.9 18.1M7.9 16.3L4.9 18.1" fill="none" stroke="var(--icon-stroke)" stroke-width="1.4" stroke-linecap="round"/>
+        <circle cx="18" cy="16.4" r="1.4" fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.2"/>
+      </g>
+    </symbol>
+
+    <!-- 54. 轻盈微风（轻盈呼吸 / 微风疏雪） -->
+    <symbol id="icon-ambient-breeze" viewBox="0 0 24 24">
+      <path d="M4 9.4H14.6C16.2 9.4 17.4 8.2 17.4 6.8C17.4 5.4 16.2 4.4 14.8 4.6C13.8 4.8 13.2 5.6 13.2 6.4"
+            fill="none" stroke="var(--icon-stroke)" stroke-width="1.85" stroke-linecap="round"/>
+      <path d="M4 13.4H17.6C19.2 13.4 20.4 14.6 20.4 16C20.4 17.4 19.2 18.4 17.8 18.2C16.8 18 16.2 17.2 16.2 16.4"
+            fill="none" stroke="var(--icon-stroke)" stroke-width="1.85" stroke-linecap="round"/>
+      <path d="M5.6 17.2H11.6" fill="none" stroke="var(--icon-accent)" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+
+    <!-- 55. 静谧省电（春季小嫩叶 / 冬季小冰晶块） -->
+    <symbol id="icon-ambient-calm" viewBox="0 0 24 24">
+      <g style="opacity: var(--icon-spring-opacity, 1);">
+        <path d="M6 17.8C6 11.4 10.6 5.4 18.8 5C19 12.6 14.4 17.8 6 17.8Z"
+              fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.85" stroke-linejoin="round"/>
+        <path d="M4.8 19.2C8.4 15.6 11.8 12.2 15.2 9.6" fill="none" stroke="var(--icon-stroke)" stroke-width="1.7" stroke-linecap="round"/>
+      </g>
+      <g style="opacity: var(--icon-winter-opacity, 0);">
+        <rect x="4.8" y="4.8" width="14.4" height="14.4" rx="4" fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.85"/>
+        <path d="M8.5 9.2L11.5 12.2M10.8 8.2L14.8 12.2" fill="none" stroke="var(--icon-highlight)" stroke-width="1.7" stroke-linecap="round" opacity="0.92"/>
+        <circle cx="15.4" cy="15.2" r="1.05" fill="var(--icon-accent)"/>
+        <path d="M12 8V10.6M10.9 8.7L13.1 9.9M13.1 8.7L10.9 9.9" fill="none" stroke="var(--icon-stroke)" stroke-width="1.25" stroke-linecap="round" opacity="0.72"/>
+      </g>
+    </symbol>
+
+    <!-- 56. 樱花奶蛇团徽章（光标风格一） -->
+    <symbol id="icon-cursor-snake" viewBox="0 0 24 24">
+      <ellipse cx="12" cy="13.4" rx="7.6" ry="6.2" fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.8"/>
+      <circle cx="9.2" cy="12.6" r="1.15" fill="var(--icon-stroke)"/>
+      <circle cx="14.8" cy="12.6" r="1.15" fill="var(--icon-stroke)"/>
+      <ellipse cx="7.4" cy="14.6" rx="1.4" ry="0.8" fill="var(--icon-blush)"/>
+      <ellipse cx="16.6" cy="14.6" rx="1.4" ry="0.8" fill="var(--icon-blush)"/>
+      <path d="M10.8 14.8C11.5 15.5 12.5 15.5 13.2 14.8" fill="none" stroke="var(--icon-stroke)" stroke-width="1.4" stroke-linecap="round"/>
+      <circle cx="16.8" cy="7.2" r="2.2" fill="var(--icon-blush)" stroke="var(--icon-stroke)" stroke-width="1.3"/>
+      <circle cx="16.8" cy="7.2" r="0.85" fill="#fef08a"/>
+    </symbol>
+
+    <!-- 57. 草莓奶芙猫爪（光标风格二） -->
+    <symbol id="icon-cursor-paw" viewBox="0 0 24 24">
+      <ellipse cx="7.4" cy="9.2" rx="1.5" ry="2" transform="rotate(-18 7.4 9.2)" fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.55"/>
+      <ellipse cx="12" cy="7.4" rx="1.55" ry="2.1" fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.55"/>
+      <ellipse cx="16.6" cy="9.2" rx="1.5" ry="2" transform="rotate(18 16.6 9.2)" fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.55"/>
+      <path d="M7.6 15.6C7.6 13.1 9.5 11.6 12 11.6C14.5 11.6 16.4 13.1 16.4 15.6C16.4 17.5 14.8 18.6 12 18.2C9.2 18.6 7.6 17.5 7.6 15.6Z"
+            fill="var(--icon-blush)" stroke="var(--icon-stroke)" stroke-width="1.75" stroke-linejoin="round"/>
+    </symbol>
+
+    <!-- 58. 甜心樱花仙女棒（光标风格三） -->
+    <symbol id="icon-cursor-wand" viewBox="0 0 24 24">
+      <path d="M11.6 12.4L19.2 20" fill="none" stroke="var(--icon-stroke)" stroke-width="2.1" stroke-linecap="round"/>
+      <path d="M9.6 13.8C9.6 13.8 5 11.1 5 8.1C5 6.4 6.3 5.2 7.8 5.2C8.7 5.2 9.3 5.6 9.6 6.3C9.9 5.6 10.5 5.2 11.4 5.2C12.9 5.2 14.2 6.4 14.2 8.1C14.2 11.1 9.6 13.8 9.6 13.8Z"
+            fill="var(--icon-blush)" stroke="var(--icon-stroke)" stroke-width="1.75" stroke-linejoin="round"/>
+      <path d="M17.2 4.2L17.8 5.8L19.4 6.4L17.8 7L17.2 8.6L16.6 7L15 6.4L16.6 5.8Z" fill="var(--icon-accent)"/>
+    </symbol>
+
+    <!-- 59. 圆润小鼠标（系统默认鼠标） -->
+    <symbol id="icon-cursor-mouse" viewBox="0 0 24 24">
+      <path d="M7.2 4.8L17.6 12.2L12.8 13.2L15 18.2L12.6 19.2L10.4 14.2L7.2 17.2V4.8Z"
+            fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.8" stroke-linejoin="round"/>
+    </symbol>
+
+    <!-- 60. 聪明小云脑（AI 模型设置） -->
+    <symbol id="icon-brain" viewBox="0 0 24 24">
+      <path d="M9.5 5.4C7.4 5.4 5.8 7 5.8 9C4.6 9.6 4 10.9 4.4 12.2C4 13.6 4.7 15.1 6.1 15.7C6.6 17.3 8.1 18.4 9.8 18.4C10.9 18.4 11.6 17.9 12 17.2C12.4 17.9 13.1 18.4 14.2 18.4C15.9 18.4 17.4 17.3 17.9 15.7C19.3 15.1 20 13.6 19.6 12.2C20 10.9 19.4 9.6 18.2 9C18.2 7 16.6 5.4 14.5 5.4C13.4 5.4 12.5 6 12 6.8C11.5 6 10.6 5.4 9.5 5.4Z"
+            fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.75" stroke-linejoin="round"/>
+      <path d="M12 7V17M8.8 10.2C9.6 10.8 9.6 12 8.6 12.6M15.2 10.2C14.4 10.8 14.4 12 15.4 12.6"
+            fill="none" stroke="var(--icon-stroke)" stroke-width="1.5" stroke-linecap="round"/>
+    </symbol>
+
+    <!-- 61. 圆润刷新双箭（刷新） -->
+    <symbol id="icon-refresh" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="7.4" fill="var(--icon-fill)" opacity="0.55"/>
+      <path d="M18.4 10C17.4 7 14.6 5.2 11.4 5.4C8.2 5.6 5.6 8 5.2 11.2M5.6 14C6.6 17 9.4 18.8 12.6 18.6C15.8 18.4 18.4 16 18.8 12.8"
+            fill="none" stroke="var(--icon-stroke)" stroke-width="1.85" stroke-linecap="round"/>
+      <path d="M16.2 10.2H19V7.4M7.8 13.8H5V16.6" fill="none" stroke="var(--icon-stroke)" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+
+    <!-- 62. 魔法小扫帚（清理缓存） -->
+    <symbol id="icon-broom" viewBox="0 0 24 24">
+      <path d="M14.2 9.8L19.4 4.6" fill="none" stroke="var(--icon-stroke)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M11.8 8.4L15.6 12.2L10.8 18.8C9.8 19.6 8.4 19.6 7.4 18.8L5.2 16.6C4.4 15.6 4.4 14.2 5.2 13.2L11.8 8.4Z"
+            fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M8 14.2L10.4 16.6" fill="none" stroke="var(--icon-accent)" stroke-width="1.5" stroke-linecap="round"/>
+    </symbol>
+
+    <!-- 63. 轻盈退出小门（退出登录） -->
+    <symbol id="icon-logout" viewBox="0 0 24 24">
+      <path d="M11.6 4.6H7.2C5.8 4.6 4.8 5.6 4.8 7V17C4.8 18.4 5.8 19.4 7.2 19.4H11.6"
+            fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.85" stroke-linecap="round"/>
+      <path d="M10.4 12H19.4M16.4 9L19.4 12L16.4 15" fill="none" stroke="var(--icon-stroke)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+
+    <!-- 64. 温柔返回胶囊（返回全部回忆） -->
+    <symbol id="icon-back" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8" fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.8"/>
+      <path d="M12.2 8.8L8.8 12L12.2 15.2M9.2 12H15.6" fill="none" stroke="var(--icon-stroke)" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+
+    <!-- 65. 小云朵下载（下载原视频） -->
+    <symbol id="icon-download" viewBox="0 0 24 24">
+      <path d="M5.4 15.2V17.4C5.4 18.5 6.3 19.4 7.4 19.4H16.6C17.7 19.4 18.6 18.5 18.6 17.4V15.2"
+            fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.85" stroke-linecap="round"/>
+      <path d="M12 4.8V14.4M8.8 11.4L12 14.6L15.2 11.4" fill="none" stroke="var(--icon-stroke)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+
+    <!-- 66. 糖果小链环（新标签页打开） -->
+    <symbol id="icon-link" viewBox="0 0 24 24">
+      <path d="M10.2 13.8L13.8 10.2" fill="none" stroke="var(--icon-stroke)" stroke-width="1.85" stroke-linecap="round"/>
+      <path d="M9.6 16.4L8.2 17.8C6.8 19.2 4.6 19.2 3.8 17.8C3 16.4 3.6 14.6 5 13.2L6.8 11.4C8.2 10 10.2 10 11.4 11.2"
+            fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M14.4 7.6L15.8 6.2C17.2 4.8 19.4 4.8 20.2 6.2C21 7.6 20.4 9.4 19 10.8L17.2 12.6C15.8 14 13.8 14 12.6 12.8"
+            fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+
+    <!-- 67. 软萌感叹三角（视频格式提示） -->
+    <symbol id="icon-warning" viewBox="0 0 24 24">
+      <path d="M10.4 5.2C11.1 3.9 12.9 3.9 13.6 5.2L19.6 16.6C20.3 17.9 19.4 19.4 17.9 19.4H6.1C4.6 19.4 3.7 17.9 4.4 16.6L10.4 5.2Z"
+            fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.85" stroke-linejoin="round"/>
+      <path d="M12 9.4V13.4" fill="none" stroke="var(--icon-stroke)" stroke-width="1.95" stroke-linecap="round"/>
+      <circle cx="12" cy="16.2" r="1.05" fill="var(--icon-stroke)"/>
+    </symbol>
+
+    <!-- 68. 季节代表徽章（春季五瓣小樱花 / 冬季六瓣晶莹雪花，用于头像占位等季节自变） -->
+    <symbol id="icon-season-emblem" viewBox="0 0 24 24">
+      <g style="opacity: var(--icon-spring-opacity, 1);">
+        <path d="M12 4.2C13.8 4.2 14.8 6.4 13.6 8.2C15.8 7.5 18 8.8 18 10.6C18 12.2 16.2 13.2 14.5 12.8C15.8 14.4 15.2 16.8 13.4 17.6C12 18.2 10.6 17.2 10.4 15.8C9.8 17.4 7.8 18.2 6.4 17C5 15.8 5.2 13.4 7 12.6C5.2 12 4.2 10.2 5 8.6C5.8 7 8 7.2 9.4 8.2C9.2 6.2 10.2 4.2 12 4.2Z"
+              fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.7" stroke-linejoin="round"/>
+        <circle cx="11.6" cy="11.2" r="2.1" fill="var(--icon-accent)" stroke="var(--icon-stroke)" stroke-width="1.2"/>
+      </g>
+      <g style="opacity: var(--icon-winter-opacity, 0);">
+        <circle cx="12" cy="12" r="3.4" fill="var(--icon-fill)" stroke="var(--icon-stroke)" stroke-width="1.5"/>
+        <path d="M12 3.4V20.6M4.6 7.7L19.4 16.3M19.4 7.7L4.6 16.3" fill="none" stroke="var(--icon-stroke)" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M10.2 5.4L12 7.2L13.8 5.4M10.2 18.6L12 16.8L13.8 18.6" fill="none" stroke="var(--icon-stroke)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </symbol>
+  </defs>
 </svg>
 <div class="status-bar-shield" id="status-bar-shield" aria-hidden="true"></div>
 <a class="skip-link" id="skip-link" href="#main-content">跳到主要内容</a>
@@ -161,10 +737,10 @@
 
 <!-- 同频共振 UI -->
 <div class="resonance-ui" id="resonance-ui" role="status" aria-live="polite" aria-atomic="true">
-    <div class="resonance-hearts" aria-hidden="true"><span class="heart-icon">💖</span><span class="heart-icon">💖</span></div>
+    <div class="resonance-hearts" aria-hidden="true"><span class="heart-icon"><svg class="k-icon svg-icon k-icon--heart k-icon--anim-heart" style="--k-icon-size:16px;" aria-hidden="true"><use href="#icon-heart-spark"/></svg></span><span class="heart-icon"><svg class="k-icon svg-icon k-icon--heart k-icon--anim-heart" style="--k-icon-size:16px;" aria-hidden="true"><use href="#icon-heart-spark"/></svg></span></div>
     <div class="resonance-text">
-        <span class="resonance-text-full">此刻，TA 也在陪你看回忆 ✨</span>
-        <span class="resonance-text-short">此刻，TA也在 ✨</span>
+        <span class="resonance-text-full">此刻，TA 也在陪你看回忆 <svg class="k-icon svg-icon k-icon--gold" style="--k-icon-size:14px;" aria-hidden="true"><use href="#icon-sparkles"/></svg></span>
+        <span class="resonance-text-short">此刻，TA也在 <svg class="k-icon svg-icon k-icon--gold" style="--k-icon-size:13px;" aria-hidden="true"><use href="#icon-sparkles"/></svg></span>
     </div>
 </div>
 
@@ -172,26 +748,26 @@
 <nav id="app-utility-bar" class="app-utility-bar" aria-label="快捷设置">
     <!-- 登录触发按钮（未登录时显示） -->
     <button id="login-trigger-btn" class="util-btn login-trigger-btn" type="button" onclick="openLoginModal()" aria-label="登录情侣空间">
-        <svg class="svg-icon" aria-hidden="true"><use href="#icon-user"/></svg>
+        <svg class="k-icon svg-icon" aria-hidden="true"><use href="#icon-user"/></svg>
     </button>
 
     <!-- 登录后头像按钮 -->
     <button id="user-avatar-btn" class="util-btn util-avatar-btn user-avatar-btn" type="button" onclick="openProfilePage()"
             aria-label="个人主页">
-        <span class="avatar-placeholder" aria-hidden="true">🌸</span>
+        <span class="avatar-placeholder" aria-hidden="true"><svg class="k-icon svg-icon" style="--k-icon-size:18px;" aria-hidden="true"><use href="#icon-season-emblem"/></svg></span>
     </button>
 
     <!-- 通知铃铛 -->
     <button id="notification-bell" class="util-btn notification-bell" type="button" onclick="toggleNotificationPanel()"
             aria-label="消息通知" aria-controls="notification-panel" aria-expanded="false">
-        <svg class="svg-icon" aria-hidden="true"><use href="#icon-bell"/></svg>
+        <svg class="k-icon svg-icon k-icon--anim-bell" aria-hidden="true"><use href="#icon-bell"/></svg>
         <span id="notification-badge" class="util-badge notification-badge" aria-hidden="true"></span>
     </button>
 
     <!-- 昼夜主题切换 -->
     <button id="theme-toggle" class="util-btn theme-btn theme-toggle" type="button" onclick="toggleTheme()"
             aria-label="切换到深色主题" aria-pressed="false">
-        <svg class="svg-icon icon-moon" aria-hidden="true"><use href="#icon-moon"/></svg>
+        <svg class="k-icon svg-icon k-icon--anim-moon icon-moon" aria-hidden="true"><use href="#icon-moon"/></svg>
     </button>
 </nav>
 
@@ -244,7 +820,7 @@
 
     <section class="mood-section" id="mood-section" aria-labelledby="mood-section-title">
         <div class="mood-calendar-heading">
-            <h2 class="mood-section-title" id="mood-section-title">🌈 心情日历</h2>
+            <h2 class="mood-section-title" id="mood-section-title"><svg class="k-icon svg-icon" style="--k-icon-size:22px;" aria-hidden="true"><use href="#icon-rainbow"/></svg> 心情日历</h2>
             <button class="mood-today-btn" id="mood-calendar-today" type="button" onclick="goToCurrentMoodMonth()">回到今天</button>
         </div>
         <div id="mood-unlocked-content" hidden>
@@ -274,13 +850,13 @@
             <div class="mood-calendar-status" id="mood-calendar-status" role="status" aria-live="polite"></div>
             <div class="mood-checkin-row">
                 <span class="mood-checkin-label" id="mood-checkin-label">今天心情怎么样？</span>
-                <button class="btn-mood" id="mood-checkin-button" type="button" onclick="checkPassword('mood')">✨ 打卡心情</button>
+                <button class="btn-mood" id="mood-checkin-button" type="button" onclick="checkPassword('mood')"><svg class="k-icon svg-icon k-icon--on-brand" style="--k-icon-size:16px;" aria-hidden="true"><use href="#icon-sparkles"/></svg> 打卡心情</button>
             </div>
         </div>
         <div class="locked-card" id="mood-locked-card" hidden>
-            <div class="locked-icon" aria-hidden="true">🔒</div>
-            <div class="locked-text">登录情侣空间，即可开启心情日历 🌈</div>
-            <button class="btn-locked-login" type="button" onclick="openLoginModal()">✨ 立即进入</button>
+            <div class="locked-icon" aria-hidden="true"><svg class="k-icon svg-icon" style="--k-icon-size:34px;" aria-hidden="true"><use href="#icon-lock"/></svg></div>
+            <div class="locked-text">登录情侣空间，即可开启心情日历</div>
+            <button class="btn-locked-login" type="button" onclick="openLoginModal()"><svg class="k-icon svg-icon k-icon--on-brand" style="--k-icon-size:15px;" aria-hidden="true"><use href="#icon-sparkles"/></svg> 立即进入</button>
         </div>
     </section>
 
@@ -288,7 +864,7 @@
     <section class="home-topics-section" id="home-topics-section" aria-labelledby="home-topics-title">
         <div class="home-topics-header">
             <h2 class="home-topics-title" id="home-topics-title">
-                <span class="topic-title-icon" aria-hidden="true">📖</span> 恋爱手账
+                <span class="topic-title-icon" aria-hidden="true"><svg class="k-icon svg-icon" style="--k-icon-size:22px;" aria-hidden="true"><use href="#icon-book"/></svg></span> 恋爱手账
             </h2>
             <div class="home-topics-actions">
                 <button class="btn-topics-more" type="button" onclick="openTopicsCatalog()" aria-label="查看完整手账目录">翻开手账 →</button>
@@ -297,26 +873,26 @@
         </div>
         <div id="home-topics-unlocked-content" hidden>
             <div class="home-topics-content" id="home-topics-content">
-                <div class="empty-state">正在翻开我们的话题手账… 🌸</div>
+                <div class="empty-state">正在翻开我们的话题手账… <svg class="k-icon svg-icon" style="--k-icon-size:16px;" aria-hidden="true"><use href="#icon-season-emblem"/></svg></div>
             </div>
         </div>
         <div class="locked-card" id="topics-locked-card" hidden>
-            <div class="locked-icon" aria-hidden="true">🔒</div>
-            <div class="locked-text">登录情侣空间，即可翻开我们的双人小本本 📖</div>
-            <button class="btn-locked-login" type="button" onclick="openLoginModal()">✨ 立即进入</button>
+            <div class="locked-icon" aria-hidden="true"><svg class="k-icon svg-icon" style="--k-icon-size:34px;" aria-hidden="true"><use href="#icon-lock"/></svg></div>
+            <div class="locked-text">登录情侣空间，即可翻开我们的双人小本本</div>
+            <button class="btn-locked-login" type="button" onclick="openLoginModal()"><svg class="k-icon svg-icon k-icon--on-brand" style="--k-icon-size:15px;" aria-hidden="true"><use href="#icon-sparkles"/></svg> 立即进入</button>
         </div>
     </section>
 
     <nav class="btn-group" id="main-btn-group" aria-label="快捷功能" hidden>
-        <button id="btn-moment" type="button" onclick="checkPassword('moment')">✨ 发布动态</button>
-        <button id="btn-blindbox" class="btn-blindbox" type="button" onclick="triggerBlindBox(true)">🎲 摇一摇盲盒</button>
+        <button id="btn-moment" type="button" onclick="checkPassword('moment')"><svg class="k-icon svg-icon k-icon--on-brand" style="--k-icon-size:17px;" aria-hidden="true"><use href="#icon-sparkles"/></svg> 发布动态</button>
+        <button id="btn-blindbox" class="btn-blindbox" type="button" onclick="triggerBlindBox(true)"><svg class="k-icon svg-icon k-icon--on-brand" style="--k-icon-size:17px;" aria-hidden="true"><use href="#icon-gift"/></svg> 摇一摇盲盒</button>
     </nav>
 
     <section class="timeline-section" id="timeline-section" aria-labelledby="timeline-title">
-        <h2 class="timeline-title" id="timeline-title">⏳ 时光足迹</h2>
+        <h2 class="timeline-title" id="timeline-title"><svg class="k-icon svg-icon" style="--k-icon-size:21px;" aria-hidden="true"><use href="#icon-hourglass"/></svg> 时光足迹</h2>
         <div id="timeline-unlocked-content" hidden>
             <div class="new-moments-pill-wrap">
-                <button id="new-moments-pill" class="new-moments-pill" type="button" onclick="refreshLatestMoments()" hidden>✨ 发现新动态 · 点击查看 ↑</button>
+                <button id="new-moments-pill" class="new-moments-pill" type="button" onclick="refreshLatestMoments()" hidden><svg class="k-icon svg-icon k-icon--on-brand" style="--k-icon-size:15px;" aria-hidden="true"><use href="#icon-sparkles"/></svg> 发现新动态 · 点击查看 ↑</button>
             </div>
             <button id="filter-indicator" class="filter-active-indicator" type="button" onclick="openFilterModal()">当前已开启筛选（点击修改）</button>
             <div class="timeline-track" id="timeline-content">
@@ -324,9 +900,9 @@
             </div>
         </div>
         <div class="locked-card" id="timeline-locked-card" hidden>
-            <div class="locked-icon" aria-hidden="true">🔒</div>
-            <div class="locked-text">进入我们的专属空间，解锁全部甜蜜回忆时光… ⏳</div>
-            <button class="btn-locked-login" type="button" onclick="openLoginModal()">✨ 解锁空间</button>
+            <div class="locked-icon" aria-hidden="true"><svg class="k-icon svg-icon" style="--k-icon-size:34px;" aria-hidden="true"><use href="#icon-lock"/></svg></div>
+            <div class="locked-text">进入我们的专属空间，解锁全部甜蜜回忆时光…</div>
+            <button class="btn-locked-login" type="button" onclick="openLoginModal()"><svg class="k-icon svg-icon k-icon--on-brand" style="--k-icon-size:15px;" aria-hidden="true"><use href="#icon-sparkles"/></svg> 解锁空间</button>
         </div>
     </section>
 </main>
@@ -355,7 +931,7 @@
         <!-- 新增的录音控件 -->
         <div class="moment-audio-section">
             <button class="moment-audio-button" id="btn-moment-audio" type="button" onclick="toggleMomentRecording()" aria-pressed="false">
-                <span class="audio-icon">🎙️</span> <span class="audio-text">录制声音</span>
+                <span class="audio-icon"><svg class="k-icon svg-icon" style="--k-icon-size:17px;" aria-hidden="true"><use href="#icon-mic"/></svg></span> <span class="audio-text">录制声音</span>
             </button>
             <div class="moment-audio-preview" id="momentAudioPreview" style="display: none;">
                 <audio id="momentAudioPlayer" controls></audio>
@@ -371,7 +947,7 @@
                     <svg class="knob-icon" viewBox="0 0 24 24"><use href="#icon-sparkles"/></svg>
                 </span>
             </span>
-            <span class="romantic-switch-text">✨ 铭刻进我们的大事记殿堂</span>
+            <span class="romantic-switch-text"><svg class="k-icon svg-icon k-icon--gold" style="--k-icon-size:16px;" aria-hidden="true"><use href="#icon-sparkles"/></svg> 铭刻进我们的大事记殿堂</span>
         </label>
         
         <div class="modal-msg" id="momentModalMsg" role="status" aria-live="polite"></div>
@@ -421,7 +997,7 @@
         <!-- 心情照片选择与预览 -->
         <div class="mood-photos-section">
             <div class="mood-photos-header">
-                <span class="mood-photos-title">📷 记录照片</span>
+                <span class="mood-photos-title"><svg class="k-icon svg-icon" style="--k-icon-size:17px;" aria-hidden="true"><use href="#icon-camera"/></svg> 记录照片</span>
                 <span class="mood-photos-counter" id="moodPhotoCounter">0/9</span>
             </div>
             <div id="moodPhotoPreviewContainer" class="mood-photo-preview-container">
@@ -441,7 +1017,7 @@
                     <span class="mood-special-toggle-knob"></span>
                 </span>
                 <span class="mood-special-toggle-content">
-                    <span class="mood-special-toggle-title">✨ 标记这一天</span>
+                    <span class="mood-special-toggle-title"><svg class="k-icon svg-icon k-icon--gold" style="--k-icon-size:16px;" aria-hidden="true"><use href="#icon-sparkles"/></svg> 标记这一天</span>
                     <span class="mood-special-toggle-desc">在心情日历主页点亮璀璨金光</span>
                 </span>
             </label>
@@ -463,7 +1039,7 @@
         <header class="app-page-topbar">
             <button class="app-page-back" type="button" onclick="closeMoodDayModal()">← 返回</button>
             <h1 class="app-page-topbar-title" id="mood-day-modal-title" data-page-focus tabindex="-1">心情记录</h1>
-            <button class="mood-day-mark-btn" id="mood-day-mark-button" type="button" onclick="toggleMoodDaySpecial()">✨ 标记这天</button>
+            <button class="mood-day-mark-btn" id="mood-day-mark-button" type="button" onclick="toggleMoodDaySpecial()"><svg class="k-icon svg-icon k-icon--gold" style="--k-icon-size:15px;" aria-hidden="true"><use href="#icon-sparkles"/></svg> 标记这天</button>
         </header>
         <div class="app-page-scroll">
             <div class="app-page-content app-page-content--medium">
@@ -476,11 +1052,11 @@
             </button>
         </div>
         <div class="mood-day-empty-actions" id="mood-day-empty-actions" hidden>
-            <div class="mood-day-empty-decor" id="mood-day-empty-decor">✨</div>
+            <div class="mood-day-empty-decor" id="mood-day-empty-decor"><svg class="k-icon svg-icon k-icon--gold" style="--k-icon-size:34px;" aria-hidden="true"><use href="#icon-sparkles"/></svg></div>
             <p class="mood-day-empty-tip" id="mood-day-empty-tip">这一天还没有心情记录～</p>
             <div class="mood-day-btn-group" id="mood-day-empty-btn-group">
-                <button class="btn-mood-action btn-mood-mark-direct" id="mood-day-empty-mark-btn" type="button" onclick="toggleMoodDaySpecial()">✨ 点亮金光</button>
-                <button class="btn-mood-action btn-mood-add-direct" id="mood-day-empty-add-btn" type="button" onclick="openMoodModalForDate()">🌈 补记这天的心情</button>
+                <button class="btn-mood-action btn-mood-mark-direct" id="mood-day-empty-mark-btn" type="button" onclick="toggleMoodDaySpecial()"><svg class="k-icon svg-icon k-icon--gold" style="--k-icon-size:16px;" aria-hidden="true"><use href="#icon-sparkles"/></svg> 点亮金光</button>
+                <button class="btn-mood-action btn-mood-add-direct" id="mood-day-empty-add-btn" type="button" onclick="openMoodModalForDate()"><svg class="k-icon svg-icon" style="--k-icon-size:16px;" aria-hidden="true"><use href="#icon-rainbow"/></svg> 补记这天的心情</button>
             </div>
         </div>
     </div>
@@ -502,7 +1078,7 @@
     <div class="modal-box app-page-card">
         
         <div class="filter-section filter-section--first">
-            <div class="filter-section-title">📅 按时间</div>
+            <div class="filter-section-title"><svg class="k-icon svg-icon" style="--k-icon-size:16px;" aria-hidden="true"><use href="#icon-season-auto"/></svg> 按时间</div>
             <div class="filter-row">
                 <select id="filterYear" class="filter-select" aria-label="筛选年份">
                     <option value="">所有年份</option>
@@ -517,7 +1093,7 @@
         </div>
 
         <div class="filter-section">
-            <div class="filter-section-title">👤 按发布人</div>
+            <div class="filter-section-title"><svg class="k-icon svg-icon" style="--k-icon-size:16px;" aria-hidden="true"><use href="#icon-user"/></svg> 按发布人</div>
             <div class="filter-row">
                 <label class="filter-checkbox-label"><input type="checkbox" value="小蛇" id="chkAuthorSnake"> 小蛇</label>
                 <label class="filter-checkbox-label"><input type="checkbox" value="小奚" id="chkAuthorXi"> 小奚</label>
@@ -525,7 +1101,7 @@
         </div>
 
         <div class="filter-section">
-            <div class="filter-section-title">🏷️ 按类型</div>
+            <div class="filter-section-title"><svg class="k-icon svg-icon" style="--k-icon-size:16px;" aria-hidden="true"><use href="#icon-tag"/></svg> 按类型</div>
             <div class="filter-row">
                 <label class="filter-checkbox-label"><input type="checkbox" value="moment" id="chkTypeMoment"> 图文动态</label>
                 <label class="filter-checkbox-label"><input type="checkbox" value="text" id="chkTypeText"> 纯文字</label>
@@ -535,7 +1111,7 @@
         </div>
 
         <div class="filter-section">
-            <div class="filter-section-title">🔍 按关键词 / 标签</div>
+            <div class="filter-section-title"><svg class="k-icon svg-icon" style="--k-icon-size:16px;" aria-hidden="true"><use href="#icon-search"/></svg> 按关键词 / 标签</div>
             <label class="visually-hidden" for="filterKeyword">关键词或标签</label>
             <input type="search" id="filterKeyword" class="filter-keyword" maxlength="100" placeholder="例如：约会 或 #旅游">
         </div>
@@ -566,7 +1142,7 @@
         </div>
         <div class="modal-btns">
             <button onclick="triggerBlindBox(false)">再摇一次</button>
-            <button type="button" class="btn-polaroid-share" id="btn-blindbox-polaroid" onclick="exportBlindBoxPolaroid()">📸 生成拍立得纪念卡</button>
+            <button type="button" class="btn-polaroid-share" id="btn-blindbox-polaroid" onclick="exportBlindBoxPolaroid()"><svg class="k-icon svg-icon" style="--k-icon-size:16px;" aria-hidden="true"><use href="#icon-camera"/></svg> 生成拍立得纪念卡</button>
         </div>
     </div>
             </div>
@@ -578,27 +1154,27 @@
     <div class="fab-menu" id="fab-menu" aria-hidden="true">
         <div class="fab-item-wrapper">
             <span class="fab-label">一键想你</span>
-            <button class="fab-item fab-item-miss" type="button" onclick="closeFabMenu(); sendMissYou();" aria-label="一键想你">💓</button>
+            <button class="fab-item fab-item-miss" type="button" onclick="closeFabMenu(); sendMissYou();" aria-label="一键想你"><svg class="k-icon svg-icon k-icon--on-brand k-icon--anim-heart" style="--k-icon-size:21px;" aria-hidden="true"><use href="#icon-miss-heart"/></svg></button>
         </div>
         <div class="fab-item-wrapper">
             <span class="fab-label">感情小助手</span>
-            <button class="fab-item fab-item-ai" type="button" onclick="closeFabMenu(true); openAIModal();" aria-label="感情小助手">🤖</button>
+            <button class="fab-item fab-item-ai" type="button" onclick="closeFabMenu(true); openAIModal();" aria-label="感情小助手"><svg class="k-icon svg-icon k-icon--on-brand k-icon--anim-bot" style="--k-icon-size:22px;" aria-hidden="true"><use href="#icon-ai-bot"/></svg></button>
         </div>
         <div class="fab-item-wrapper">
             <span class="fab-label">检索回忆</span>
-            <button class="fab-item fab-item-filter" type="button" onclick="closeFabMenu(true); openFilterModal();" aria-label="检索回忆">🔍</button>
+            <button class="fab-item fab-item-filter" type="button" onclick="closeFabMenu(true); openFilterModal();" aria-label="检索回忆"><svg class="k-icon svg-icon k-icon--on-brand" style="--k-icon-size:20px;" aria-hidden="true"><use href="#icon-search"/></svg></button>
         </div>
         <div class="fab-item-wrapper">
             <span class="fab-label">恋爱手账</span>
-            <button class="fab-item fab-item-topics" type="button" onclick="closeFabMenu(true); openTopicsCatalog();" aria-label="恋爱手账">📖</button>
+            <button class="fab-item fab-item-topics" type="button" onclick="closeFabMenu(true); openTopicsCatalog();" aria-label="恋爱手账"><svg class="k-icon svg-icon k-icon--on-brand" style="--k-icon-size:20px;" aria-hidden="true"><use href="#icon-book"/></svg></button>
         </div>
         <div class="fab-item-wrapper">
             <span class="fab-label">大事记</span>
-            <button class="fab-item fab-item-milestones" type="button" onclick="closeFabMenu(true); openMilestonesModal();" aria-label="重大事件">🏆</button>
+            <button class="fab-item fab-item-milestones" type="button" onclick="closeFabMenu(true); openMilestonesModal();" aria-label="重大事件"><svg class="k-icon svg-icon k-icon--on-brand" style="--k-icon-size:20px;" aria-hidden="true"><use href="#icon-trophy"/></svg></button>
         </div>
     </div>
     <button class="fab-main" id="fab-main" type="button" onclick="toggleFabMenu()" aria-label="功能菜单"
-            aria-controls="fab-menu" aria-expanded="false">✨</button>
+            aria-controls="fab-menu" aria-expanded="false"><svg class="k-icon svg-icon k-icon--on-brand" style="--k-icon-size:24px;" aria-hidden="true"><use href="#icon-sparkles"/></svg></button>
 </div>
 
 <!-- 感情小助手页面 -->
@@ -608,7 +1184,7 @@
             <button class="app-page-back" type="button" onclick="closeAIModal()">← 返回</button>
             <h1 class="app-page-topbar-title" id="ai-modal-title" data-page-focus tabindex="-1">感情小助手</h1>
             <div class="ai-topbar-actions" style="display:flex; align-items:center; min-width:60px; justify-content:flex-end;">
-                <button class="ai-refresh-btn" id="aiRefreshBtn" type="button" onclick="refreshAIContent()" aria-label="重新生成内容" title="重新生成内容" hidden>🔄</button>
+                <button class="ai-refresh-btn" id="aiRefreshBtn" type="button" onclick="refreshAIContent()" aria-label="重新生成内容" title="重新生成内容" hidden><svg class="k-icon svg-icon k-icon--anim-refresh" style="--k-icon-size:17px;" aria-hidden="true"><use href="#icon-refresh"/></svg></button>
                 <span class="app-page-topbar-spacer" id="aiTopbarSpacer" aria-hidden="true"></span>
             </div>
         </header>
@@ -617,40 +1193,40 @@
     <div class="ai-chat-box">
         <div class="ai-tabs-bar">
             <div class="ai-tabs" role="tablist" aria-label="感情小助手功能">
-                <button class="ai-tab active" id="ai-tab-chat" type="button" role="tab" aria-selected="true" onclick="switchAITab('chat')">💬 聊天陪伴</button>
-                <button class="ai-tab" id="ai-tab-topic" type="button" role="tab" aria-selected="false" onclick="switchAITab('topic')">💡 今日话题</button>
-                <button class="ai-tab" id="ai-tab-anniversary" type="button" role="tab" aria-selected="false" onclick="switchAITab('anniversary')">🎉 纪念日</button>
-                <button class="ai-tab" id="ai-tab-summary" type="button" role="tab" aria-selected="false" onclick="switchAITab('summary')">📖 回忆总结</button>
+                <button class="ai-tab active" id="ai-tab-chat" type="button" role="tab" aria-selected="true" onclick="switchAITab('chat')"><svg class="k-icon svg-icon" style="--k-icon-size:15px;" aria-hidden="true"><use href="#icon-chat"/></svg> 聊天陪伴</button>
+                <button class="ai-tab" id="ai-tab-topic" type="button" role="tab" aria-selected="false" onclick="switchAITab('topic')"><svg class="k-icon svg-icon k-icon--gold" style="--k-icon-size:15px;" aria-hidden="true"><use href="#icon-lightbulb"/></svg> 今日话题</button>
+                <button class="ai-tab" id="ai-tab-anniversary" type="button" role="tab" aria-selected="false" onclick="switchAITab('anniversary')"><svg class="k-icon svg-icon k-icon--gold" style="--k-icon-size:15px;" aria-hidden="true"><use href="#icon-celebrate"/></svg> 纪念日</button>
+                <button class="ai-tab" id="ai-tab-summary" type="button" role="tab" aria-selected="false" onclick="switchAITab('summary')"><svg class="k-icon svg-icon" style="--k-icon-size:15px;" aria-hidden="true"><use href="#icon-book"/></svg> 回忆总结</button>
             </div>
         </div>
         <div class="ai-chat-messages" id="aiChatMessages" role="log" aria-live="polite" aria-relevant="additions text">
             <div class="ai-chat-welcome">
-                🌸 嗨~ 我是感情小助手，你们的专属恋爱小助理！<br>
+                <svg class="k-icon svg-icon" style="--k-icon-size:16px;" aria-hidden="true"><use href="#icon-season-emblem"/></svg> 嗨~ 我是感情小助手，你们的专属恋爱小助理！<br>
                 可以聊日常，也可以选择图片让我帮你分析。<br>
                 上方还可以随时查看今日话题、纪念日与回忆总结哦~<br>
-                💕 随时为你们服务！
+                <svg class="k-icon svg-icon k-icon--heart" style="--k-icon-size:15px;" aria-hidden="true"><use href="#icon-heart-spark"/></svg> 随时为你们服务！
             </div>
         </div>
         <div class="ai-feature-panel" id="aiFeaturePanel" role="tabpanel" aria-live="polite" hidden>
             <div class="ai-content-area" id="aiContentArea">
-                <div class="ai-loading">思考中，请稍候... ✨</div>
+                <div class="ai-loading">思考中，请稍候... <svg class="k-icon svg-icon k-icon--gold" style="--k-icon-size:15px;" aria-hidden="true"><use href="#icon-sparkles"/></svg></div>
             </div>
             <div class="ai-feature-actions" id="aiFeatureActions" hidden>
-                <button class="ai-discuss-btn" id="aiDiscussBtn" type="button" onclick="discussCurrentFeature()">💬 聊聊这个</button>
+                <button class="ai-discuss-btn" id="aiDiscussBtn" type="button" onclick="discussCurrentFeature()"><svg class="k-icon svg-icon" style="--k-icon-size:15px;" aria-hidden="true"><use href="#icon-chat"/></svg> 聊聊这个</button>
             </div>
         </div>
         <div class="ai-chat-composer" id="aiChatComposer">
             <div class="ai-attachment-preview" id="aiAttachmentPreview" aria-live="polite" hidden></div>
             <div class="ai-chat-attachment-actions">
-                <button class="ai-attachment-btn" id="aiLocalImageBtn" type="button" onclick="openAILocalImagePicker()">🖼️ 本地图片</button>
+                <button class="ai-attachment-btn" id="aiLocalImageBtn" type="button" onclick="openAILocalImagePicker()"><svg class="k-icon svg-icon" style="--k-icon-size:15px;" aria-hidden="true"><use href="#icon-image"/></svg> 本地图片</button>
                 <input type="file" id="aiLocalImageInput" accept="image/jpeg,image/png,image/webp" multiple hidden onchange="handleAILocalImageSelect(event)">
-                <button class="ai-attachment-btn" id="aiDiaryImageBtn" type="button" onclick="openAIDiaryPicker()">📔 从日记选择</button>
+                <button class="ai-attachment-btn" id="aiDiaryImageBtn" type="button" onclick="openAIDiaryPicker()"><svg class="k-icon svg-icon" style="--k-icon-size:15px;" aria-hidden="true"><use href="#icon-diary"/></svg> 从日记选择</button>
                 <span class="ai-attachment-count" id="aiAttachmentCount">0 / 9</span>
             </div>
             <div class="ai-chat-input-row">
                 <label class="visually-hidden" for="aiChatInput">发送给感情小助手的消息</label>
                 <textarea class="ai-chat-input" id="aiChatInput" maxlength="500" placeholder="说点什么，或只选择图片..." rows="1" onkeydown="handleChatKeyDown(event)"></textarea>
-                <button class="ai-chat-send-btn" id="aiChatSendBtn" type="button" onclick="sendChatMessage()" aria-label="发送消息">💌</button>
+                <button class="ai-chat-send-btn" id="aiChatSendBtn" type="button" onclick="sendChatMessage()" aria-label="发送消息"><svg class="k-icon svg-icon k-icon--on-brand" style="--k-icon-size:18px;" aria-hidden="true"><use href="#icon-send-letter"/></svg></button>
             </div>
             <div class="ai-attachment-tip">支持 JPEG、PNG、WebP；最多 9 张，每张不超过 10 MiB，大图将自动优化传输。图片不会写入聊天历史。</div>
         </div>
@@ -678,10 +1254,10 @@
     <img id="lightbox-img" alt="回忆放大" style="display:none;" decoding="async" crossorigin="anonymous">
     <video id="lightbox-video" controls playsinline webkit-playsinline preload="metadata" style="display:none; max-width:90%; max-height:90%; border-radius:12px; margin: auto; position: absolute; top: 0; bottom: 0; left: 0; right: 0;"></video>
     <div id="lightbox-fallback" class="lightbox-fallback" style="display:none;" onclick="event.stopPropagation()">
-        <div class="lightbox-fallback-msg">⚠️ 该视频可能为苹果专有格式 (HEVC/MOV)，电脑浏览器暂无法直接解码画面</div>
+        <div class="lightbox-fallback-msg"><svg class="k-icon svg-icon k-icon--gold" style="--k-icon-size:18px;" aria-hidden="true"><use href="#icon-warning"/></svg> 该视频可能为苹果专有格式 (HEVC/MOV)，电脑浏览器暂无法直接解码画面</div>
         <div class="lightbox-fallback-actions">
-            <a id="lightbox-download-btn" class="lightbox-fallback-btn" href="#" download target="_blank" rel="noopener noreferrer">📥 下载原视频到电脑播放</a>
-            <a id="lightbox-open-btn" class="lightbox-fallback-btn secondary" href="#" target="_blank" rel="noopener noreferrer">🔗 新标签页打开</a>
+            <a id="lightbox-download-btn" class="lightbox-fallback-btn" href="#" download target="_blank" rel="noopener noreferrer"><svg class="k-icon svg-icon k-icon--on-brand" style="--k-icon-size:16px;" aria-hidden="true"><use href="#icon-download"/></svg> 下载原视频到电脑播放</a>
+            <a id="lightbox-open-btn" class="lightbox-fallback-btn secondary" href="#" target="_blank" rel="noopener noreferrer"><svg class="k-icon svg-icon" style="--k-icon-size:16px;" aria-hidden="true"><use href="#icon-link"/></svg> 新标签页打开</a>
         </div>
     </div>
 </div>
@@ -693,23 +1269,23 @@
     <div class="login-box">
         <div class="login-halo" aria-hidden="true"></div>
         <button class="login-close-btn" type="button" onclick="closeLoginModal()" aria-label="关闭登录窗口">✕</button>
-        <span class="login-heart-icon" aria-hidden="true">💖</span>
+        <span class="login-heart-icon" aria-hidden="true"><svg class="k-icon svg-icon k-icon--heart k-icon--anim-heart" style="--k-icon-size:36px;" aria-hidden="true"><use href="#icon-heart-spark"/></svg></span>
         <h2 class="login-title" id="login-title" data-page-focus tabindex="-1">小蛇 ♡ 小奚</h2>
         <div class="login-subtitle">专属空间 · 账户登录</div>
         <form class="login-form" onsubmit="event.preventDefault(); doLogin();">
             <div class="login-field">
-                <label for="login-username">💌 邮箱</label>
+                <label for="login-username"><svg class="k-icon svg-icon" style="--k-icon-size:15px;" aria-hidden="true"><use href="#icon-send-letter"/></svg> 邮箱</label>
                 <input type="email" id="login-username" class="login-input" placeholder="请输入邮箱" autocomplete="username" inputmode="email" required>
             </div>
             <div class="login-field">
-                <label for="login-password">🔐 密码</label>
+                <label for="login-password"><svg class="k-icon svg-icon" style="--k-icon-size:15px;" aria-hidden="true"><use href="#icon-lock"/></svg> 密码</label>
                 <div class="login-pw-wrap">
                     <input type="password" id="login-password" class="login-input" placeholder="请输入密码" autocomplete="current-password" required>
-                    <button class="login-pw-eye" id="login-pw-eye" type="button" onclick="toggleLoginPwEye()" aria-label="显示密码" aria-pressed="false">👁</button>
+                    <button class="login-pw-eye" id="login-pw-eye" type="button" onclick="toggleLoginPwEye()" aria-label="显示密码" aria-pressed="false"><svg class="k-icon svg-icon" style="--k-icon-size:17px;" aria-hidden="true"><use href="#icon-eye"/></svg></button>
                 </div>
             </div>
             <div class="login-error" id="login-error" role="alert" aria-live="assertive"></div>
-            <button class="login-btn" id="login-btn" type="submit">✨ 进入我们的世界</button>
+            <button class="login-btn" id="login-btn" type="submit"><svg class="k-icon svg-icon k-icon--on-brand" style="--k-icon-size:16px;" aria-hidden="true"><use href="#icon-sparkles"/></svg> 进入我们的世界</button>
         </form>
     </div>
 </section>
@@ -719,10 +1295,10 @@
     <canvas id="profile-particles-canvas" class="profile-particles-canvas" aria-hidden="true"></canvas>
     <div class="profile-topbar">
         <button class="profile-back-btn" onclick="closeProfilePage()" aria-label="返回" title="返回">←</button>
-        <h1 class="profile-topbar-title" id="profile-topbar-title" data-page-focus tabindex="-1">💖 我的主页 💖</h1>
+        <h1 class="profile-topbar-title" id="profile-topbar-title" data-page-focus tabindex="-1"><svg class="k-icon svg-icon k-icon--heart" style="--k-icon-size:18px;" aria-hidden="true"><use href="#icon-heart-spark"/></svg> 我的主页</h1>
         <div class="profile-topbar-right">
-            <button class="profile-settings-btn" id="profile-settings-btn" type="button" onclick="openSettingsModal()" aria-label="设置">⚙️</button>
-            <button class="profile-edit-btn" id="profile-edit-btn-top" onclick="openEditProfilePage()">✏️ 编辑资料</button>
+            <button class="profile-settings-btn" id="profile-settings-btn" type="button" onclick="openSettingsModal()" aria-label="设置"><svg class="k-icon svg-icon k-icon--anim-refresh" style="--k-icon-size:18px;" aria-hidden="true"><use href="#icon-settings"/></svg></button>
+            <button class="profile-edit-btn" id="profile-edit-btn-top" onclick="openEditProfilePage()"><svg class="k-icon svg-icon k-icon--anim-pencil" style="--k-icon-size:14px;" aria-hidden="true"><use href="#icon-pencil"/></svg> 编辑资料</button>
         </div>
     </div>
     <div class="profile-body">
@@ -730,11 +1306,11 @@
             <!-- 头像与皇冠装饰区 -->
             <div class="profile-avatar-container">
                 <div class="profile-avatar-wrap" id="profile-avatar-wrap">
-                    <div class="profile-avatar-placeholder">🌸</div>
+                    <div class="profile-avatar-placeholder"><svg class="k-icon svg-icon" style="--k-icon-size:34px;" aria-hidden="true"><use href="#icon-season-emblem"/></svg></div>
                 </div>
-                <span class="profile-avatar-crown" aria-hidden="true">👑</span>
-                <span class="profile-decor-sparkle sparkle-1" aria-hidden="true">✨</span>
-                <span class="profile-decor-sparkle sparkle-2" aria-hidden="true">🌸</span>
+                <span class="profile-avatar-crown" aria-hidden="true"><svg class="k-icon svg-icon k-icon--gold" style="--k-icon-size:22px;" aria-hidden="true"><use href="#icon-crown"/></svg></span>
+                <span class="profile-decor-sparkle sparkle-1" aria-hidden="true"><svg class="k-icon svg-icon k-icon--gold" style="--k-icon-size:16px;" aria-hidden="true"><use href="#icon-sparkles"/></svg></span>
+                <span class="profile-decor-sparkle sparkle-2" aria-hidden="true"><svg class="k-icon svg-icon" style="--k-icon-size:16px;" aria-hidden="true"><use href="#icon-season-emblem"/></svg></span>
             </div>
 
             <!-- 昵称与账号 -->
@@ -742,24 +1318,24 @@
             <div class="profile-username" id="profile-username">@账号</div>
 
             <!-- 专属情话/头顶短语 -->
-            <div class="profile-quote" id="profile-quote">💖 小笨蛋 我爱你！ 💖</div>
+            <div class="profile-quote" id="profile-quote">小笨蛋 我爱你！</div>
 
             <!-- 相伴天数胶囊条 -->
             <div class="profile-together-pill" id="profile-together-pill">
-                <span class="pill-heart">💖</span> 我们已经相伴 <span class="pill-days" id="profile-together-days">0</span> 天
+                <span class="pill-heart"><svg class="k-icon svg-icon k-icon--heart k-icon--anim-heart" style="--k-icon-size:16px;" aria-hidden="true"><use href="#icon-heart-spark"/></svg></span> 我们已经相伴 <span class="pill-days" id="profile-together-days">0</span> 天
             </div>
 
             <!-- 统计信息 -->
             <div class="profile-stats">
                 <div class="profile-stat-card profile-stat-interactive" id="profile-stat-posts-card" role="button" tabindex="0" onclick="openProfileMomentsPage()" aria-label="查看发布动态">
-                    <div class="profile-stat-icon-wrap icon-posts">📝</div>
+                    <div class="profile-stat-icon-wrap icon-posts"><svg class="k-icon svg-icon" style="--k-icon-size:22px;" aria-hidden="true"><use href="#icon-note"/></svg></div>
                     <div class="profile-stat-info">
                         <div class="profile-stat-num" id="stat-posts">0</div>
                         <div class="profile-stat-label">发布动态</div>
                     </div>
                 </div>
                 <div class="profile-stat-card profile-stat-interactive" id="profile-stat-photos-card" role="button" tabindex="0" onclick="openProfilePhotosPage()" aria-label="查看上传照片">
-                    <div class="profile-stat-icon-wrap icon-photos">🖼️</div>
+                    <div class="profile-stat-icon-wrap icon-photos"><svg class="k-icon svg-icon" style="--k-icon-size:22px;" aria-hidden="true"><use href="#icon-image"/></svg></div>
                     <div class="profile-stat-info">
                         <div class="profile-stat-num" id="stat-photos">0</div>
                         <div class="profile-stat-label">上传照片</div>
@@ -769,26 +1345,26 @@
 
             <!-- 关于我 -->
             <div class="profile-section-card profile-about-card">
-                <div class="profile-section-title">💖 关于我</div>
+                <div class="profile-section-title"><svg class="k-icon svg-icon k-icon--heart" style="--k-icon-size:17px;" aria-hidden="true"><use href="#icon-heart-spark"/></svg> 关于我</div>
                 <div class="profile-about-list">
                     <div class="profile-about-item">
-                        <span class="about-label"><span class="about-icon">🎂</span> 生日</span>
+                        <span class="about-label"><span class="about-icon"><svg class="k-icon svg-icon k-icon--heart" style="--k-icon-size:16px;" aria-hidden="true"><use href="#icon-cake"/></svg></span> 生日</span>
                         <span class="about-value" id="profile-about-birthday">2003.05.20</span>
                     </div>
                     <div class="profile-about-item">
-                        <span class="about-label"><span class="about-icon">📍</span> 所在地</span>
+                        <span class="about-label"><span class="about-icon"><svg class="k-icon svg-icon" style="--k-icon-size:16px;" aria-hidden="true"><use href="#icon-pin"/></svg></span> 所在地</span>
                         <span class="about-value" id="profile-about-location">中国 · 北京</span>
                     </div>
                     <div class="profile-about-item">
-                        <span class="about-label"><span class="about-icon">🌸</span> 个性签名</span>
-                        <span class="about-value" id="profile-about-bio">热爱生活，喜欢你 💕</span>
+                        <span class="about-label"><span class="about-icon"><svg class="k-icon svg-icon" style="--k-icon-size:16px;" aria-hidden="true"><use href="#icon-season-emblem"/></svg></span> 个性签名</span>
+                        <span class="about-value" id="profile-about-bio">热爱生活，喜欢你</span>
                     </div>
                 </div>
             </div>
 
             <!-- 我们的纪念日 -->
             <div class="profile-section-card profile-anniv-card-section">
-                <div class="profile-section-title">💖 我们的纪念日</div>
+                <div class="profile-section-title"><svg class="k-icon svg-icon k-icon--heart" style="--k-icon-size:17px;" aria-hidden="true"><use href="#icon-heart-spark"/></svg> 我们的纪念日</div>
                 <div class="profile-anniv-grid" id="profile-anniv-grid">
                     <!-- 动态生成 3 个纪念日卡片 -->
                 </div>
@@ -796,7 +1372,7 @@
 
             <!-- 底部操作大按钮 -->
             <button class="profile-action-btn" id="profile-edit-btn-bottom" onclick="handleProfileBottomAction()">
-                ✨ 装扮我的小窝
+                <svg class="k-icon svg-icon k-icon--on-brand" style="--k-icon-size:16px;" aria-hidden="true"><use href="#icon-sparkles"/></svg> 装扮我的小窝
             </button>
         </div>
     </div>
@@ -813,7 +1389,7 @@
         <div class="edit-profile-content-card">
             <div class="edit-avatar-area">
                 <button class="edit-avatar-circle" type="button" onclick="document.getElementById('avatar-file-input').click()" id="edit-avatar-circle" aria-label="更换头像">
-                    <span class="avatar-ph" aria-hidden="true">🌸</span>
+                    <span class="avatar-ph" aria-hidden="true"><svg class="k-icon svg-icon" style="--k-icon-size:34px;" aria-hidden="true"><use href="#icon-season-emblem"/></svg></span>
                 </button>
                 <div class="edit-avatar-label">点击更换头像</div>
                 <input type="file" id="avatar-file-input" accept="image/jpeg,image/png,image/webp,image/gif" style="display:none;" onchange="handleAvatarSelect(event)">
@@ -849,16 +1425,16 @@
         <header class="app-page-topbar">
             <button class="app-page-back" type="button" onclick="closeProfileMomentsPage()">← 返回</button>
             <h1 class="app-page-topbar-title" id="profile-moments-title" data-page-focus tabindex="-1">发布的动态</h1>
-            <button class="app-page-action-btn" type="button" onclick="switchProfileContentTab('photos')" aria-label="切换到照片相册">🖼️ 相册</button>
+            <button class="app-page-action-btn" type="button" onclick="switchProfileContentTab('photos')" aria-label="切换到照片相册"><svg class="k-icon svg-icon" style="--k-icon-size:15px;" aria-hidden="true"><use href="#icon-image"/></svg> 相册</button>
         </header>
         <div class="app-page-scroll">
             <div class="profile-subpage-header">
                 <div class="profile-subpage-tabs" role="tablist" aria-label="内容切换">
                     <button class="profile-subpage-tab active" type="button" role="tab" aria-selected="true" id="tab-profile-moments" onclick="switchProfileContentTab('moments')">
-                        📝 动态 <span class="profile-subpage-badge profile-subpage-moments-count">0</span>
+                        <svg class="k-icon svg-icon" style="--k-icon-size:15px;" aria-hidden="true"><use href="#icon-note"/></svg> 动态 <span class="profile-subpage-badge profile-subpage-moments-count">0</span>
                     </button>
                     <button class="profile-subpage-tab" type="button" role="tab" aria-selected="false" id="tab-profile-photos" onclick="switchProfileContentTab('photos')">
-                        🖼️ 照片 <span class="profile-subpage-badge profile-subpage-photos-count">0</span>
+                        <svg class="k-icon svg-icon" style="--k-icon-size:15px;" aria-hidden="true"><use href="#icon-image"/></svg> 照片 <span class="profile-subpage-badge profile-subpage-photos-count">0</span>
                     </button>
                 </div>
             </div>
@@ -877,16 +1453,16 @@
         <header class="app-page-topbar">
             <button class="app-page-back" type="button" onclick="closeProfilePhotosPage()">← 返回</button>
             <h1 class="app-page-topbar-title" id="profile-photos-title" data-page-focus tabindex="-1">上传的照片</h1>
-            <button class="app-page-action-btn" type="button" onclick="switchProfileContentTab('moments')" aria-label="切换到动态列表">📝 动态</button>
+            <button class="app-page-action-btn" type="button" onclick="switchProfileContentTab('moments')" aria-label="切换到动态列表"><svg class="k-icon svg-icon" style="--k-icon-size:15px;" aria-hidden="true"><use href="#icon-note"/></svg> 动态</button>
         </header>
         <div class="app-page-scroll">
             <div class="profile-subpage-header">
                 <div class="profile-subpage-tabs" role="tablist" aria-label="内容切换">
                     <button class="profile-subpage-tab" type="button" role="tab" aria-selected="false" id="tab-photos-moments" onclick="switchProfileContentTab('moments')">
-                        📝 动态 <span class="profile-subpage-badge profile-subpage-moments-count">0</span>
+                        <svg class="k-icon svg-icon" style="--k-icon-size:15px;" aria-hidden="true"><use href="#icon-note"/></svg> 动态 <span class="profile-subpage-badge profile-subpage-moments-count">0</span>
                     </button>
                     <button class="profile-subpage-tab active" type="button" role="tab" aria-selected="true" id="tab-photos-photos" onclick="switchProfileContentTab('photos')">
-                        🖼️ 照片 <span class="profile-subpage-badge profile-subpage-photos-count">0</span>
+                        <svg class="k-icon svg-icon" style="--k-icon-size:15px;" aria-hidden="true"><use href="#icon-image"/></svg> 照片 <span class="profile-subpage-badge profile-subpage-photos-count">0</span>
                     </button>
                 </div>
             </div>
@@ -902,8 +1478,8 @@
 <!-- 版本更新弹窗 -->
 <dialog class="native-dialog version-dialog" id="versionModal" aria-labelledby="versionTitle">
     <div class="modal-box version-modal-box">
-        <div class="version-decor-heart">💝</div>
-        <h2 class="modal-title" id="versionTitle">恋爱手账会话体验与消息发送修复 💌✨</h2>
+        <div class="version-decor-heart"><svg class="k-icon svg-icon k-icon--heart k-icon--anim-heart" style="--k-icon-size:38px;" aria-hidden="true"><use href="#icon-heart-spark"/></svg></div>
+        <h2 class="modal-title" id="versionTitle">恋爱手账会话体验与消息发送修复</h2>
         <div class="version-tag" id="versionNumber">v4.0.1</div>
         <div class="version-body">
             <div class="version-date" id="versionDate">更新时间：2026-10-16</div>
@@ -913,7 +1489,7 @@
             </ul>
         </div>
         <div class="modal-btns">
-            <button class="btn-version-confirm" onclick="closeVersionModal()">我知道啦 💖</button>
+            <button class="btn-version-confirm" onclick="closeVersionModal()">我知道啦 <svg class="k-icon svg-icon k-icon--on-brand k-icon--anim-heart" style="--k-icon-size:15px;" aria-hidden="true"><use href="#icon-heart-filled"/></svg></button>
         </div>
     </div>
 </dialog>
@@ -930,54 +1506,54 @@
             <div class="app-page-content app-page-content--medium">
     <div class="modal-box app-page-card settings-modal-box">
         <div class="settings-group">
-            <div class="settings-label">🎨 空间主题</div>
+            <div class="settings-label"><svg class="k-icon svg-icon" style="--k-icon-size:17px;" aria-hidden="true"><use href="#icon-palette"/></svg> 空间主题</div>
             <div class="theme-options">
-                <button class="theme-opt-btn" id="theme-btn-light" type="button" onclick="setThemeDirect('light')" aria-pressed="true">☀️ 浅色</button>
-                <button class="theme-opt-btn" id="theme-btn-dark" type="button" onclick="setThemeDirect('dark')" aria-pressed="false">🌙 深色</button>
+                <button class="theme-opt-btn" id="theme-btn-light" type="button" onclick="setThemeDirect('light')" aria-pressed="true"><svg class="k-icon svg-icon k-icon--gold" style="--k-icon-size:15px;" aria-hidden="true"><use href="#icon-sun"/></svg> 浅色</button>
+                <button class="theme-opt-btn" id="theme-btn-dark" type="button" onclick="setThemeDirect('dark')" aria-pressed="false"><svg class="k-icon svg-icon k-icon--anim-moon" style="--k-icon-size:15px;" aria-hidden="true"><use href="#icon-moon"/></svg> 深色</button>
             </div>
             <div class="settings-subgroup season-settings-subgroup">
-                <div class="settings-sublabel">❄️ 季节皮肤</div>
+                <div class="settings-sublabel"><svg class="k-icon svg-icon" style="--k-icon-size:15px;" aria-hidden="true"><use href="#icon-season-winter"/></svg> 季节皮肤</div>
                 <div class="theme-options season-options" role="group" aria-label="季节主题皮肤">
-                    <button class="theme-opt-btn active" id="season-btn-auto" type="button" onclick="setSeasonDirect('auto')" aria-pressed="true">🗓️ 随季节自动</button>
-                    <button class="theme-opt-btn" id="season-btn-spring" type="button" onclick="setSeasonDirect('spring')" aria-pressed="false">🌸 春季</button>
-                    <button class="theme-opt-btn" id="season-btn-winter" type="button" onclick="setSeasonDirect('winter')" aria-pressed="false">❄️ 冬季</button>
+                    <button class="theme-opt-btn active" id="season-btn-auto" type="button" onclick="setSeasonDirect('auto')" aria-pressed="true"><svg class="k-icon svg-icon" style="--k-icon-size:15px;" aria-hidden="true"><use href="#icon-season-auto"/></svg> 随季节自动</button>
+                    <button class="theme-opt-btn" id="season-btn-spring" type="button" onclick="setSeasonDirect('spring')" aria-pressed="false"><svg class="k-icon svg-icon" style="--k-icon-size:15px;" aria-hidden="true"><use href="#icon-season-spring"/></svg> 春季</button>
+                    <button class="theme-opt-btn" id="season-btn-winter" type="button" onclick="setSeasonDirect('winter')" aria-pressed="false"><svg class="k-icon svg-icon" style="--k-icon-size:15px;" aria-hidden="true"><use href="#icon-season-winter"/></svg> 冬季</button>
                 </div>
                 <div class="settings-tip" id="season-mode-tip">默认随日期自动切换（12–2 月为冬季冰雪，其余月份默认春季樱粉），也可手动固定喜欢的季节皮肤。</div>
             </div>
             <div class="settings-subgroup ambient-settings-subgroup">
-                <div class="settings-sublabel">✨ 浮屏氛围动效</div>
+                <div class="settings-sublabel"><svg class="k-icon svg-icon" style="--k-icon-size:15px;" aria-hidden="true"><use href="#icon-sparkles"/></svg> 浮屏氛围动效</div>
                 <div class="theme-options ambient-options" role="group" aria-label="浮屏氛围动效档位">
-                    <button class="theme-opt-btn active" id="ambient-btn-dream" type="button" onclick="setAmbientDirect('dream')" aria-pressed="true">🌸 梦幻流光</button>
-                    <button class="theme-opt-btn" id="ambient-btn-light" type="button" onclick="setAmbientDirect('light')" aria-pressed="false">🌬️ 轻盈呼吸</button>
-                    <button class="theme-opt-btn" id="ambient-btn-calm" type="button" onclick="setAmbientDirect('calm')" aria-pressed="false">🍃 静谧省电</button>
+                    <button class="theme-opt-btn active" id="ambient-btn-dream" type="button" onclick="setAmbientDirect('dream')" aria-pressed="true"><svg class="k-icon svg-icon" style="--k-icon-size:15px;" aria-hidden="true"><use href="#icon-ambient-dream"/></svg> 梦幻流光</button>
+                    <button class="theme-opt-btn" id="ambient-btn-light" type="button" onclick="setAmbientDirect('light')" aria-pressed="false"><svg class="k-icon svg-icon" style="--k-icon-size:15px;" aria-hidden="true"><use href="#icon-ambient-breeze"/></svg> 轻盈呼吸</button>
+                    <button class="theme-opt-btn" id="ambient-btn-calm" type="button" onclick="setAmbientDirect('calm')" aria-pressed="false"><svg class="k-icon svg-icon" style="--k-icon-size:15px;" aria-hidden="true"><use href="#icon-ambient-calm"/></svg> 静谧省电</button>
                 </div>
                 <div class="settings-tip" id="ambient-mode-tip">梦幻流光呈现饱满景深桃花雨与呼吸极光；轻盈模式保留极光与稀疏微风落花；静谧模式纯静态最省电。</div>
             </div>
             <div class="settings-subgroup cursor-settings-subgroup">
-                <div class="settings-sublabel">✨ 专属鼠标样式</div>
+                <div class="settings-sublabel"><svg class="k-icon svg-icon" style="--k-icon-size:15px;" aria-hidden="true"><use href="#icon-sparkles"/></svg> 专属鼠标样式</div>
                 <div class="theme-options cursor-options">
-                    <button class="theme-opt-btn active" id="cursor-btn-snake" type="button" onclick="setCursorDirect('snake')" aria-pressed="true">🐍 樱花奶蛇团</button>
-                    <button class="theme-opt-btn" id="cursor-btn-paw" type="button" onclick="setCursorDirect('paw')" aria-pressed="false">🐾 草莓奶芙猫爪</button>
-                    <button class="theme-opt-btn" id="cursor-btn-wand" type="button" onclick="setCursorDirect('wand')" aria-pressed="false">🎀 甜心樱花仙女棒</button>
-                    <button class="theme-opt-btn" id="cursor-btn-system" type="button" onclick="setCursorDirect('system')" aria-pressed="false">🖱️ 系统默认</button>
+                    <button class="theme-opt-btn active" id="cursor-btn-snake" type="button" onclick="setCursorDirect('snake')" aria-pressed="true"><svg class="k-icon svg-icon" style="--k-icon-size:15px;" aria-hidden="true"><use href="#icon-cursor-snake"/></svg> 樱花奶蛇团</button>
+                    <button class="theme-opt-btn" id="cursor-btn-paw" type="button" onclick="setCursorDirect('paw')" aria-pressed="false"><svg class="k-icon svg-icon" style="--k-icon-size:15px;" aria-hidden="true"><use href="#icon-cursor-paw"/></svg> 草莓奶芙猫爪</button>
+                    <button class="theme-opt-btn" id="cursor-btn-wand" type="button" onclick="setCursorDirect('wand')" aria-pressed="false"><svg class="k-icon svg-icon" style="--k-icon-size:15px;" aria-hidden="true"><use href="#icon-cursor-wand"/></svg> 甜心樱花仙女棒</button>
+                    <button class="theme-opt-btn" id="cursor-btn-system" type="button" onclick="setCursorDirect('system')" aria-pressed="false"><svg class="k-icon svg-icon" style="--k-icon-size:15px;" aria-hidden="true"><use href="#icon-cursor-mouse"/></svg> 系统默认</button>
                 </div>
             </div>
         </div>
 
         <div class="settings-group">
-            <div class="settings-label">🤖 感情小助手</div>
+            <div class="settings-label"><svg class="k-icon svg-icon k-icon--anim-bot" style="--k-icon-size:17px;" aria-hidden="true"><use href="#icon-ai-bot"/></svg> 感情小助手</div>
             <label class="ai-privacy-toggle" for="ai-service-consent">
                 <input type="checkbox" id="ai-service-consent" onchange="setAIServiceConsent(this.checked)" aria-describedby="ai-privacy-tip">
                 <span>启用感情小助手 AI 服务</span>
             </label>
             <div class="settings-tip" id="ai-privacy-tip">默认开启。用于动态智能分析、聊天互动与回忆生成，可随时在此关闭。</div>
             <div class="settings-subgroup model-settings-group">
-                <div class="settings-sublabel">🧠 AI 分析与对话模型</div>
+                <div class="settings-sublabel"><svg class="k-icon svg-icon" style="--k-icon-size:15px;" aria-hidden="true"><use href="#icon-brain"/></svg> AI 分析与对话模型</div>
                 <div class="model-select-row">
                     <select id="ai-model-select" class="settings-select model-settings-select" onchange="handleAIModelSelectChange(this.value)">
                         <option value="agnes-2.0-flash">agnes-2.0-flash (极速默认)</option>
                     </select>
-                    <button class="btn-settings-action btn-model-refresh" id="btn-refresh-models" type="button" onclick="loadSupportedModelsList(true)" title="重新拉取支持的模型列表">🔄 刷新</button>
+                    <button class="btn-settings-action btn-model-refresh" id="btn-refresh-models" type="button" onclick="loadSupportedModelsList(true)" title="重新拉取支持的模型列表"><svg class="k-icon svg-icon k-icon--anim-refresh" style="--k-icon-size:14px;" aria-hidden="true"><use href="#icon-refresh"/></svg> 刷新</button>
                 </div>
                 <div class="model-custom-wrapper" id="model-custom-wrapper" style="display: none;">
                     <input type="text" id="ai-model-custom-input" class="settings-input model-custom-input" placeholder="输入自定义模型代号 (例如 gpt-4o)" oninput="handleCustomModelInputChange(this.value)">
@@ -987,7 +1563,7 @@
         </div>
 
         <div class="settings-group">
-            <div class="settings-label">🌈 每日打卡提醒</div>
+            <div class="settings-label"><svg class="k-icon svg-icon" style="--k-icon-size:17px;" aria-hidden="true"><use href="#icon-rainbow"/></svg> 每日打卡提醒</div>
             <label class="mood-reminder-toggle" for="mood-reminder-enabled">
                 <input type="checkbox" id="mood-reminder-enabled" onchange="handleMoodReminderEnabledChange()" aria-describedby="mood-reminder-tip">
                 <span>开启站内提醒</span>
@@ -1002,7 +1578,7 @@
         </div>
         
         <div class="settings-group settings-storage-group">
-            <div class="settings-label">🧹 空间存储</div>
+            <div class="settings-label"><svg class="k-icon svg-icon" style="--k-icon-size:17px;" aria-hidden="true"><use href="#icon-broom"/></svg> 空间存储</div>
             <div class="storage-action-item">
                 <button class="btn-settings-action" id="btn-clear-web-cache" type="button" onclick="clearWebCache()">清除网页缓存并重载</button>
                 <div class="settings-tip">用于获取最新网站功能与更新，不会删除本地已缓存的照片，并保留登录状态。</div>
@@ -1017,12 +1593,12 @@
         </div>
         
         <div class="settings-group">
-            <div class="settings-label">🚪 退出登录</div>
+            <div class="settings-label"><svg class="k-icon svg-icon k-icon--danger" style="--k-icon-size:17px;" aria-hidden="true"><use href="#icon-logout"/></svg> 退出登录</div>
             <button class="btn-settings-action logout" onclick="doSettingsLogout()">退出登录</button>
         </div>
         
         <div class="settings-footer">
-            <span id="settingsVersion">当前版本：v4.7.1</span>
+            <span id="settingsVersion">当前版本：v4.8.0</span>
         </div>
 
         
@@ -1048,7 +1624,7 @@
             </div>
         </div>
         <button class="milestones-fab-btn" type="button" onclick="openAddMilestoneDirect()" aria-label="记录新大事记">
-            <span class="milestones-fab-icon">✨</span>
+            <span class="milestones-fab-icon"><svg class="k-icon svg-icon k-icon--on-brand" style="--k-icon-size:16px;" aria-hidden="true"><use href="#icon-sparkles"/></svg></span>
             <span class="milestones-fab-text">记录大事记</span>
         </button>
     </div>
@@ -1066,20 +1642,20 @@
             <div class="app-page-content app-page-content--medium">
                 <!-- 分类筛选横滑条 -->
                 <nav class="topics-filter-bar" aria-label="手账分类筛选">
-                    <button class="topics-filter-pill active" type="button" data-category="all" onclick="loadTopicsCatalog('all')">全部手账 ✨</button>
-                    <button class="topics-filter-pill" type="button" data-category="reconciliation" onclick="loadTopicsCatalog('reconciliation')">矛盾和解 🌿</button>
-                    <button class="topics-filter-pill" type="button" data-category="study" onclick="loadTopicsCatalog('study')">学习备考 📚</button>
-                    <button class="topics-filter-pill" type="button" data-category="trip" onclick="loadTopicsCatalog('trip')">旅行规划 ✈️</button>
-                    <button class="topics-filter-pill" type="button" data-category="promise" onclick="loadTopicsCatalog('promise')">未来约定 💍</button>
-                    <button class="topics-filter-pill" type="button" data-category="life" onclick="loadTopicsCatalog('life')">生活琐事 💬</button>
+                    <button class="topics-filter-pill active" type="button" data-category="all" onclick="loadTopicsCatalog('all')"><svg class="k-icon svg-icon" style="--k-icon-size:14px;" aria-hidden="true"><use href="#icon-sparkles"/></svg> 全部手账</button>
+                    <button class="topics-filter-pill" type="button" data-category="reconciliation" onclick="loadTopicsCatalog('reconciliation')"><svg class="k-icon svg-icon" style="--k-icon-size:14px;" aria-hidden="true"><use href="#icon-leaf-peace"/></svg> 矛盾和解</button>
+                    <button class="topics-filter-pill" type="button" data-category="study" onclick="loadTopicsCatalog('study')"><svg class="k-icon svg-icon" style="--k-icon-size:14px;" aria-hidden="true"><use href="#icon-study"/></svg> 学习备考</button>
+                    <button class="topics-filter-pill" type="button" data-category="trip" onclick="loadTopicsCatalog('trip')"><svg class="k-icon svg-icon" style="--k-icon-size:14px;" aria-hidden="true"><use href="#icon-plane"/></svg> 旅行规划</button>
+                    <button class="topics-filter-pill" type="button" data-category="promise" onclick="loadTopicsCatalog('promise')"><svg class="k-icon svg-icon k-icon--gold" style="--k-icon-size:14px;" aria-hidden="true"><use href="#icon-ring"/></svg> 未来约定</button>
+                    <button class="topics-filter-pill" type="button" data-category="life" onclick="loadTopicsCatalog('life')"><svg class="k-icon svg-icon" style="--k-icon-size:14px;" aria-hidden="true"><use href="#icon-chat"/></svg> 生活琐事</button>
                 </nav>
                 <div class="topics-list-container" id="topics-catalog-list">
-                    <div class="empty-state">正在翻开手账… 📖</div>
+                    <div class="empty-state">正在翻开手账… <svg class="k-icon svg-icon" style="--k-icon-size:16px;" aria-hidden="true"><use href="#icon-book"/></svg></div>
                 </div>
             </div>
         </div>
         <button class="topics-fab-add" type="button" onclick="openNewTopicModal()" aria-label="开启新手账话题">
-            <span>✨</span> 开启新手账
+            <span><svg class="k-icon svg-icon k-icon--on-brand" style="--k-icon-size:16px;" aria-hidden="true"><use href="#icon-sparkles"/></svg></span> 开启新手账
         </button>
     </div>
 </section>
@@ -1091,12 +1667,12 @@
             <button class="app-page-back" type="button" onclick="closeTopicDetail()">← 返回</button>
             <div class="topic-detail-topbar-center" style="display:flex; flex-direction:column; align-items:center; overflow:hidden;">
                 <h1 class="app-page-topbar-title" id="topic-detail-title" data-page-focus tabindex="-1" style="max-width:200px; text-overflow:ellipsis; overflow:hidden; white-space:nowrap;">手账详情</h1>
-                <span class="topic-tag category-general" id="topic-detail-category-tag" style="font-size:0.68rem; padding:1px 6px;">专属话题 ✨</span>
+                <span class="topic-tag category-general" id="topic-detail-category-tag" style="font-size:0.68rem; padding:1px 6px;"><svg class="k-icon svg-icon" style="--k-icon-size:12px;" aria-hidden="true"><use href="#icon-sparkles"/></svg> 专属话题</span>
             </div>
             <div class="topic-detail-topbar-actions">
-                <button class="btn-resolve-topic" id="btn-topic-resolve-action" type="button" onclick="openResolveTopicModal()">🤝 达成共识</button>
-                <button class="topic-topbar-action-icon-btn" id="btn-topic-detail-edit" type="button" onclick="openEditTopicModal()" title="编辑手账" aria-label="编辑手账">✏️</button>
-                <button class="topic-topbar-action-icon-btn danger" id="btn-topic-detail-delete" type="button" onclick="deleteTopic()" title="删除手账" aria-label="删除手账">🗑️</button>
+                <button class="btn-resolve-topic" id="btn-topic-resolve-action" type="button" onclick="openResolveTopicModal()"><svg class="k-icon svg-icon" style="--k-icon-size:15px;" aria-hidden="true"><use href="#icon-handshake"/></svg> 达成共识</button>
+                <button class="topic-topbar-action-icon-btn" id="btn-topic-detail-edit" type="button" onclick="openEditTopicModal()" title="编辑手账" aria-label="编辑手账"><svg class="k-icon svg-icon k-icon--anim-pencil" style="--k-icon-size:15px;" aria-hidden="true"><use href="#icon-pencil"/></svg></button>
+                <button class="topic-topbar-action-icon-btn danger" id="btn-topic-detail-delete" type="button" onclick="deleteTopic()" title="删除手账" aria-label="删除手账"><svg class="k-icon svg-icon k-icon--danger k-icon--trash" style="--k-icon-size:15px;" aria-hidden="true"><use href="#icon-trash"/></svg></button>
             </div>
         </header>
         <div class="app-page-scroll" style="flex:1;">
@@ -1128,20 +1704,20 @@
             <!-- 工具快捷栏 -->
             <div class="topic-composer-tools">
                 <button class="topic-tool-btn" type="button" onclick="openTopicPhotoPicker()">
-                    <span>🖼️</span> 照片
+                    <span><svg class="k-icon svg-icon" style="--k-icon-size:15px;" aria-hidden="true"><use href="#icon-image"/></svg></span> 照片
                 </button>
                 <input type="file" id="topicPhotoFileInput" accept="image/*" multiple style="display:none;" onchange="handleTopicPhotoSelect(event)">
                 <button class="topic-tool-btn" id="btn-topic-record" type="button" onclick="toggleTopicRecording()">
-                    <span>🎙️</span> 录音
+                    <span><svg class="k-icon svg-icon" style="--k-icon-size:15px;" aria-hidden="true"><use href="#icon-mic"/></svg></span> 录音
                 </button>
                 <button class="topic-tool-btn btn-ai-helper" type="button" onclick="requestAITopicAdvice()">
-                    <span>🤖</span> 呼叫 Agnes 建议
+                    <span><svg class="k-icon svg-icon k-icon--anim-bot" style="--k-icon-size:15px;" aria-hidden="true"><use href="#icon-ai-bot"/></svg></span> 呼叫 Agnes 建议
                 </button>
             </div>
             <!-- 文本输入与发送 -->
             <div class="topic-composer-input-row">
                 <textarea class="topic-text-input" id="topicComposerTextInput" maxlength="3000" placeholder="写下想和 TA 说的心里话…" rows="1" onkeydown="handleTopicTextKeyDown(event)"></textarea>
-                <button class="topic-send-btn" id="btn-topic-send" type="button" onclick="sendTopicMessage()" aria-label="发送消息">💌</button>
+                <button class="topic-send-btn" id="btn-topic-send" type="button" onclick="sendTopicMessage()" aria-label="发送消息"><svg class="k-icon svg-icon k-icon--on-brand" style="--k-icon-size:18px;" aria-hidden="true"><use href="#icon-send-letter"/></svg></button>
             </div>
         </footer>
     </div>
@@ -1150,25 +1726,25 @@
 <!-- 新建手账话题弹窗 -->
 <dialog class="native-dialog topic-modal-dialog" id="newTopicModal" aria-labelledby="newTopicTitle">
     <div class="topic-modal-box" onclick="event.stopPropagation()">
-        <h2 class="modal-title" id="newTopicTitle">✨ 开启新的手账话题</h2>
+        <h2 class="modal-title" id="newTopicTitle"><svg class="k-icon svg-icon" style="--k-icon-size:18px;" aria-hidden="true"><use href="#icon-sparkles"/></svg> 开启新的手账话题</h2>
         <div style="font-size:0.86rem; color:var(--text-muted); margin-bottom:12px;">为我们这次交流起一个名字吧，像目录一样整齐记录～</div>
         <input type="text" id="newTopicTitleInput" class="modal-input" placeholder="例如：周末的小矛盾 / 期末备考计划 / 去青岛旅行" maxlength="80">
         
     <!-- 恋爱手账话题弹窗手势分类项补充键盘可达性 -->
-        <div style="font-size:0.88rem; font-weight:700; margin-top:14px; color:var(--text);">🏷️ 选择手账分类</div>
+        <div style="font-size:0.88rem; font-weight:700; margin-top:14px; color:var(--text);"><svg class="k-icon svg-icon" style="--k-icon-size:15px;" aria-hidden="true"><use href="#icon-tag"/></svg> 选择手账分类</div>
         <div class="category-radio-group" role="radiogroup" aria-label="选择手账分类">
-            <div class="category-radio-btn selected" role="radio" aria-checked="true" tabindex="0" data-category="reconciliation" onclick="selectTopicCategory('reconciliation')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectTopicCategory('reconciliation');}">矛盾和解 🌿</div>
-            <div class="category-radio-btn" role="radio" aria-checked="false" tabindex="0" data-category="study" onclick="selectTopicCategory('study')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectTopicCategory('study');}">学习备考 📚</div>
-            <div class="category-radio-btn" role="radio" aria-checked="false" tabindex="0" data-category="trip" onclick="selectTopicCategory('trip')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectTopicCategory('trip');}">旅行规划 ✈️</div>
-            <div class="category-radio-btn" role="radio" aria-checked="false" tabindex="0" data-category="promise" onclick="selectTopicCategory('promise')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectTopicCategory('promise');}">未来约定 💍</div>
-            <div class="category-radio-btn" role="radio" aria-checked="false" tabindex="0" data-category="life" onclick="selectTopicCategory('life')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectTopicCategory('life');}">生活琐事 💬</div>
-            <div class="category-radio-btn" role="radio" aria-checked="false" tabindex="0" data-category="general" onclick="selectTopicCategory('general')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectTopicCategory('general');}">专属话题 ✨</div>
+            <div class="category-radio-btn selected" role="radio" aria-checked="true" tabindex="0" data-category="reconciliation" onclick="selectTopicCategory('reconciliation')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectTopicCategory('reconciliation');"}><svg class="k-icon svg-icon" style="--k-icon-size:14px;" aria-hidden="true"><use href="#icon-leaf-peace"/></svg> 矛盾和解</div>
+            <div class="category-radio-btn" role="radio" aria-checked="false" tabindex="0" data-category="study" onclick="selectTopicCategory('study')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectTopicCategory('study');"}><svg class="k-icon svg-icon" style="--k-icon-size:14px;" aria-hidden="true"><use href="#icon-study"/></svg> 学习备考</div>
+            <div class="category-radio-btn" role="radio" aria-checked="false" tabindex="0" data-category="trip" onclick="selectTopicCategory('trip')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectTopicCategory('trip');"}><svg class="k-icon svg-icon" style="--k-icon-size:14px;" aria-hidden="true"><use href="#icon-plane"/></svg> 旅行规划</div>
+            <div class="category-radio-btn" role="radio" aria-checked="false" tabindex="0" data-category="promise" onclick="selectTopicCategory('promise')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectTopicCategory('promise');"}><svg class="k-icon svg-icon k-icon--gold" style="--k-icon-size:14px;" aria-hidden="true"><use href="#icon-ring"/></svg> 未来约定</div>
+            <div class="category-radio-btn" role="radio" aria-checked="false" tabindex="0" data-category="life" onclick="selectTopicCategory('life')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectTopicCategory('life');"}><svg class="k-icon svg-icon" style="--k-icon-size:14px;" aria-hidden="true"><use href="#icon-chat"/></svg> 生活琐事</div>
+            <div class="category-radio-btn" role="radio" aria-checked="false" tabindex="0" data-category="general" onclick="selectTopicCategory('general')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectTopicCategory('general');"}><svg class="k-icon svg-icon" style="--k-icon-size:14px;" aria-hidden="true"><use href="#icon-sparkles"/></svg> 专属话题</div>
         </div>
 
         <div class="modal-msg" id="newTopicModalMsg" role="status" aria-live="polite"></div>
         <div class="modal-btns">
             <button class="btn-cancel" type="button" onclick="closeNewTopicModal()">取消</button>
-            <button id="btn-submit-new-topic" type="button" onclick="submitCreateTopic()">开启手账 ✨</button>
+            <button id="btn-submit-new-topic" type="button" onclick="submitCreateTopic()">开启手账 <svg class="k-icon svg-icon k-icon--on-brand" style="--k-icon-size:15px;" aria-hidden="true"><use href="#icon-sparkles"/></svg></button>
         </div>
     </div>
 </dialog>
@@ -1176,39 +1752,39 @@
 <!-- 编辑手账话题弹窗 -->
 <dialog class="native-dialog topic-modal-dialog" id="editTopicModal" aria-labelledby="editTopicTitle">
     <div class="topic-modal-box" onclick="event.stopPropagation()">
-        <h2 class="modal-title" id="editTopicTitle">✏️ 编辑手账话题</h2>
+        <h2 class="modal-title" id="editTopicTitle"><svg class="k-icon svg-icon" style="--k-icon-size:18px;" aria-hidden="true"><use href="#icon-pencil"/></svg> 编辑手账话题</h2>
         <div style="font-size:0.86rem; color:var(--text-muted); margin-bottom:12px;">修改话题题目、分类或当前交流状态～</div>
         
         <label class="modal-field-label" for="editTopicTitleInput" style="font-size:0.88rem; font-weight:700; margin-bottom:6px; display:block; color:var(--text); text-align:left;">手账题目</label>
         <input type="text" id="editTopicTitleInput" class="modal-input" placeholder="输入手账题目" maxlength="80" style="margin-top:0;">
         
-        <div style="font-size:0.88rem; font-weight:700; margin-top:14px; margin-bottom:6px; color:var(--text); text-align:left;">🏷️ 手账分类</div>
+        <div style="font-size:0.88rem; font-weight:700; margin-top:14px; margin-bottom:6px; color:var(--text); text-align:left;"><svg class="k-icon svg-icon" style="--k-icon-size:15px;" aria-hidden="true"><use href="#icon-tag"/></svg> 手账分类</div>
         <div class="category-radio-group" id="editCategoryRadioGroup" role="radiogroup" aria-label="编辑手账分类">
-            <div class="category-radio-btn" role="radio" aria-checked="false" tabindex="0" data-category="reconciliation" onclick="selectEditTopicCategory('reconciliation')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectEditTopicCategory('reconciliation');}">矛盾和解 🌿</div>
-            <div class="category-radio-btn" role="radio" aria-checked="false" tabindex="0" data-category="study" onclick="selectEditTopicCategory('study')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectEditTopicCategory('study');}">学习备考 📚</div>
-            <div class="category-radio-btn" role="radio" aria-checked="false" tabindex="0" data-category="trip" onclick="selectEditTopicCategory('trip')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectEditTopicCategory('trip');}">旅行规划 ✈️</div>
-            <div class="category-radio-btn" role="radio" aria-checked="false" tabindex="0" data-category="promise" onclick="selectEditTopicCategory('promise')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectEditTopicCategory('promise');}">未来约定 💍</div>
-            <div class="category-radio-btn" role="radio" aria-checked="false" tabindex="0" data-category="life" onclick="selectEditTopicCategory('life')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectEditTopicCategory('life');}">生活琐事 💬</div>
-            <div class="category-radio-btn" role="radio" aria-checked="false" tabindex="0" data-category="general" onclick="selectEditTopicCategory('general')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectEditTopicCategory('general');}">专属话题 ✨</div>
+            <div class="category-radio-btn" role="radio" aria-checked="false" tabindex="0" data-category="reconciliation" onclick="selectEditTopicCategory('reconciliation')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectEditTopicCategory('reconciliation');"}><svg class="k-icon svg-icon" style="--k-icon-size:14px;" aria-hidden="true"><use href="#icon-leaf-peace"/></svg> 矛盾和解</div>
+            <div class="category-radio-btn" role="radio" aria-checked="false" tabindex="0" data-category="study" onclick="selectEditTopicCategory('study')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectEditTopicCategory('study');"}><svg class="k-icon svg-icon" style="--k-icon-size:14px;" aria-hidden="true"><use href="#icon-study"/></svg> 学习备考</div>
+            <div class="category-radio-btn" role="radio" aria-checked="false" tabindex="0" data-category="trip" onclick="selectEditTopicCategory('trip')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectEditTopicCategory('trip');"}><svg class="k-icon svg-icon" style="--k-icon-size:14px;" aria-hidden="true"><use href="#icon-plane"/></svg> 旅行规划</div>
+            <div class="category-radio-btn" role="radio" aria-checked="false" tabindex="0" data-category="promise" onclick="selectEditTopicCategory('promise')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectEditTopicCategory('promise');"}><svg class="k-icon svg-icon k-icon--gold" style="--k-icon-size:14px;" aria-hidden="true"><use href="#icon-ring"/></svg> 未来约定</div>
+            <div class="category-radio-btn" role="radio" aria-checked="false" tabindex="0" data-category="life" onclick="selectEditTopicCategory('life')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectEditTopicCategory('life');"}><svg class="k-icon svg-icon" style="--k-icon-size:14px;" aria-hidden="true"><use href="#icon-chat"/></svg> 生活琐事</div>
+            <div class="category-radio-btn" role="radio" aria-checked="false" tabindex="0" data-category="general" onclick="selectEditTopicCategory('general')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectEditTopicCategory('general');"}><svg class="k-icon svg-icon" style="--k-icon-size:14px;" aria-hidden="true"><use href="#icon-sparkles"/></svg> 专属话题</div>
         </div>
 
-        <div style="font-size:0.88rem; font-weight:700; margin-top:14px; margin-bottom:6px; color:var(--text); text-align:left;">📌 交流状态</div>
+        <div style="font-size:0.88rem; font-weight:700; margin-top:14px; margin-bottom:6px; color:var(--text); text-align:left;"><svg class="k-icon svg-icon" style="--k-icon-size:15px;" aria-hidden="true"><use href="#icon-pin"/></svg> 交流状态</div>
         <div class="category-radio-group" id="editStatusRadioGroup" role="radiogroup" aria-label="交流状态">
-            <div class="category-radio-btn" role="radio" aria-checked="false" tabindex="0" data-status="open" onclick="selectEditTopicStatus('open')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectEditTopicStatus('open');}">💬 正在交流</div>
-            <div class="category-radio-btn" role="radio" aria-checked="false" tabindex="0" data-status="resolved" onclick="selectEditTopicStatus('resolved')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectEditTopicStatus('resolved');}">✨ 达成共识</div>
+            <div class="category-radio-btn" role="radio" aria-checked="false" tabindex="0" data-status="open" onclick="selectEditTopicStatus('open')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectEditTopicStatus('open');"}><svg class="k-icon svg-icon" style="--k-icon-size:14px;" aria-hidden="true"><use href="#icon-chat"/></svg> 正在交流</div>
+            <div class="category-radio-btn" role="radio" aria-checked="false" tabindex="0" data-status="resolved" onclick="selectEditTopicStatus('resolved')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectEditTopicStatus('resolved');"}><svg class="k-icon svg-icon k-icon--gold" style="--k-icon-size:14px;" aria-hidden="true"><use href="#icon-sparkles"/></svg> 达成共识</div>
         </div>
 
         <div id="editTopicSummaryField" style="margin-top:12px;" hidden>
-            <label class="modal-field-label" for="editTopicSummaryInput" style="font-size:0.88rem; font-weight:700; margin-bottom:6px; display:block; color:var(--text); text-align:left;">🤝 达成的约定与共识方案</label>
+            <label class="modal-field-label" for="editTopicSummaryInput" style="font-size:0.88rem; font-weight:700; margin-bottom:6px; display:block; color:var(--text); text-align:left;"><svg class="k-icon svg-icon" style="--k-icon-size:15px;" aria-hidden="true"><use href="#icon-handshake"/></svg> 达成的约定与共识方案</label>
             <textarea id="editTopicSummaryInput" class="modal-input" placeholder="写下我们达成的解决方案或约定…" rows="3" maxlength="1500" style="margin-top:0;"></textarea>
         </div>
 
         <div class="modal-msg" id="editTopicModalMsg" role="status" aria-live="polite"></div>
         <div class="modal-btns modal-btns-split">
-            <button class="btn-cancel danger-text" type="button" onclick="deleteTopic(editingTopicId)">🗑️ 删除手账</button>
+            <button class="btn-cancel danger-text" type="button" onclick="deleteTopic(editingTopicId)"><svg class="k-icon svg-icon k-icon--danger k-icon--trash" style="--k-icon-size:14px;" aria-hidden="true"><use href="#icon-trash"/></svg> 删除手账</button>
             <div style="display:flex; gap:8px;">
                 <button class="btn-cancel" type="button" onclick="closeEditTopicModal()">取消</button>
-                <button id="btn-submit-edit-topic" type="button" onclick="submitEditTopic()">保存修改 ✨</button>
+                <button id="btn-submit-edit-topic" type="button" onclick="submitEditTopic()">保存修改 <svg class="k-icon svg-icon k-icon--on-brand" style="--k-icon-size:15px;" aria-hidden="true"><use href="#icon-sparkles"/></svg></button>
             </div>
         </div>
     </div>
@@ -1217,14 +1793,14 @@
 <!-- 达成共识与解决方案弹窗 -->
 <dialog class="native-dialog topic-modal-dialog" id="resolveTopicModal" aria-labelledby="resolveTopicTitle">
     <div class="topic-modal-box" onclick="event.stopPropagation()">
-        <h2 class="modal-title" id="resolveTopicTitle">🤝 达成共识 · 解决方案</h2>
-        <div style="font-size:0.86rem; color:var(--text-muted); margin-bottom:12px;">记录下我们最终是怎么商量解决的，日后翻开看依然充满温暖与力量 💕</div>
+        <h2 class="modal-title" id="resolveTopicTitle"><svg class="k-icon svg-icon" style="--k-icon-size:18px;" aria-hidden="true"><use href="#icon-handshake"/></svg> 达成共识 · 解决方案</h2>
+        <div style="font-size:0.86rem; color:var(--text-muted); margin-bottom:12px;">记录下我们最终是怎么商量解决的，日后翻开看依然充满温暖与力量 <svg class="k-icon svg-icon k-icon--heart" style="--k-icon-size:14px;" aria-hidden="true"><use href="#icon-heart-spark"/></svg></div>
         <textarea id="resolveSummaryInput" class="modal-input" placeholder="例如：我们约定好下次情绪激动时先抱抱一分钟，然后再听对方把话说完……" rows="4" maxlength="1500"></textarea>
         
         <div class="modal-msg" id="resolveTopicModalMsg" role="status" aria-live="polite"></div>
         <div class="modal-btns">
             <button class="btn-cancel" type="button" onclick="closeResolveTopicModal()">取消</button>
-            <button id="btn-submit-resolve-topic" type="button" onclick="submitResolveTopic()">铭刻共识 ✨</button>
+            <button id="btn-submit-resolve-topic" type="button" onclick="submitResolveTopic()">铭刻共识 <svg class="k-icon svg-icon k-icon--on-brand" style="--k-icon-size:15px;" aria-hidden="true"><use href="#icon-sparkles"/></svg></button>
         </div>
     </div>
 </dialog>
@@ -1232,11 +1808,11 @@
 <!-- Agnes 感情助手调解/建议弹窗 -->
 <dialog class="native-dialog topic-modal-dialog" id="aiTopicAdviceModal" aria-labelledby="aiTopicAdviceTitle">
     <div class="topic-modal-box" onclick="event.stopPropagation()">
-        <h2 class="modal-title" id="aiTopicAdviceTitle">🤖 感情小助手 Agnes 的温柔建议</h2>
+        <h2 class="modal-title" id="aiTopicAdviceTitle"><svg class="k-icon svg-icon k-icon--anim-bot" style="--k-icon-size:18px;" aria-hidden="true"><use href="#icon-ai-bot"/></svg> 感情小助手 Agnes 的温柔建议</h2>
         <div id="aiTopicAdviceContent" style="margin: 14px 0; max-height: 55vh; overflow-y: auto; font-size: 0.92rem; color: var(--text);"></div>
         <div class="modal-btns">
             <button class="btn-cancel" type="button" onclick="closeAITopicAdviceModal()">关闭</button>
-            <button id="btn-ai-apply-summary" type="button" hidden>✨ 一键采用为共识草稿</button>
+            <button id="btn-ai-apply-summary" type="button" hidden><svg class="k-icon svg-icon k-icon--on-brand" style="--k-icon-size:15px;" aria-hidden="true"><use href="#icon-sparkles"/></svg> 一键采用为共识草稿</button>
         </div>
     </div>
 </dialog>
@@ -1244,29 +1820,30 @@
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.106.2/dist/umd/supabase.min.js"
         integrity="sha384-nWa0WrJ8Dl90YqhjSU0vNB8IxSO54t6AmEmV83LMTb/Img+Af2MfK7XJE54mwpSR"
         crossorigin="anonymous"></script>
-<script defer src="js/config.js?v=4.7.1"></script>
-<script defer src="js/animations.js?v=4.7.1"></script>
-<script defer src="js/timer.js?v=4.7.1"></script>
-<script defer src="js/auth.js?v=4.7.1"></script>
-<script defer src="js/profile.js?v=4.7.1"></script>
-<script defer src="js/drop-zone.js?v=4.7.1"></script>
-<script defer src="js/moments.js?v=4.7.1"></script>
-<script defer src="js/milestones.js?v=4.7.1"></script>
-<script defer src="js/likes.js?v=4.7.1"></script>
-<script defer src="js/comments.js?v=4.7.1"></script>
-<script defer src="js/mood.js?v=4.7.1"></script>
-<script defer src="js/anniversary.js?v=4.7.1"></script>
-<script defer src="js/lightbox.js?v=4.7.1"></script>
-<script defer src="js/ai.js?v=4.7.1"></script>
-<script defer src="js/blindbox.js?v=4.7.1"></script>
-<script defer src="js/presence.js?v=4.7.1"></script>
-<script defer src="js/theme.js?v=4.7.1"></script>
-<script defer src="js/notifications.js?v=4.7.1"></script>
-<script defer src="js/topics.js?v=4.7.1"></script>
-<script defer src="js/effects.js?v=4.7.1"></script>
-<script defer src="js/settings.js?v=4.7.1"></script>
-<script defer src="js/router.js?v=4.7.1"></script>
-<script defer src="js/app.js?v=4.7.1"></script>
+<script defer src="js/config.js?v=4.8.0"></script>
+<script defer src="js/icons.js?v=4.8.0"></script>
+<script defer src="js/animations.js?v=4.8.0"></script>
+<script defer src="js/timer.js?v=4.8.0"></script>
+<script defer src="js/auth.js?v=4.8.0"></script>
+<script defer src="js/profile.js?v=4.8.0"></script>
+<script defer src="js/drop-zone.js?v=4.8.0"></script>
+<script defer src="js/moments.js?v=4.8.0"></script>
+<script defer src="js/milestones.js?v=4.8.0"></script>
+<script defer src="js/likes.js?v=4.8.0"></script>
+<script defer src="js/comments.js?v=4.8.0"></script>
+<script defer src="js/mood.js?v=4.8.0"></script>
+<script defer src="js/anniversary.js?v=4.8.0"></script>
+<script defer src="js/lightbox.js?v=4.8.0"></script>
+<script defer src="js/ai.js?v=4.8.0"></script>
+<script defer src="js/blindbox.js?v=4.8.0"></script>
+<script defer src="js/presence.js?v=4.8.0"></script>
+<script defer src="js/theme.js?v=4.8.0"></script>
+<script defer src="js/notifications.js?v=4.8.0"></script>
+<script defer src="js/topics.js?v=4.8.0"></script>
+<script defer src="js/effects.js?v=4.8.0"></script>
+<script defer src="js/settings.js?v=4.8.0"></script>
+<script defer src="js/router.js?v=4.8.0"></script>
+<script defer src="js/app.js?v=4.8.0"></script>
 
 </body>
 </html>

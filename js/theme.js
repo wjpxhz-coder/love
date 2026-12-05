@@ -153,23 +153,47 @@ function syncSeasonVisualCopy(season = getCurrentSeason(), pref = getStoredSeaso
         ornamentEl.textContent = cfg.ornament;
     }
 
-    // 同步无头像时的季节默认占位图标（🌸 / ❄️）
+    // 同步无头像时的季节默认占位图标（保留已有 SVG 徽章，仅补全纯文本占位）
     const seasonalIcons = new Set(Object.values(SEASON_REGISTRY).map(item => item.icon).filter(Boolean));
     document.querySelectorAll('.avatar-placeholder, .profile-avatar-placeholder').forEach(el => {
+        if (el.querySelector('svg')) return;
         const text = (el.textContent || '').trim();
-        if (seasonalIcons.has(text) && cfg.icon) {
-            el.textContent = cfg.icon;
+        if (seasonalIcons.has(text)) {
+            if (typeof window.createIconNode === 'function') {
+                el.replaceChildren(window.createIconNode('season-emblem', { size: el.classList.contains('profile-avatar-placeholder') ? 34 : 18 }));
+            } else if (cfg.icon) {
+                el.textContent = cfg.icon;
+            }
         }
     });
 
-    // 同步设置页「浮屏氛围动效」三档文案与提示
+    // 同步设置页「浮屏氛围动效」三档文案与图标
     const labels = cfg.ambientLabels || SEASON_REGISTRY.spring.ambientLabels;
+    const stripLeadingEmoji = (raw) => String(raw || '').replace(/^[\s\S]*?\s+(?=[\u4e00-\u9fa5])/, '').trim() || String(raw || '');
     const dreamBtn = document.getElementById('ambient-btn-dream');
     const lightBtn = document.getElementById('ambient-btn-light');
     const calmBtn = document.getElementById('ambient-btn-calm');
-    if (dreamBtn && labels.dream) dreamBtn.textContent = labels.dream;
-    if (lightBtn && labels.light) lightBtn.textContent = labels.light;
-    if (calmBtn && labels.calm) calmBtn.textContent = labels.calm;
+    if (dreamBtn && labels.dream) {
+        if (typeof window.setIconWithText === 'function') {
+            window.setIconWithText(dreamBtn, 'ambient-dream', stripLeadingEmoji(labels.dream), { size: 15 });
+        } else {
+            dreamBtn.textContent = labels.dream;
+        }
+    }
+    if (lightBtn && labels.light) {
+        if (typeof window.setIconWithText === 'function') {
+            window.setIconWithText(lightBtn, 'ambient-breeze', stripLeadingEmoji(labels.light), { size: 15 });
+        } else {
+            lightBtn.textContent = labels.light;
+        }
+    }
+    if (calmBtn && labels.calm) {
+        if (typeof window.setIconWithText === 'function') {
+            window.setIconWithText(calmBtn, 'ambient-calm', stripLeadingEmoji(labels.calm), { size: 15 });
+        } else {
+            calmBtn.textContent = labels.calm;
+        }
+    }
 
     const ambientTip = document.getElementById('ambient-mode-tip');
     if (ambientTip && cfg.ambientTip) {
@@ -285,8 +309,15 @@ function updateThemeIcon(theme) {
     const btn = document.getElementById('theme-toggle');
     if (btn) {
         const isDark = theme === 'dark';
-        const iconId = isDark ? '#icon-sun' : '#icon-moon';
-        btn.innerHTML = `<svg class="svg-icon theme-switch-anim" aria-hidden="true"><use href="${iconId}"/></svg>`;
+        const iconName = isDark ? 'sun' : 'moon';
+        const iconOpts = isDark
+            ? { tone: 'gold', anim: 'star', extraClass: 'theme-switch-anim' }
+            : { anim: 'moon', extraClass: 'theme-switch-anim icon-moon' };
+        if (typeof window.renderIconHtml === 'function') {
+            btn.innerHTML = window.renderIconHtml(iconName, iconOpts);
+        } else {
+            btn.innerHTML = `<svg class="k-icon svg-icon theme-switch-anim" aria-hidden="true"><use href="#icon-${iconName}"/></svg>`;
+        }
         btn.setAttribute('aria-pressed', String(isDark));
         btn.setAttribute('aria-label', isDark ? '切换到浅色主题' : '切换到深色主题');
     }

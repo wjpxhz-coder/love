@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'love-diary-';
-const APP_SHELL_VERSION = '4.7.1';
+const APP_SHELL_VERSION = '4.8.0';
 const CACHE_NAME = `love-diary-v${APP_SHELL_VERSION}`;
 const MEDIA_CACHE_NAME = 'love-diary-media-v1';
 const MAX_MEDIA_CACHE_ENTRIES = 160;
@@ -19,11 +19,11 @@ const PRECACHE_ASSETS = [
     './manifest.json',
     './icon-192.png',
     './icon-512.png',
-    './css/variables.css', './css/base.css', './css/header.css', './css/timer.css', './css/timeline.css',
+    './css/variables.css', './css/icons.css', './css/base.css', './css/header.css', './css/timer.css', './css/timeline.css',
     './css/dialogs.css', './css/comments.css', './css/ai-panel.css', './css/fab.css', './css/auth.css',
     './css/profile.css', './css/notifications.css', './css/mood.css', './css/anniversary.css',
     './css/effects.css', './css/responsive.css', './css/pages.css', './css/refresh.css', './css/topics.css',
-    './js/config.js', './js/animations.js', './js/timer.js', './js/auth.js', './js/profile.js', './js/drop-zone.js',
+    './js/config.js', './js/icons.js', './js/animations.js', './js/timer.js', './js/auth.js', './js/profile.js', './js/drop-zone.js',
     './js/moments.js', './js/milestones.js', './js/comments.js', './js/likes.js', './js/mood.js', './js/anniversary.js',
     './js/lightbox.js', './js/ai.js', './js/blindbox.js', './js/presence.js', './js/theme.js',
     './js/notifications.js', './js/topics.js', './js/effects.js', './js/settings.js', './js/router.js', './js/app.js'

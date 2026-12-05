@@ -145,13 +145,17 @@ function applyMomentLikeButtonState(button, countElement, liked, actors) {
     const heart = button.querySelector('.ml-heart');
     if (heart) {
         const targetIcon = liked ? '#icon-heart-filled' : '#icon-heart';
+        const svgEl = heart.querySelector('svg');
         const useEl = heart.querySelector('use');
-        if (useEl) {
+        if (svgEl && useEl) {
+            svgEl.classList.add('k-icon', 'svg-icon', 'k-icon--heart');
             if (useEl.getAttribute('href') !== targetIcon) {
                 useEl.setAttribute('href', targetIcon);
             }
+        } else if (typeof window.createIconNode === 'function') {
+            heart.replaceChildren(window.createIconNode(liked ? 'heart-filled' : 'heart', { tone: 'heart', size: 15 }));
         } else {
-            heart.innerHTML = `<svg class="svg-icon" aria-hidden="true"><use href="${targetIcon}"/></svg>`;
+            heart.innerHTML = `<svg class="k-icon svg-icon k-icon--heart" style="--k-icon-size:15px;" aria-hidden="true"><use href="${targetIcon}"/></svg>`;
         }
     }
     const targetCountEl = countElement || button.querySelector('.ml-count');
@@ -178,7 +182,14 @@ function renderMomentLikersElement(element, actors) {
     });
     const suffix = document.createElement('span');
     suffix.className = 'moment-likers-suffix';
-    suffix.textContent = '觉得很赞 ❤';
+    if (typeof window.createIconNode === 'function') {
+        suffix.append(
+            document.createTextNode('觉得很赞'),
+            window.createIconNode('heart-spark', { tone: 'heart', size: 15 })
+        );
+    } else {
+        suffix.textContent = '觉得很赞 ❤';
+    }
     fragment.appendChild(suffix);
     element.replaceChildren(fragment);
 }

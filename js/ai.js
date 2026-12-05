@@ -984,16 +984,24 @@ function initAIChatViewportPinning() {
 function createAIChatWelcome() {
     const welcome = document.createElement('div');
     welcome.className = 'ai-chat-welcome';
-    const lines = [
-        '🌸 嗨~ 我是感情小助手，你们的专属恋爱小助理！',
-        '可以聊日常，也可以选择图片让我帮你分析。',
-        '上方还可以随时查看今日话题、纪念日与回忆总结哦~',
-        '💕 随时为你们服务！'
-    ];
-    lines.forEach((line, index) => {
-        if (index > 0) welcome.appendChild(document.createElement('br'));
-        welcome.appendChild(document.createTextNode(line));
-    });
+
+    if (typeof window.createIconNode === 'function') {
+        welcome.appendChild(window.createIconNode('season-emblem', { size: 16 }));
+        welcome.appendChild(document.createTextNode(' 嗨~ 我是感情小助手，你们的专属恋爱小助理！'));
+    } else {
+        welcome.appendChild(document.createTextNode('🌸 嗨~ 我是感情小助手，你们的专属恋爱小助理！'));
+    }
+    welcome.appendChild(document.createElement('br'));
+    welcome.appendChild(document.createTextNode('可以聊日常，也可以选择图片让我帮你分析。'));
+    welcome.appendChild(document.createElement('br'));
+    welcome.appendChild(document.createTextNode('上方还可以随时查看今日话题、纪念日与回忆总结哦~'));
+    welcome.appendChild(document.createElement('br'));
+    if (typeof window.createIconNode === 'function') {
+        welcome.appendChild(window.createIconNode('heart-spark', { tone: 'heart', size: 15 }));
+        welcome.appendChild(document.createTextNode(' 随时为你们服务！'));
+    } else {
+        welcome.appendChild(document.createTextNode('💕 随时为你们服务！'));
+    }
     return welcome;
 }
 
@@ -1057,7 +1065,11 @@ function appendChatMessage(role, message, attachmentCount = 0, options = {}) {
     if (role === 'user' && attachmentCount > 0) {
         const attachmentLabel = document.createElement('div');
         attachmentLabel.className = 'chat-msg-attachment-label';
-        attachmentLabel.textContent = `🖼️ 本轮已选择 ${attachmentCount} 张图片`;
+        if (typeof window.setIconWithText === 'function') {
+            window.setIconWithText(attachmentLabel, 'image', `本轮已选择 ${attachmentCount} 张图片`, { tone: 'on-brand', size: 14 });
+        } else {
+            attachmentLabel.textContent = `🖼️ 本轮已选择 ${attachmentCount} 张图片`;
+        }
         messageElement.appendChild(attachmentLabel);
 
         const messageText = document.createElement('div');
@@ -1479,7 +1491,7 @@ function initAIDropZone() {
         target,
         accept: 'image/*',
         promptText: '松开即可发送给 Agnes 🌸',
-        promptIcon: '📸',
+        promptIconId: 'camera',
         isEnabled: () => {
             const composer = document.getElementById('aiChatComposer');
             return !!(composer && !composer.hidden && composer.offsetParent !== null);

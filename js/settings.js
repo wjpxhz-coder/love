@@ -317,7 +317,11 @@ async function loadSupportedModelsList(forceRefresh = false) {
         isFetchingModels = false;
         if (refreshBtn) {
             refreshBtn.disabled = false;
-            refreshBtn.textContent = '🔄 刷新';
+            if (typeof window.setIconWithText === 'function') {
+                window.setIconWithText(refreshBtn, 'refresh', '刷新', { size: 14, anim: 'refresh' });
+            } else {
+                refreshBtn.textContent = '🔄 刷新';
+            }
         }
     }
 }

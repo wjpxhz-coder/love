@@ -845,7 +845,11 @@ function startReplyToComment(momentId, replyTarget, triggerElement = null) {
 
         const icon = document.createElement('span');
         icon.className = 'comment-reply-banner-icon';
-        icon.textContent = '↩️';
+        if (typeof window.createIconNode === 'function') {
+            icon.appendChild(window.createIconNode('reply', { size: 14 }));
+        } else {
+            icon.textContent = '↩️';
+        }
 
         const authorEl = document.createElement('span');
         authorEl.className = 'comment-reply-banner-author';
@@ -897,7 +901,7 @@ function showCommentInput(momentId, triggerElement = null, { isReply = false, in
                 target: inputArea,
                 accept: 'image/*',
                 promptText: '松开即可添加评论图片 🌸',
-                promptIcon: '📸',
+                promptIconId: 'camera',
                 isEnabled: () => inputArea.style.display !== 'none',
                 onFiles: (files) => {
                     if (typeof window.handleCommentImgFiles === 'function') {
@@ -996,9 +1000,16 @@ function applyCommentLikeButtonState(button, likeActors, isLiked) {
 
     const heart = button.querySelector('.like-heart');
     if (heart) {
-        const targetEmoji = isLiked ? '❤️' : '🤍';
-        if (heart.textContent !== targetEmoji) {
-            heart.textContent = targetEmoji;
+        const targetIcon = isLiked ? '#icon-heart-filled' : '#icon-heart';
+        const useEl = heart.querySelector('use');
+        if (useEl) {
+            if (useEl.getAttribute('href') !== targetIcon) {
+                useEl.setAttribute('href', targetIcon);
+            }
+        } else if (typeof window.createIconNode === 'function') {
+            heart.replaceChildren(window.createIconNode(isLiked ? 'heart-filled' : 'heart', { tone: 'heart', size: 14, anim: 'heart' }));
+        } else {
+            heart.innerHTML = `<svg class="k-icon svg-icon k-icon--heart" style="--k-icon-size:14px;" aria-hidden="true"><use href="${targetIcon}"/></svg>`;
         }
     }
 
@@ -1209,7 +1220,14 @@ async function loadComments(momentId, targetCard = null, options = {}) {
                 authorBadge.className = 'comment-author-badge author-badge author-ai';
                 authorBadge.title = `${displayName} 请求感情小助手智能点评 ✨`;
                 authorBadge.tabIndex = 0;
-                authorBadge.appendChild(document.createTextNode('🤖 感情小助手'));
+                if (typeof window.createIconNode === 'function') {
+                    authorBadge.append(
+                        window.createIconNode('ai-bot', { tone: 'on-brand', size: 15, anim: 'bot' }),
+                        document.createTextNode('感情小助手')
+                    );
+                } else {
+                    authorBadge.appendChild(document.createTextNode('🤖 感情小助手'));
+                }
             } else {
                 authorBadge.className = `comment-author-badge author-badge ${badgeClass}`;
                 authorBadge.style.cursor = 'var(--cursor-pointer)';
@@ -1350,7 +1368,11 @@ async function loadComments(momentId, targetCard = null, options = {}) {
             replyButton.className = 'comment-reply-btn';
             const replyIcon = document.createElement('span');
             replyIcon.className = 'reply-btn-icon';
-            replyIcon.textContent = '↩';
+            if (typeof window.createIconNode === 'function') {
+                replyIcon.appendChild(window.createIconNode('reply', { size: 14, anim: 'reply' }));
+            } else {
+                replyIcon.textContent = '↩';
+            }
             const replyText = document.createElement('span');
             replyText.className = 'reply-btn-text';
             replyText.textContent = '回复';
@@ -1372,7 +1394,11 @@ async function loadComments(momentId, targetCard = null, options = {}) {
                 recall.className = 'comment-recall-btn';
                 const recallIcon = document.createElement('span');
                 recallIcon.className = 'recall-btn-icon';
-                recallIcon.textContent = '🗑️';
+                if (typeof window.createIconNode === 'function') {
+                    recallIcon.appendChild(window.createIconNode('recall', { size: 14, anim: 'recall' }));
+                } else {
+                    recallIcon.textContent = '🗑️';
+                }
                 const recallText = document.createElement('span');
                 recallText.className = 'recall-btn-text';
                 recallText.textContent = '撤回';
@@ -1834,7 +1860,11 @@ async function handleAICommentContinuation({ momentId, userCommentId, userCommen
         thinkingEl.id = `comment-ai-thinking-${momentId}`;
 
         const icon = document.createElement('span');
-        icon.textContent = '🤖';
+        if (typeof window.createIconNode === 'function') {
+            icon.appendChild(window.createIconNode('ai-bot', { size: 16, anim: 'bot' }));
+        } else {
+            icon.textContent = '🤖';
+        }
 
         const label = document.createElement('span');
         label.textContent = '感情小助手正在思考回复…';

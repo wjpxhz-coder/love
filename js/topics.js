@@ -4,13 +4,27 @@
 // ==========================================================================
 
 const TOPIC_CATEGORIES = Object.freeze({
-    reconciliation: { label: '矛盾和解 🌿', name: '矛盾和解', icon: '🌿' },
-    study:          { label: '学习备考 📚', name: '学习备考', icon: '📚' },
-    trip:           { label: '旅行规划 ✈️', name: '旅行规划', icon: '✈️' },
-    promise:        { label: '未来约定 💍', name: '未来约定', icon: '💍' },
-    life:           { label: '生活琐事 💬', name: '生活琐事', icon: '💬' },
-    general:        { label: '专属话题 ✨', name: '专属话题', icon: '✨' }
+    reconciliation: { label: '矛盾和解 🌿', name: '矛盾和解', icon: '🌿', iconId: 'leaf-peace' },
+    study:          { label: '学习备考 📚', name: '学习备考', icon: '📚', iconId: 'study' },
+    trip:           { label: '旅行规划 ✈️', name: '旅行规划', icon: '✈️', iconId: 'plane' },
+    promise:        { label: '未来约定 💍', name: '未来约定', icon: '💍', iconId: 'ring', tone: 'gold' },
+    life:           { label: '生活琐事 💬', name: '生活琐事', icon: '💬', iconId: 'chat' },
+    general:        { label: '专属话题 ✨', name: '专属话题', icon: '✨', iconId: 'sparkles' }
 });
+
+function topicIconHtml(name, options = {}) {
+    if (typeof window.renderIconHtml === 'function') {
+        return window.renderIconHtml(name, options);
+    }
+    const cls = ['k-icon', 'svg-icon', options.tone ? `k-icon--${options.tone}` : '', options.extraClass || ''].filter(Boolean).join(' ');
+    const st = options.size ? ` style="--k-icon-size:${options.size}px;"` : '';
+    return `<svg class="${cls}"${st} aria-hidden="true"><use href="#icon-${name}"/></svg>`;
+}
+
+function renderTopicCategoryLabel(categoryKey) {
+    const info = TOPIC_CATEGORIES[categoryKey] || TOPIC_CATEGORIES.general;
+    return `${topicIconHtml(info.iconId || 'sparkles', { tone: info.tone || '', size: 13 })} ${escapeHtml(info.name)}`;
+}
 
 let homeTopicsList = [];
 let catalogTopicsList = [];
@@ -303,23 +317,22 @@ function renderHomeTopics(topics) {
     if (!topics || topics.length === 0) {
         container.innerHTML = `
             <div class="home-topics-empty">
-                <div class="home-topics-empty-icon">📖</div>
+                <div class="home-topics-empty-icon">${topicIconHtml('book', { size: 32 })}</div>
                 <div class="home-topics-empty-text">小蛇和小奚还没有开启手账话题呢～<br>不管是吵架和好、备考打气还是旅行商量，都记在这里吧！</div>
-                <button class="btn-topics-new" type="button" onclick="openNewTopicModal()">✨ 开启第一个小话题</button>
+                <button class="btn-topics-new" type="button" onclick="openNewTopicModal()">${topicIconHtml('sparkles', { tone: 'on-brand', size: 15 })} 开启第一个小话题</button>
             </div>
         `;
         return;
     }
 
     const cardsHtml = topics.map(topic => {
-        const catInfo = TOPIC_CATEGORIES[topic.category] || TOPIC_CATEGORIES.general;
         const isResolved = topic.status === 'resolved';
         const statusHtml = isResolved
-            ? `<span class="topic-status-badge resolved">✨ 已达成共识</span>`
-            : `<span class="topic-status-badge open">💬 讨论中</span>`;
+            ? `<span class="topic-status-badge resolved">${topicIconHtml('sparkles', { tone: 'gold', size: 13 })} 已达成共识</span>`
+            : `<span class="topic-status-badge open">${topicIconHtml('chat', { size: 13 })} 讨论中</span>`;
         
         const summaryHtml = isResolved && topic.summary
-            ? `<div class="home-topic-card-summary">🤝 我们的约定：${escapeHtml(topic.summary)}</div>`
+            ? `<div class="home-topic-card-summary">${topicIconHtml('handshake', { size: 14 })} 我们的约定：${escapeHtml(topic.summary)}</div>`
             : '';
 
         const safeId = escapeHtml(String(topic.id));
@@ -327,18 +340,18 @@ function renderHomeTopics(topics) {
         return `
             <div class="home-topic-card ${isResolved ? 'is-resolved' : ''}" onclick="appNavigate('/topics/${safeId}')" onkeydown="handleTopicCardKeyDown(event, '${safeId}')" role="button" tabindex="0">
                 <div class="home-topic-card-header">
-                    <span class="topic-tag category-${escapeHtml(topic.category)}">${catInfo.label}</span>
+                    <span class="topic-tag category-${escapeHtml(topic.category)}">${renderTopicCategoryLabel(topic.category)}</span>
                     ${statusHtml}
                 </div>
                 <h3 class="home-topic-card-title">${escapeHtml(topic.title)}</h3>
                 ${summaryHtml}
                 <div class="home-topic-card-footer">
-                    <span class="home-topic-card-author">✍️ ${escapeHtml(topic.author)}</span>
+                    <span class="home-topic-card-author">${topicIconHtml('pencil', { size: 13 })} ${escapeHtml(topic.author)}</span>
                     <div class="home-topic-footer-right">
                         <span class="home-topic-card-time">${formatTopicTime(topic.updated_at || topic.created_at)}</span>
                         <div class="topic-card-actions" onclick="event.stopPropagation()">
-                            <button class="topic-card-action-link" type="button" onclick="openEditTopicModal('${safeId}', event)" title="编辑手账" aria-label="编辑手账">✏️</button>
-                            <button class="topic-card-action-link danger" type="button" onclick="deleteTopic('${safeId}', event)" title="删除手账" aria-label="删除手账">🗑️</button>
+                            <button class="topic-card-action-link" type="button" onclick="openEditTopicModal('${safeId}', event)" title="编辑手账" aria-label="编辑手账">${topicIconHtml('pencil', { size: 13, anim: 'pencil' })}</button>
+                            <button class="topic-card-action-link danger" type="button" onclick="deleteTopic('${safeId}', event)" title="删除手账" aria-label="删除手账">${topicIconHtml('trash', { tone: 'danger', size: 13, extraClass: 'k-icon--trash' })}</button>
                         </div>
                     </div>
                 </div>
@@ -380,7 +393,7 @@ async function loadTopicsCatalog(category = activeTopicCategoryFilter) {
         listEl.classList.add('is-loading-filter');
         listEl.setAttribute('aria-busy', 'true');
     } else {
-        listEl.innerHTML = `<div class="empty-state">正在翻开我们的手账目录… 📖</div>`;
+        listEl.innerHTML = `<div class="empty-state">正在翻开我们的手账目录… ${topicIconHtml('book', { size: 16 })}</div>`;
     }
 
     try {
@@ -423,23 +436,22 @@ function renderTopicsCatalog(topics) {
     if (!topics || topics.length === 0) {
         listEl.innerHTML = `
             <div class="home-topics-empty">
-                <div class="home-topics-empty-icon">🌸</div>
+                <div class="home-topics-empty-icon">${topicIconHtml('season-emblem', { size: 34 })}</div>
                 <div class="home-topics-empty-text">该分类下暂无话题手账～</div>
-                <button class="btn-topics-new" type="button" onclick="openNewTopicModal()">✨ 开启新话题</button>
+                <button class="btn-topics-new" type="button" onclick="openNewTopicModal()">${topicIconHtml('sparkles', { tone: 'on-brand', size: 15 })} 开启新话题</button>
             </div>
         `;
         return;
     }
 
     listEl.innerHTML = topics.map(topic => {
-        const catInfo = TOPIC_CATEGORIES[topic.category] || TOPIC_CATEGORIES.general;
         const isResolved = topic.status === 'resolved';
         const statusHtml = isResolved
-            ? `<span class="topic-status-badge resolved">✨ 达成共识</span>`
-            : `<span class="topic-status-badge open">💬 正在交流</span>`;
+            ? `<span class="topic-status-badge resolved">${topicIconHtml('sparkles', { tone: 'gold', size: 13 })} 达成共识</span>`
+            : `<span class="topic-status-badge open">${topicIconHtml('chat', { size: 13 })} 正在交流</span>`;
         
         const summaryHtml = isResolved && topic.summary
-            ? `<div class="home-topic-card-summary">🤝 约定：${escapeHtml(topic.summary)}</div>`
+            ? `<div class="home-topic-card-summary">${topicIconHtml('handshake', { size: 14 })} 约定：${escapeHtml(topic.summary)}</div>`
             : '';
 
         const safeId = escapeHtml(String(topic.id));
@@ -447,7 +459,7 @@ function renderTopicsCatalog(topics) {
         return `
             <div class="topic-list-card ${isResolved ? 'is-resolved' : ''}" onclick="appNavigate('/topics/${safeId}')" onkeydown="handleTopicCardKeyDown(event, '${safeId}')" role="button" tabindex="0">
                 <div class="topic-list-card-top">
-                    <span class="topic-tag category-${escapeHtml(topic.category)}">${catInfo.label}</span>
+                    <span class="topic-tag category-${escapeHtml(topic.category)}">${renderTopicCategoryLabel(topic.category)}</span>
                     ${statusHtml}
                 </div>
                 <div class="topic-list-card-title">${escapeHtml(topic.title)}</div>
@@ -457,8 +469,8 @@ function renderTopicsCatalog(topics) {
                     <div class="topic-list-bottom-right">
                         <span>${formatTopicTime(topic.updated_at || topic.created_at)}</span>
                         <div class="topic-card-actions" onclick="event.stopPropagation()">
-                            <button class="topic-card-action-link" type="button" onclick="openEditTopicModal('${safeId}', event)" title="编辑手账" aria-label="编辑手账">✏️ 编辑</button>
-                            <button class="topic-card-action-link danger" type="button" onclick="deleteTopic('${safeId}', event)" title="删除手账" aria-label="删除手账">🗑️ 删除</button>
+                            <button class="topic-card-action-link" type="button" onclick="openEditTopicModal('${safeId}', event)" title="编辑手账" aria-label="编辑手账">${topicIconHtml('pencil', { size: 13, anim: 'pencil' })} 编辑</button>
+                            <button class="topic-card-action-link danger" type="button" onclick="deleteTopic('${safeId}', event)" title="删除手账" aria-label="删除手账">${topicIconHtml('trash', { tone: 'danger', size: 13, extraClass: 'k-icon--trash' })} 删除</button>
                         </div>
                     </div>
                 </div>
@@ -695,17 +707,17 @@ function renderTopicDetailShell(topic) {
     if (titleEl) titleEl.textContent = topic.title;
     if (catEl) {
         catEl.className = `topic-tag category-${escapeHtml(topic.category)}`;
-        catEl.textContent = catInfo.label;
+        catEl.innerHTML = renderTopicCategoryLabel(topic.category);
     }
 
     // 达成共识按钮（精简移动端文案防止挤压标题）
     if (resolveBtn) {
         if (topic.status === 'resolved') {
             resolveBtn.className = 'btn-resolve-topic is-resolved';
-            resolveBtn.innerHTML = '✨ 编辑共识';
+            resolveBtn.innerHTML = `${topicIconHtml('sparkles', { tone: 'gold', size: 14 })} 编辑共识`;
         } else {
             resolveBtn.className = 'btn-resolve-topic';
-            resolveBtn.innerHTML = '🤝 达成共识';
+            resolveBtn.innerHTML = `${topicIconHtml('handshake', { size: 14 })} 达成共识`;
         }
     }
 
@@ -715,11 +727,11 @@ function renderTopicDetailShell(topic) {
             summaryBanner.hidden = false;
             summaryBanner.innerHTML = `
                 <div class="topic-summary-stamp">AGREED · 和好</div>
-                <div class="topic-summary-badge">🤝 我们的解决方案与约定</div>
+                <div class="topic-summary-badge">${topicIconHtml('handshake', { size: 15 })} 我们的解决方案与约定</div>
                 <div class="topic-summary-content">${escapeHtml(topic.summary)}</div>
                 <div class="topic-summary-meta">
                     <span>达成于 ${formatTopicTime(topic.resolved_at || topic.updated_at)}</span>
-                    <button class="topic-summary-edit-btn" type="button" onclick="openResolveTopicModal()">✏️ 补充修改</button>
+                    <button class="topic-summary-edit-btn" type="button" onclick="openResolveTopicModal()">${topicIconHtml('pencil', { size: 13, anim: 'pencil' })} 补充修改</button>
                 </div>
             `;
         } else {
@@ -732,7 +744,7 @@ function renderTopicDetailShell(topic) {
 function getEmptyTopicMessagesHtml() {
     return `
         <div class="empty-state" style="padding: 30px 10px;">
-            💌 还没有发言呢～<br>在下方留言、发照片或录下想说的心声，开始我们的探讨吧！
+            ${topicIconHtml('send-letter', { size: 22 })} 还没有发言呢～<br>在下方留言、发照片或录下想说的心声，开始我们的探讨吧！
         </div>
     `;
 }
@@ -1226,7 +1238,7 @@ function initTopicDropZone() {
         target,
         accept: 'image/*',
         promptText: '松开即可添加手账照片 🌸',
-        promptIcon: '📸',
+        promptIconId: 'camera',
         isEnabled: () => {
             const page = document.getElementById('topicDetailModal') || document.getElementById('topicModal');
             return !!(page && (page.classList.contains('is-active') || page.style.display !== 'none' || !page.hidden));
@@ -1751,7 +1763,7 @@ async function requestAITopicAdvice() {
     }
 
     isTopicAIRequesting = true;
-    contentArea.innerHTML = `<div class="ai-loading">🌸 正在请教感情小助手 Agnes，请稍候… ✨</div>`;
+    contentArea.innerHTML = `<div class="ai-loading">${topicIconHtml('ai-bot', { size: 16, anim: 'bot' })} 正在请教感情小助手 Agnes，请稍候…</div>`;
 
     try {
         const catInfo = TOPIC_CATEGORIES[currentTopicDetail.category] || TOPIC_CATEGORIES.general;

@@ -26,14 +26,22 @@ function renderAnniversaries() {
         card.className = `anniv-card${isToday ? ' today' : ''}`;
         const icon = document.createElement('span');
         icon.className = 'anniv-icon';
-        icon.textContent = anniversary.icon;
+        if (typeof window.createIconNode === 'function') {
+            icon.appendChild(window.createIconNode(anniversary.iconId || 'celebrate', { tone: 'heart', size: 24 }));
+        } else {
+            icon.textContent = anniversary.icon;
+        }
         icon.setAttribute('aria-hidden', 'true');
         const name = document.createElement('div');
         name.className = 'anniv-name';
         name.textContent = anniversary.name;
         const days = document.createElement('div');
         days.className = 'anniv-days';
-        days.textContent = isToday ? '🎉今天！' : String(diff);
+        if (isToday && typeof window.setIconWithText === 'function') {
+            window.setIconWithText(days, 'celebrate', '今天！', { tone: 'gold', size: 16 });
+        } else {
+            days.textContent = isToday ? '🎉今天！' : String(diff);
+        }
         card.append(icon, name, days);
         if (!isToday) {
             const unit = document.createElement('div');

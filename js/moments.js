@@ -552,7 +552,7 @@ function initMomentDropZone() {
         target,
         accept: 'image/*,video/*',
         promptText: '松开即可添加图片或视频 ✨',
-        promptIcon: '📸',
+        promptIconId: 'camera',
         isEnabled: () => {
             const modal = document.getElementById('momentModal');
             return !!(modal && (modal.classList.contains('is-active') || modal.style.display !== 'none' || !modal.hidden));
@@ -721,7 +721,14 @@ async function enterMomentPage(route) {
             });
             titleEl.appendChild(avatar);
         }
-        titleEl.appendChild(document.createTextNode(editId ? '✏️ 编辑动态' : '✨ 发布动态'));
+        if (typeof window.createIconNode === 'function') {
+            titleEl.append(
+                window.createIconNode(editId ? 'pencil' : 'sparkles', { size: 19 }),
+                document.createTextNode(editId ? '编辑动态' : '发布动态')
+            );
+        } else {
+            titleEl.appendChild(document.createTextNode(editId ? '✏️ 编辑动态' : '✨ 发布动态'));
+        }
     }
 
     if (msgEl) msgEl.textContent = '';
@@ -735,7 +742,13 @@ async function enterMomentPage(route) {
         const txt = btnAudio.querySelector('.audio-text');
         if (txt) txt.innerText = '录制声音';
         const icon = btnAudio.querySelector('.audio-icon');
-        if (icon) icon.innerText = '🎙️';
+        if (icon) {
+            if (typeof window.createIconNode === 'function') {
+                icon.replaceChildren(window.createIconNode('mic', { size: 17 }));
+            } else {
+                icon.innerText = '🎙️';
+            }
+        }
         btnAudio.classList.remove('recording-active');
         btnAudio.disabled = false;
     }
@@ -1736,14 +1749,26 @@ async function submitMomentPost() {
                     // 1. 先检查并执行客户端全平台兼容性转码（如苹果 HEVC/MOV 转为标准 H.264 MP4），保证后续抽帧能被浏览器原生硬解
                     const needCompress = await isMomentVideoNeedsTranscode(file);
                     if (needCompress) {
-                        btn.textContent = `⏳ 准备优化视频 (${i + 1}/${totalFiles})...`;
+                        if (typeof window.setIconWithText === 'function') {
+                            window.setIconWithText(btn, 'hourglass', `准备优化视频 (${i + 1}/${totalFiles})...`, { size: 15 });
+                        } else {
+                            btn.textContent = `⏳ 准备优化视频 (${i + 1}/${totalFiles})...`;
+                        }
                         file = await compressVideoFile(file, (progress) => {
-                            btn.textContent = `⏳ 视频兼容性转码 ${progress}% (${i + 1}/${totalFiles})...`;
+                            if (typeof window.setIconWithText === 'function') {
+                                window.setIconWithText(btn, 'hourglass', `视频兼容性转码 ${progress}% (${i + 1}/${totalFiles})...`, { size: 15 });
+                            } else {
+                                btn.textContent = `⏳ 视频兼容性转码 ${progress}% (${i + 1}/${totalFiles})...`;
+                            }
                         });
                     }
 
                     // 2. 在标准视频上提取高清首帧海报；若失败且经过了转码，再回退尝试原文件抽帧
-                    btn.textContent = `⏳ 提取视频海报 (${i + 1}/${totalFiles})...`;
+                    if (typeof window.setIconWithText === 'function') {
+                        window.setIconWithText(btn, 'hourglass', `提取视频海报 (${i + 1}/${totalFiles})...`, { size: 15 });
+                    } else {
+                        btn.textContent = `⏳ 提取视频海报 (${i + 1}/${totalFiles})...`;
+                    }
                     let posterFile = null;
                     try {
                         posterFile = await captureVideoFrame(file);
@@ -1755,7 +1780,11 @@ async function submitMomentPost() {
                     }
                     processedItems.push({ file, isVideo: true, posterFile });
                 } else if (file.type.startsWith('image/')) {
-                    btn.textContent = `⏳ 正在优化画质 (${i + 1}/${totalFiles})...`;
+                    if (typeof window.setIconWithText === 'function') {
+                        window.setIconWithText(btn, 'hourglass', `正在优化画质 (${i + 1}/${totalFiles})...`, { size: 15 });
+                    } else {
+                        btn.textContent = `⏳ 正在优化画质 (${i + 1}/${totalFiles})...`;
+                    }
                     let thumbFile = null;
                     try {
                         thumbFile = await generateImageThumbnail(file);
@@ -1769,16 +1798,24 @@ async function submitMomentPost() {
 
             // 第二阶段：并行极速上传
             let finishedUploads = 0;
-            btn.textContent = totalFiles > 1 ? `⏳ 正在极速上传 (0/${totalFiles})…` : '⏳ 正在极速上传…';
+            const uploadInitText = totalFiles > 1 ? `正在极速上传 (0/${totalFiles})…` : '正在极速上传…';
+            if (typeof window.setIconWithText === 'function') {
+                window.setIconWithText(btn, 'hourglass', uploadInitText, { size: 15 });
+            } else {
+                btn.textContent = `⏳ ${uploadInitText}`;
+            }
             const uploadTasks = processedItems.map(async (item, index) => {
                 const fileExt = getMomentFileExtension(item.file);
                 const fileName = `${storageDirectory}/${Date.now()}_${index}_${Math.random().toString(36).substring(2, 9)}.${fileExt}`;
                 await uploadStorageFileWithTimeout('photos', fileName, item.file, { contentType: item.file.type || 'application/octet-stream', upsert: false });
                 finishedUploads++;
                 if (btn) {
-                    btn.textContent = totalFiles > 1
-                        ? `⏳ 正在极速上传 (${finishedUploads}/${totalFiles})…`
-                        : '⏳ 正在极速上传…';
+                    const upText = totalFiles > 1 ? `正在极速上传 (${finishedUploads}/${totalFiles})…` : '正在极速上传…';
+                    if (typeof window.setIconWithText === 'function') {
+                        window.setIconWithText(btn, 'hourglass', upText, { size: 15 });
+                    } else {
+                        btn.textContent = `⏳ ${upText}`;
+                    }
                 }
                 const mediaRef = createStorageReference(fileName);
 
@@ -1819,10 +1856,19 @@ async function submitMomentPost() {
             });
         }
 
-        btn.textContent = isEditing ? '⏳ 正在保存修改…' : '⏳ 正在保存记录…';
+        const saveText = isEditing ? '正在保存修改…' : '正在保存记录…';
+        if (typeof window.setIconWithText === 'function') {
+            window.setIconWithText(btn, 'hourglass', saveText, { size: 15 });
+        } else {
+            btn.textContent = `⏳ ${saveText}`;
+        }
         let audioUrl = null;
         if (momentAudioBlob) {
-            btn.textContent = '⏳ 正在上传语音…';
+            if (typeof window.setIconWithText === 'function') {
+                window.setIconWithText(btn, 'hourglass', '正在上传语音…', { size: 15 });
+            } else {
+                btn.textContent = '⏳ 正在上传语音…';
+            }
             const audioType = momentAudioBlob.type || 'audio/webm';
             const audioMime = audioType.split(';', 1)[0].trim().toLowerCase() || 'audio/webm';
             const audioExtension = audioMime.includes('ogg') ? 'ogg' : (audioMime.includes('mp4') ? 'm4a' : 'webm');
@@ -2065,7 +2111,12 @@ async function executeMomentRecording() {
             const txt = btn.querySelector('.audio-text');
             if (txt) txt.innerText = '正在录音... 点击结束';
             const icon = btn.querySelector('.audio-icon');
-            if (icon) icon.innerText = '🔴';
+            if (icon) {
+                const dot = document.createElement('span');
+                dot.className = 'recording-dot-badge';
+                dot.setAttribute('aria-hidden', 'true');
+                icon.replaceChildren(dot);
+            }
             btn.classList.add('recording-active');
             btn.setAttribute('aria-pressed', 'true');
         }
@@ -2086,7 +2137,13 @@ function resetMomentAudioBtn() {
         const txt = btn.querySelector('.audio-text');
         if (txt) txt.innerText = '录制声音';
         const icon = btn.querySelector('.audio-icon');
-        if (icon) icon.innerText = '🎙️';
+        if (icon) {
+            if (typeof window.createIconNode === 'function') {
+                icon.replaceChildren(window.createIconNode('mic', { size: 17 }));
+            } else {
+                icon.innerText = '🎙️';
+            }
+        }
         btn.classList.remove('recording-active');
         btn.setAttribute('aria-pressed', 'false');
     }
@@ -2669,7 +2726,12 @@ function createMomentSingleVideoCard(videoUrl, posterUrl) {
 
     const createSinglePlaceholder = () => {
         const placeholder = createMomentNode('div', 'moment-single-video-placeholder');
-        const iconSpan = createMomentNode('span', 'moment-single-video-placeholder-icon', '🎬');
+        const iconSpan = createMomentNode('span', 'moment-single-video-placeholder-icon');
+        if (typeof window.createIconNode === 'function') {
+            iconSpan.appendChild(window.createIconNode('video', { size: 28 }));
+        } else {
+            iconSpan.textContent = '🎬';
+        }
         const textSpan = createMomentNode('span', 'moment-single-video-placeholder-text', '甜蜜回忆视频');
         placeholder.append(iconSpan, textSpan);
         return placeholder;
@@ -2696,7 +2758,12 @@ function createMomentSingleVideoCard(videoUrl, posterUrl) {
     playBtn.innerHTML = '<svg class="moment-single-video-play-icon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
     overlay.appendChild(playBtn);
 
-    const pill = createMomentNode('div', 'moment-single-video-pill', '▶ 视频');
+    const pill = createMomentNode('div', 'moment-single-video-pill');
+    if (typeof window.setIconWithText === 'function') {
+        window.setIconWithText(pill, 'video', '视频', { tone: 'on-brand', size: 13 });
+    } else {
+        pill.textContent = '▶ 视频';
+    }
     overlay.appendChild(pill);
 
     card.appendChild(overlay);
@@ -2787,9 +2854,21 @@ function createMomentCardElement(item, options = {}) {
     authorTopRow.appendChild(authorTag);
 
     if (isMilestone) {
-        authorTopRow.appendChild(createMomentNode('span', 'milestone-badge-timeline', '🏆 大事记'));
+        const milestoneBadge = createMomentNode('span', 'milestone-badge-timeline');
+        if (typeof window.setIconWithText === 'function') {
+            window.setIconWithText(milestoneBadge, 'trophy', '大事记', { tone: 'on-brand', size: 13 });
+        } else {
+            milestoneBadge.textContent = '🏆 大事记';
+        }
+        authorTopRow.appendChild(milestoneBadge);
     } else if (options?.showMilestoneDays) {
-        authorTopRow.appendChild(createMomentNode('span', 'milestone-badge-timeline star', '⭐ 收藏'));
+        const starBadge = createMomentNode('span', 'milestone-badge-timeline star');
+        if (typeof window.setIconWithText === 'function') {
+            window.setIconWithText(starBadge, 'star-filled', '收藏', { tone: 'gold', size: 13 });
+        } else {
+            starBadge.textContent = '⭐ 收藏';
+        }
+        authorTopRow.appendChild(starBadge);
     }
     authorTextCol.appendChild(authorTopRow);
 
@@ -2813,7 +2892,13 @@ function createMomentCardElement(item, options = {}) {
     if (options?.showMilestoneDays && !Number.isNaN(createdAt.getTime())) {
         const diffMs = Date.now() - createdAt.getTime();
         const diffDays = Math.max(0, Math.floor(diffMs / (1000 * 60 * 60 * 24)));
-        authorSubRow.appendChild(createMomentNode('span', 'milestone-days-badge', `已过 ${diffDays} 天 💖`));
+        const daysBadge = createMomentNode('span', 'milestone-days-badge');
+        if (typeof window.setIconWithText === 'function') {
+            window.setIconWithText(daysBadge, 'heart-spark', `已过 ${diffDays} 天`, { tone: 'heart', size: 13, position: 'after' });
+        } else {
+            daysBadge.textContent = `已过 ${diffDays} 天 💖`;
+        }
+        authorSubRow.appendChild(daysBadge);
     }
     authorTextCol.appendChild(authorSubRow);
 
@@ -2848,7 +2933,11 @@ function createMomentCardElement(item, options = {}) {
         editItem.setAttribute('role', 'menuitem');
         editItem.dataset.momentAction = 'edit';
         editItem.dataset.momentId = String(momentId);
-        editItem.appendChild(document.createTextNode('✏️ 编辑'));
+        if (typeof window.setIconWithText === 'function') {
+            window.setIconWithText(editItem, 'pencil', '编辑', { size: 14, anim: 'pencil' });
+        } else {
+            editItem.appendChild(document.createTextNode('✏️ 编辑'));
+        }
         dropdown.appendChild(editItem);
     }
 
@@ -2857,7 +2946,11 @@ function createMomentCardElement(item, options = {}) {
     aiItem.setAttribute('role', 'menuitem');
     aiItem.dataset.momentAction = 'ai-analyze';
     aiItem.dataset.momentId = String(momentId);
-    aiItem.appendChild(document.createTextNode('🤖 AI分析'));
+    if (typeof window.setIconWithText === 'function') {
+        window.setIconWithText(aiItem, 'ai-bot', 'AI分析', { size: 15, anim: 'bot' });
+    } else {
+        aiItem.appendChild(document.createTextNode('🤖 AI分析'));
+    }
     dropdown.appendChild(aiItem);
 
     if (canDelete) {
@@ -2866,7 +2959,11 @@ function createMomentCardElement(item, options = {}) {
         deleteItem.setAttribute('role', 'menuitem');
         deleteItem.dataset.momentAction = 'delete';
         deleteItem.dataset.momentId = String(momentId);
-        deleteItem.appendChild(document.createTextNode('🗑️ 撤回'));
+        if (typeof window.setIconWithText === 'function') {
+            window.setIconWithText(deleteItem, 'recall', '撤回', { tone: 'danger', size: 14, anim: 'recall' });
+        } else {
+            deleteItem.appendChild(document.createTextNode('🗑️ 撤回'));
+        }
         dropdown.appendChild(deleteItem);
     }
 
@@ -2935,7 +3032,15 @@ function createMomentCardElement(item, options = {}) {
                     wrap.setAttribute('aria-label', '打开视频预览');
                     if (isHidden) wrap.style.display = 'none';
 
-                    const createGridVideoPlaceholder = () => createMomentNode('div', 'moment-grid-video-placeholder', '🎬');
+                    const createGridVideoPlaceholder = () => {
+                        const ph = createMomentNode('div', 'moment-grid-video-placeholder');
+                        if (typeof window.createIconNode === 'function') {
+                            ph.appendChild(window.createIconNode('video', { size: 24 }));
+                        } else {
+                            ph.textContent = '🎬';
+                        }
+                        return ph;
+                    };
                     if (posterUrl) {
                         const img = document.createElement('img');
                         img.className = 'moment-grid-item';
@@ -2951,7 +3056,12 @@ function createMomentCardElement(item, options = {}) {
                     } else {
                         wrap.appendChild(createGridVideoPlaceholder());
                     }
-                    const badge = createMomentNode('span', 'moment-video-badge', '▶');
+                    const badge = createMomentNode('span', 'moment-video-badge');
+                    if (typeof window.createIconNode === 'function') {
+                        badge.appendChild(window.createIconNode('video', { tone: 'on-brand', size: 12 }));
+                    } else {
+                        badge.textContent = '▶';
+                    }
                     wrap.appendChild(badge);
                     grid.appendChild(wrap);
                 } else {
@@ -2999,7 +3109,9 @@ function createMomentCardElement(item, options = {}) {
     likeButton.setAttribute('aria-label', '喜欢此动态');
     likeButton.setAttribute('aria-pressed', 'false');
     const heartSpan = createMomentNode('span', 'ml-heart');
-    heartSpan.innerHTML = '<svg class="svg-icon" aria-hidden="true"><use href="#icon-heart"/></svg>';
+    heartSpan.innerHTML = typeof window.renderIconHtml === 'function'
+        ? window.renderIconHtml('heart', { tone: 'heart', size: 15 })
+        : '<svg class="k-icon svg-icon k-icon--heart" style="--k-icon-size:15px;" aria-hidden="true"><use href="#icon-heart"/></svg>';
     likeButton.append(
         heartSpan,
         createMomentNode('span', 'ml-count', '喜欢')
@@ -3016,7 +3128,9 @@ function createMomentCardElement(item, options = {}) {
     commentToggle.setAttribute('aria-expanded', 'false');
     commentToggle.setAttribute('aria-label', '展开或收起评论');
     const commentIcon = createMomentNode('span', 'comment-btn-icon');
-    commentIcon.innerHTML = '<svg class="svg-icon" aria-hidden="true"><use href="#icon-chat"/></svg>';
+    commentIcon.innerHTML = typeof window.renderIconHtml === 'function'
+        ? window.renderIconHtml('chat', { size: 15 })
+        : '<svg class="k-icon svg-icon" style="--k-icon-size:15px;" aria-hidden="true"><use href="#icon-chat"/></svg>';
     const commentCount = createMomentNode('span', 'comment-btn-count', '评论');
     commentCount.id = `comment-count-${momentId}`;
     const commentChevron = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -3036,7 +3150,9 @@ function createMomentCardElement(item, options = {}) {
     starButton.setAttribute('aria-pressed', String(hasStarred));
     starButton.setAttribute('aria-label', hasStarred ? '取消收藏' : '收藏此动态');
     const starIcon = createMomentNode('span', 'star-btn-icon');
-    starIcon.innerHTML = '<svg class="svg-icon" aria-hidden="true"><use href="#icon-star"/></svg>';
+    starIcon.innerHTML = typeof window.renderIconHtml === 'function'
+        ? window.renderIconHtml(hasStarred ? 'star-filled' : 'star', { tone: hasStarred ? 'gold' : '', size: 15 })
+        : `<svg class="k-icon svg-icon${hasStarred ? ' k-icon--gold' : ''}" style="--k-icon-size:15px;" aria-hidden="true"><use href="#icon-${hasStarred ? 'star-filled' : 'star'}"/></svg>`;
     const starText = createMomentNode('span', 'star-btn-text', hasStarred ? '已收藏' : '收藏');
     starButton.append(starIcon, starText);
     const starPending = typeof pendingMomentStarIds !== 'undefined' && pendingMomentStarIds.has(momentId);
@@ -3061,7 +3177,12 @@ function createMomentCardElement(item, options = {}) {
     commentSection.setAttribute('aria-hidden', 'true');
     const commentList = createMomentNode('div', 'comment-list');
     commentList.id = `comment-list-${momentId}`;
-    const writeButton = createMomentNode('button', 'comment-write-btn', '✏️ 写下你的温柔想法…');
+    const writeButton = createMomentNode('button', 'comment-write-btn');
+    if (typeof window.setIconWithText === 'function') {
+        window.setIconWithText(writeButton, 'pencil', '写下你的温柔想法…', { size: 15, anim: 'pencil' });
+    } else {
+        writeButton.textContent = '✏️ 写下你的温柔想法…';
+    }
     writeButton.type = 'button';
     writeButton.id = `comment-write-btn-${momentId}`;
     writeButton.dataset.momentAction = 'write-comment';
@@ -3095,7 +3216,12 @@ function createMomentCardElement(item, options = {}) {
     cancelButton.type = 'button';
     cancelButton.dataset.momentAction = 'cancel-comment';
     cancelButton.dataset.momentId = String(momentId);
-    const imageButton = createMomentNode('button', 'comment-img-upload-btn', '🖼️ 图片');
+    const imageButton = createMomentNode('button', 'comment-img-upload-btn');
+    if (typeof window.setIconWithText === 'function') {
+        window.setIconWithText(imageButton, 'image', '图片', { size: 14 });
+    } else {
+        imageButton.textContent = '🖼️ 图片';
+    }
     imageButton.type = 'button';
     imageButton.dataset.momentAction = 'choose-comment-images';
     imageButton.dataset.momentId = String(momentId);
@@ -3108,7 +3234,12 @@ function createMomentCardElement(item, options = {}) {
     imageInput.dataset.momentAction = 'comment-images-selected';
     imageInput.dataset.momentId = String(momentId);
     buttonGroup.append(cancelButton, imageButton, imageInput);
-    const submitButton = createMomentNode('button', 'comment-submit-btn', '发送 💌');
+    const submitButton = createMomentNode('button', 'comment-submit-btn');
+    if (typeof window.setIconWithText === 'function') {
+        window.setIconWithText(submitButton, 'send-letter', '发送', { tone: 'on-brand', size: 14, position: 'after' });
+    } else {
+        submitButton.textContent = '发送 💌';
+    }
     submitButton.type = 'button';
     submitButton.dataset.momentAction = 'submit-comment';
     submitButton.dataset.momentId = String(momentId);
@@ -3186,7 +3317,13 @@ function locateMomentOnTimeline(moment, options = {}) {
     releaseMomentVideosWithin(content, true);
 
     const backWrap = createMomentNode('div', 'blind-box-back moment-locate-back');
-    const backButton = createMomentNode('button', '', options.backLabel || '🔙 返回动态列表');
+    const cleanBackLabel = String(options.backLabel || '返回动态列表').replace(/^🔙\s*/, '');
+    const backButton = createMomentNode('button', '');
+    if (typeof window.setIconWithText === 'function') {
+        window.setIconWithText(backButton, 'back', cleanBackLabel, { size: 15 });
+    } else {
+        backButton.textContent = `🔙 ${cleanBackLabel}`;
+    }
     backButton.type = 'button';
     backButton.addEventListener('click', () => {
         if (typeof isDefaultFilter === 'function' && !isDefaultFilter()) {
@@ -3375,7 +3512,11 @@ async function startMomentAIAnalysis(momentId, triggerElement = null) {
                     thinkingEl = document.createElement('div');
                     thinkingEl.className = 'comment-ai-thinking comment-ai-thinking--analysis';
                     const icon = document.createElement('span');
-                    icon.textContent = '🤖';
+                    if (typeof window.createIconNode === 'function') {
+                        icon.appendChild(window.createIconNode('ai-bot', { size: 16, anim: 'bot' }));
+                    } else {
+                        icon.textContent = '🤖';
+                    }
                     const label = document.createElement('span');
                     label.className = 'comment-ai-thinking-label';
                     label.textContent = '感情小助手正在品读动态与照片… ✨';
@@ -4167,13 +4308,15 @@ function renderOnThisDayCards(section, chosenEntries, hydratedItems, isYearly) {
     const cardWrap = createMomentNode('div', 'on-this-day-card');
 
     const header = createMomentNode('div', 'on-this-day-header');
-    const badge = createMomentNode(
-        'span',
-        'on-this-day-badge',
-        isYearly
-            ? `🕰️ 那年今日 · ${chosenEntries[0].yearsAgo} 年前的今天`
-            : `💌 往月今日 · ${chosenEntries[0].monthsAgo} 个月前的今天`
-    );
+    const badge = createMomentNode('span', 'on-this-day-badge');
+    const badgeText = isYearly
+        ? `那年今日 · ${chosenEntries[0].yearsAgo} 年前的今天`
+        : `往月今日 · ${chosenEntries[0].monthsAgo} 个月前的今天`;
+    if (typeof window.setIconWithText === 'function') {
+        window.setIconWithText(badge, isYearly ? 'clock-memory' : 'send-letter', badgeText, { size: 14 });
+    } else {
+        badge.textContent = `${isYearly ? '🕰️' : '💌'} ${badgeText}`;
+    }
     const subTitle = createMomentNode(
         'span',
         'on-this-day-subtitle',
@@ -4212,7 +4355,12 @@ function renderOnThisDayCards(section, chosenEntries, hydratedItems, isYearly) {
         body.append(metaLine, excerpt);
         itemRow.appendChild(body);
 
-        const arrow = createMomentNode('span', 'on-this-day-item-arrow', '📍 回看');
+        const arrow = createMomentNode('span', 'on-this-day-item-arrow');
+        if (typeof window.setIconWithText === 'function') {
+            window.setIconWithText(arrow, 'pin', '回看', { tone: 'on-brand', size: 13 });
+        } else {
+            arrow.textContent = '📍 回看';
+        }
         itemRow.appendChild(arrow);
 
         itemRow.addEventListener('click', () => {

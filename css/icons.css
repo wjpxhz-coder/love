@@ -1,0 +1,532 @@
+/* ==========================================================================
+   软萌双色粉彩风全站图标体系 (Soft Kawaii Duotone Icon System)
+   - 全站统一 viewBox="0 0 24 24"，圆润描边 + 柔光双层填充 + 季节穿透变量
+   - 依赖 css/variables.css 季节与明暗令牌
+   ========================================================================== */
+
+:root {
+    --icon-stroke: var(--primary, #f43f5e);
+    --icon-fill: rgba(var(--primary-rgb, 244, 63, 94), 0.16);
+    --icon-accent: var(--gold, #f59e0b);
+    --icon-blush: rgba(255, 130, 165, 0.55);
+    --icon-highlight: #ffffff;
+
+    /* 点赞心动系列：全站统一柔暖莓果粉红 */
+    --icon-heart-stroke: #f43f5e;
+    --icon-heart-fill: #ffe4ea;
+    --icon-heart-solid: #fb5a7a;
+
+    /* 收藏 / 皇冠 / 大事记系列：柔暖香槟金 */
+    --icon-gold-stroke: #d97706;
+    --icon-gold-fill: #fef08a;
+
+    /* 删除 / 危险提示系列：柔珊瑚红 */
+    --icon-danger-stroke: var(--danger, #e11d48);
+    --icon-danger-fill: rgba(var(--danger-rgb, 225, 29, 72), 0.16);
+
+    /* 季节彩蛋穿透变量（Shadow DOM <use> 内部直接读取） */
+    --icon-spring-opacity: 1;
+    --icon-winter-opacity: 0;
+    --icon-lid-transform: none;
+}
+
+:root[data-theme="dark"] {
+    --icon-fill: rgba(var(--primary-rgb, 251, 113, 133), 0.24);
+    --icon-blush: rgba(255, 143, 171, 0.48);
+
+    --icon-heart-stroke: #fb7185;
+    --icon-heart-fill: rgba(251, 113, 133, 0.28);
+    --icon-heart-solid: #ff6b8b;
+
+    --icon-gold-stroke: #fbbf24;
+    --icon-gold-fill: rgba(251, 191, 36, 0.25);
+
+    --icon-danger-fill: rgba(var(--danger-rgb, 248, 113, 113), 0.24);
+}
+
+:root[data-season="winter"] {
+    --icon-spring-opacity: 0;
+    --icon-winter-opacity: 1;
+    --icon-accent: #818cf8;
+}
+
+:root[data-season="winter"][data-theme="light"] {
+    --icon-fill: rgba(14, 165, 233, 0.16);
+    --icon-blush: rgba(255, 143, 171, 0.52);
+}
+
+:root[data-season="winter"][data-theme="dark"] {
+    --icon-fill: rgba(56, 189, 248, 0.24);
+    --icon-accent: #a5b4fc;
+    --icon-blush: rgba(255, 143, 171, 0.45);
+}
+
+/* ── 基础图标类 ── */
+.k-icon {
+    width: var(--k-icon-size, 1em);
+    height: var(--k-icon-size, 1em);
+    display: inline-block;
+    vertical-align: middle;
+    flex-shrink: 0;
+    overflow: visible;
+    color: var(--icon-stroke);
+    transition: transform 0.25s var(--ease-spring-snappy, cubic-bezier(0.34, 1.56, 0.64, 1)), filter 0.2s ease;
+}
+
+.k-icon--heart {
+    --icon-stroke: var(--icon-heart-stroke);
+    --icon-fill: var(--icon-heart-fill);
+    --icon-accent: var(--icon-heart-solid);
+}
+
+.k-icon--gold {
+    --icon-stroke: var(--icon-gold-stroke);
+    --icon-fill: var(--icon-gold-fill);
+    --icon-accent: var(--icon-gold-stroke);
+}
+
+.k-icon--danger {
+    --icon-stroke: var(--icon-danger-stroke);
+    --icon-fill: var(--icon-danger-fill);
+    --icon-accent: var(--icon-danger-stroke);
+}
+
+.k-icon--on-brand {
+    --icon-stroke: #ffffff;
+    --icon-fill: rgba(255, 255, 255, 0.26);
+    --icon-accent: #fef08a;
+    --icon-blush: rgba(255, 182, 206, 0.72);
+    --icon-highlight: #ffffff;
+    --icon-heart-stroke: #ffffff;
+    --icon-heart-fill: rgba(255, 255, 255, 0.28);
+    --icon-heart-solid: #ffffff;
+    --icon-gold-stroke: #ffffff;
+    --icon-gold-fill: rgba(254, 240, 138, 0.42);
+}
+
+/* ── 轻盈 Q 弹微交互动画 ── */
+@keyframes kIconHeartPop {
+    0% { transform: scale(1); }
+    30% { transform: scale(1.32) rotate(-6deg); }
+    62% { transform: scale(0.92) rotate(4deg); }
+    100% { transform: scale(1) rotate(0deg); }
+}
+
+@keyframes kIconReplyNod {
+    0% { transform: translate(0, 0) scale(1); }
+    45% { transform: translate(-2px, -1.5px) scale(1.14) rotate(-6deg); }
+    100% { transform: translate(0, 0) scale(1); }
+}
+
+@keyframes kIconRecallSpin {
+    0% { transform: rotate(0deg) scale(1); }
+    48% { transform: rotate(-32deg) scale(1.14); }
+    100% { transform: rotate(0deg) scale(1); }
+}
+
+@keyframes kIconPencilWiggle {
+    0%, 100% { transform: rotate(0deg); }
+    28% { transform: rotate(-11deg) translateY(-1px); }
+    65% { transform: rotate(8deg); }
+}
+
+@keyframes kIconBotFloat {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-2px) scale(1.06); }
+}
+
+@keyframes kIconBellJingle {
+    0%, 100% { transform: rotate(0deg); }
+    20% { transform: rotate(13deg); }
+    42% { transform: rotate(-11deg); }
+    65% { transform: rotate(7deg); }
+    82% { transform: rotate(-4deg); }
+}
+
+@keyframes kIconMoonTwinkle {
+    0%, 100% { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(-10deg) scale(1.12); }
+}
+
+@keyframes kIconStarTwinkle {
+    0% { transform: scale(1) rotate(0deg); }
+    45% { transform: scale(1.24) rotate(12deg); }
+    100% { transform: scale(1) rotate(0deg); }
+}
+
+@keyframes kIconRefreshSpin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* 悬停 / 状态触发微交互 */
+.comment-like-btn.is-just-liked .k-icon,
+.moment-like-btn.is-just-liked .k-icon {
+    animation: kIconHeartPop 0.46s var(--ease-spring-snappy, cubic-bezier(0.34, 1.56, 0.64, 1)) both;
+}
+
+.author-badge.author-ai .k-icon,
+.comment-ai-thinking .k-icon,
+.ai-thinking-indicator .k-icon {
+    will-change: transform;
+}
+
+.comment-ai-thinking .k-icon,
+.ai-thinking-indicator .k-icon {
+    animation: kIconBotFloat 1.5s ease-in-out infinite;
+}
+
+.moment-star-btn.is-just-starred .k-icon {
+    animation: kIconStarTwinkle 0.48s var(--ease-spring-snappy, cubic-bezier(0.34, 1.56, 0.64, 1)) both;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .comment-like-btn:hover .k-icon,
+    .moment-like-btn:hover .k-icon {
+        animation: kIconHeartPop 0.46s var(--ease-spring-snappy, cubic-bezier(0.34, 1.56, 0.64, 1));
+    }
+    .comment-reply-btn:hover .k-icon {
+        animation: kIconReplyNod 0.42s var(--ease-spring-snappy, cubic-bezier(0.34, 1.56, 0.64, 1));
+    }
+    .comment-recall-btn:hover .k-icon,
+    .moment-menu-item--danger:hover .k-icon {
+        --icon-stroke: var(--icon-danger-stroke);
+        --icon-fill: var(--icon-danger-fill);
+        animation: kIconRecallSpin 0.46s var(--ease-spring-snappy, cubic-bezier(0.34, 1.56, 0.64, 1));
+    }
+    .topic-card-action-link.danger:hover .k-icon--trash,
+    .topic-topbar-action-icon-btn.danger:hover .k-icon--trash,
+    .btn-cancel.danger-text:hover .k-icon--trash {
+        --icon-lid-transform: rotate(-16deg) translateY(-1.6px);
+    }
+    .comment-write-btn:hover .k-icon {
+        animation: kIconPencilWiggle 0.46s ease-in-out;
+    }
+    .author-badge.author-ai:hover .k-icon {
+        animation: kIconBotFloat 0.65s ease-in-out;
+    }
+    .moment-star-btn:hover .k-icon {
+        animation: kIconStarTwinkle 0.46s var(--ease-spring-snappy, cubic-bezier(0.34, 1.56, 0.64, 1));
+    }
+    .ai-refresh-btn:hover .k-icon,
+    .btn-model-refresh:hover .k-icon,
+    .profile-settings-btn:hover .k-icon {
+        animation: kIconRefreshSpin 0.62s cubic-bezier(0.32, 0.72, 0, 1);
+    }
+}
+
+/* ── 全站各区域图标尺寸与对齐精调 ── */
+
+/* 顶部胶囊栏 & 头像占位 */
+.app-utility-bar .avatar-placeholder {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.app-utility-bar .avatar-placeholder .k-icon {
+    --k-icon-size: 18px;
+}
+
+/* 同频共振条 */
+.resonance-hearts {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+}
+.resonance-hearts .heart-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.resonance-text-full,
+.resonance-text-short {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* 首页区块标题与主操作按钮 */
+.mood-section-title,
+.timeline-title,
+.home-topics-title,
+.settings-label,
+.settings-sublabel,
+.filter-section-title,
+.profile-section-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.mood-photos-title,
+.mood-special-toggle-title,
+.romantic-switch-text {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-mood,
+.btn-locked-login,
+#btn-moment,
+.btn-blindbox,
+.new-moments-pill:not([hidden]),
+.btn-polaroid-share,
+.btn-topics-new,
+.topics-fab-add,
+.milestones-fab-btn,
+.login-btn,
+.profile-action-btn,
+.btn-version-confirm,
+.btn-resolve-topic,
+.topic-tool-btn,
+.ai-tab,
+.ai-discuss-btn,
+.ai-attachment-btn,
+.theme-opt-btn,
+.topics-filter-pill,
+.category-radio-btn,
+.profile-subpage-tab,
+.app-page-action-btn,
+.mood-day-mark-btn,
+.btn-mood-action,
+.topic-summary-edit-btn,
+.moment-menu-item,
+.lightbox-fallback-btn,
+.btn-settings-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.moment-menu-item {
+    justify-content: flex-start;
+}
+
+.locked-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 6px;
+}
+.locked-icon .k-icon {
+    --k-icon-size: 34px;
+}
+
+/* 动态操作三连 & 点赞行 */
+.moment-like-btn .svg-icon,
+.comment-toggle-btn .svg-icon,
+.moment-star-btn .svg-icon {
+    width: 15px;
+    height: 15px;
+    --k-icon-size: 15px;
+}
+
+.moment-likers-suffix {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.milestone-badge-timeline,
+.milestone-days-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* 评论区徽章与微胶囊操作 */
+.author-badge.author-ai {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.comment-like-btn .like-heart,
+.comment-reply-btn .reply-btn-icon,
+.comment-recall-btn .recall-btn-icon,
+.comment-reply-banner-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+.comment-img-upload-btn,
+.comment-submit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.comment-ai-thinking {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* 悬浮球 FAB */
+.fab-main .k-icon {
+    --k-icon-size: 24px;
+}
+.fab-item .k-icon {
+    --k-icon-size: 21px;
+}
+
+/* 视频播放角标 & 占位 */
+.moment-single-video-pill,
+.moment-video-badge,
+.moment-single-video-placeholder-icon,
+.moment-grid-video-placeholder {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+}
+
+/* 心情日历网格小角标 */
+.mood-special-star,
+.mood-camera-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.mood-special-star .k-icon,
+.mood-camera-badge .k-icon {
+    --k-icon-size: 11px;
+}
+.mood-hug-partner-btn .hug-icon,
+.mood-hug-partner-btn .hug-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+.mood-day-empty-decor {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 个人主页 & 纪念日卡片 */
+.anniv-card .anniv-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.anniv-card .anniv-icon .k-icon {
+    --k-icon-size: 24px;
+}
+.anniv-card .anniv-days {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+}
+.profile-avatar-placeholder,
+.edit-avatar-circle .avatar-ph {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.profile-avatar-crown {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.profile-stat-icon-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.profile-about-item .about-label,
+.profile-together-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.profile-about-item .about-icon,
+.profile-together-pill .pill-heart {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 恋爱手账与各模块文本图标容器 */
+.topic-status-badge,
+.home-topic-card-author,
+.topic-summary-badge,
+.topic-tag,
+.home-topics-empty-icon,
+.chat-msg-attachment-label,
+.blind-box-prompt,
+.on-this-day-badge,
+.on-this-day-item-arrow,
+.ai-notification-actor,
+.mood-reminder-notification strong,
+.profile-anniv-item .anniv-badge,
+.profile-topbar-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+.home-topic-card-summary .k-icon {
+    margin-right: 4px;
+    vertical-align: -0.15em;
+}
+#moment-modal-title .k-icon,
+#mood-modal-title .k-icon {
+    margin-right: 5px;
+    vertical-align: -0.15em;
+}
+.home-topics-empty-icon {
+    justify-content: center;
+}
+.topic-card-action-link,
+.topic-topbar-action-icon-btn,
+.topic-send-btn,
+.ai-chat-send-btn,
+.ai-refresh-btn:not([hidden]),
+.profile-settings-btn,
+.login-pw-eye {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 登录页小标签 */
+.login-heart-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.login-field label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* 录音图标 */
+.audio-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.recording-dot-badge {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #ef4444;
+    display: inline-block;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.25);
+}
+
+/* ── 尊重系统减少动效设置 ── */
+@media (prefers-reduced-motion: reduce) {
+    .k-icon,
+    .k-icon * {
+        animation: none !important;
+        transition: none !important;
+    }
+}

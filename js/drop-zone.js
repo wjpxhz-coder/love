@@ -97,7 +97,8 @@
 
         const accept = options.accept || 'image/*';
         const promptText = options.promptText || '松开即可添加文件 🌸';
-        const promptIcon = options.promptIcon || '📸';
+        const promptIconId = options.promptIconId || 'camera';
+        const promptIconText = typeof options.promptIcon === 'string' ? options.promptIcon : '';
         const enablePaste = options.enablePaste !== false;
         const isEnabled = typeof options.isEnabled === 'function' ? options.isEnabled : () => true;
         const onFiles = typeof options.onFiles === 'function' ? options.onFiles : () => {};
@@ -110,16 +111,26 @@
         let dragCounter = 0;
         targetEl.classList.add('has-drop-zone');
 
-        // 创建蒙层 DOM
+        // 创建蒙层 DOM（使用纯 DOM API 避免 HTML 注入）
         const overlayEl = document.createElement('div');
         overlayEl.className = 'drop-zone-overlay';
         overlayEl.setAttribute('aria-hidden', 'true');
-        overlayEl.innerHTML = `
-            <div class="drop-zone-modal-box">
-                <span class="drop-zone-icon">${promptIcon}</span>
-                <span class="drop-zone-text">${promptText}</span>
-            </div>
-        `;
+        const boxEl = document.createElement('div');
+        boxEl.className = 'drop-zone-modal-box';
+        const iconEl = document.createElement('span');
+        iconEl.className = 'drop-zone-icon';
+        if (!promptIconText && typeof window.createIconNode === 'function') {
+            iconEl.appendChild(window.createIconNode(promptIconId, { size: 36 }));
+        } else if (promptIconText) {
+            iconEl.textContent = promptIconText;
+        } else {
+            iconEl.textContent = '📸';
+        }
+        const textEl = document.createElement('span');
+        textEl.className = 'drop-zone-text';
+        textEl.textContent = promptText;
+        boxEl.append(iconEl, textEl);
+        overlayEl.appendChild(boxEl);
         targetEl.appendChild(overlayEl);
 
         const showOverlay = () => {

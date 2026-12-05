@@ -310,6 +310,8 @@ function renderProfileAnniversaries(container) {
 
     cards.push({
         icon: '🌟',
+        iconId: 'sparkles',
+        tone: 'gold',
         name: '在一起',
         date: `${startYearStr}.${startMonthStr}.${startDayStr}`,
         badge: `${togetherDays} 天前`
@@ -334,9 +336,12 @@ function renderProfileAnniversaries(container) {
 
         cards.push({
             icon: item.icon || '🎉',
+            iconId: item.iconId || (item.icon === '🎂' ? 'cake' : 'celebrate'),
+            tone: item.icon === '🎂' ? 'heart' : 'gold',
             name: item.name,
             date: `${mStr}.${dStr}`,
-            badge: isToday ? '🎉 今天！' : `还有 ${diffDays} 天`
+            isToday,
+            badge: isToday ? '今天！' : `还有 ${diffDays} 天`
         });
     });
 
@@ -344,6 +349,8 @@ function renderProfileAnniversaries(container) {
     if (cards.length < 3) {
         cards.push({
             icon: '💖',
+            iconId: 'heart-spark',
+            tone: 'heart',
             name: '心动纪念',
             date: '每一天',
             badge: '永远爱你'
@@ -357,7 +364,11 @@ function renderProfileAnniversaries(container) {
 
         const iconEl = document.createElement('div');
         iconEl.className = 'anniv-icon';
-        iconEl.textContent = card.icon;
+        if (typeof window.createIconNode === 'function') {
+            iconEl.appendChild(window.createIconNode(card.iconId || 'celebrate', { tone: card.tone || '', size: 24 }));
+        } else {
+            iconEl.textContent = card.icon;
+        }
         iconEl.setAttribute('aria-hidden', 'true');
 
         const titleEl = document.createElement('div');
@@ -370,7 +381,11 @@ function renderProfileAnniversaries(container) {
 
         const badgeEl = document.createElement('div');
         badgeEl.className = 'anniv-badge';
-        badgeEl.textContent = card.badge;
+        if (card.isToday && typeof window.setIconWithText === 'function') {
+            window.setIconWithText(badgeEl, 'celebrate', card.badge, { tone: 'gold', size: 13 });
+        } else {
+            badgeEl.textContent = card.badge;
+        }
 
         itemEl.append(iconEl, titleEl, dateEl, badgeEl);
         fragment.appendChild(itemEl);
@@ -490,7 +505,7 @@ function renderProfilePage(targetAuthor = currentAuthor) {
     // 专属情话/头顶短语
     const quoteEl = document.getElementById('profile-quote');
     if (quoteEl) {
-        quoteEl.textContent = parsed.quote ? `💖 ${parsed.quote} 💖` : '💖 小笨蛋 我爱你！ 💖';
+        quoteEl.textContent = parsed.quote || '小笨蛋 我爱你！';
     }
 
     // 相伴天数胶囊
@@ -515,7 +530,12 @@ function renderProfilePage(targetAuthor = currentAuthor) {
     const isSelf = profile.user_id === currentAuthUser?.id;
     const topbarTitleEl = document.getElementById('profile-topbar-title');
     if (topbarTitleEl) {
-        topbarTitleEl.textContent = isSelf ? '💖 我的主页 💖' : `💖 ${profile.nickname || profile.username}的主页 💖`;
+        const titleLabel = isSelf ? '我的主页' : `${profile.nickname || profile.username}的主页`;
+        if (typeof window.setIconWithText === 'function') {
+            window.setIconWithText(topbarTitleEl, 'heart-spark', titleLabel, { tone: 'heart', size: 18 });
+        } else {
+            topbarTitleEl.textContent = `💖 ${titleLabel} 💖`;
+        }
     }
 
     const editButtonTop = document.getElementById('profile-edit-btn-top');
@@ -527,10 +547,18 @@ function renderProfilePage(targetAuthor = currentAuthor) {
 
     if (editButtonBottom) {
         if (isSelf) {
-            editButtonBottom.textContent = '✨ 装扮我的小窝';
+            if (typeof window.setIconWithText === 'function') {
+                window.setIconWithText(editButtonBottom, 'sparkles', '装扮我的小窝', { tone: 'on-brand', size: 16 });
+            } else {
+                editButtonBottom.textContent = '✨ 装扮我的小窝';
+            }
             editButtonBottom.setAttribute('aria-label', '编辑个人资料与装扮');
         } else {
-            editButtonBottom.textContent = '💌 给TA写动态';
+            if (typeof window.setIconWithText === 'function') {
+                window.setIconWithText(editButtonBottom, 'send-letter', '给TA写动态', { tone: 'on-brand', size: 16 });
+            } else {
+                editButtonBottom.textContent = '💌 给TA写动态';
+            }
             editButtonBottom.setAttribute('aria-label', `给${profile.nickname || profile.username}写动态`);
         }
     }
@@ -1342,7 +1370,11 @@ function createProfileVideoPlaceholder() {
     placeholder.setAttribute('aria-hidden', 'true');
     const icon = document.createElement('span');
     icon.className = 'profile-video-placeholder-icon';
-    icon.textContent = '🎬';
+    if (typeof window.createIconNode === 'function') {
+        icon.appendChild(window.createIconNode('video', { size: 24 }));
+    } else {
+        icon.textContent = '🎬';
+    }
     const label = document.createElement('span');
     label.className = 'profile-video-placeholder-label';
     label.textContent = '甜蜜影像';
@@ -1410,7 +1442,11 @@ function renderProfilePhotosGrid(photos, container) {
 
             const playBadge = document.createElement('div');
             playBadge.className = 'profile-photo-video-badge';
-            playBadge.textContent = '▶';
+            if (typeof window.createIconNode === 'function') {
+                playBadge.appendChild(window.createIconNode('video', { tone: 'on-brand', size: 12 }));
+            } else {
+                playBadge.textContent = '▶';
+            }
             playBadge.setAttribute('aria-hidden', 'true');
             itemEl.appendChild(playBadge);
         } else {
