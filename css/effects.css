@@ -347,7 +347,7 @@ button {
         opacity 0.25s ease;
 }
 
-:where(button):not(:disabled, .lightbox-nav-btn, .login-pw-eye, .moment-menu-trigger):active {
+:where(button):not(:disabled, .lightbox-nav-btn, .lightbox-tool-btn, .login-pw-eye, .moment-menu-trigger):active {
     transform: scale(0.96);
 }
 
@@ -383,7 +383,7 @@ button::after {
 .comment-reply-btn::after, .comment-recall-btn::after, .moment-menu-trigger::after,
 .moment-menu-item::after, .topics-filter-pill::after, .profile-subpage-tab::after,
 .app-page-back::after, .app-page-action-btn::after, .profile-back-btn::after,
-.profile-settings-btn::after, .lightbox-close::after, .lightbox-nav-btn::after,
+.profile-settings-btn::after, .lightbox-close::after, .lightbox-nav-btn::after, .lightbox-tool-btn::after,
 .notification-read-all::after, .user-dropdown-item::after,
 .moment-image-add-btn::after, .edit-avatar-circle::after { display: none; }
 
@@ -805,7 +805,7 @@ button::after {
         transition-timing-function: ease !important;
     }
 
-    :where(button):not(:disabled, .lightbox-nav-btn, .login-pw-eye, .moment-menu-trigger):active {
+    :where(button):not(:disabled, .lightbox-nav-btn, .lightbox-tool-btn, .login-pw-eye, .moment-menu-trigger):active {
         transform: none;
     }
 }
