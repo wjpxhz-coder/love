@@ -440,7 +440,7 @@ button:disabled {
             position: absolute;
             top: calc(100% + 4px);
             right: 0;
-            min-width: 110px;
+            min-width: 126px;
             background: var(--surface-elevated, #fff);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
@@ -478,6 +478,7 @@ button:disabled {
             border-radius: 8px;
             font-size: 0.82em;
             color: var(--text);
+            white-space: nowrap;
             cursor: var(--cursor-pointer);
             text-align: left;
             transition: transform 0.18s var(--ease-spring-gentle), background-color 0.15s ease, color 0.15s ease;
@@ -511,6 +512,11 @@ button:disabled {
             color: var(--primary-dark);
         }
 
+        .moment-menu-item--polaroid:focus-visible {
+            background: rgba(var(--primary-tint-rgb), 0.16);
+            color: var(--primary);
+        }
+
         @media (hover: hover) and (pointer: fine) {
             .moment-menu-item:hover {
                 background: rgba(var(--primary-tint-rgb), 0.14);
@@ -525,6 +531,10 @@ button:disabled {
             .moment-menu-item--ai:hover {
                 background: rgba(var(--primary-rgb), 0.12);
                 color: var(--primary-dark);
+            }
+            .moment-menu-item--polaroid:hover {
+                background: rgba(var(--primary-tint-rgb), 0.16);
+                color: var(--primary);
             }
         }
 

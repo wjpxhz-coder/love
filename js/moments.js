@@ -2782,6 +2782,9 @@ function getPosterForVideo(videoUrlOrRef, postersMap) {
     return '';
 }
 
+const momentCardDataMap = new WeakMap();
+const exportingPolaroidMomentIds = new Set();
+
 function createMomentCardElement(item, options = {}) {
     const momentId = normalizeMomentId(item && item.id);
     if (!momentId) return null;
@@ -2801,6 +2804,7 @@ function createMomentCardElement(item, options = {}) {
     const isEdited = Boolean(parsedMoment && (parsedMoment.updated_at || parsedMoment.edited_at));
     const card = createMomentNode('div', `moment-card${isMilestone ? ' milestone' : ''}`);
     card.id = `card-${momentId}`;
+    momentCardDataMap.set(card, item);
 
     const header = createMomentNode('div', 'card-header');
     const authorInfo = createMomentNode('div', 'card-author-info');
@@ -2952,6 +2956,18 @@ function createMomentCardElement(item, options = {}) {
         aiItem.appendChild(document.createTextNode('🤖 AI分析'));
     }
     dropdown.appendChild(aiItem);
+
+    const polaroidItem = createMomentNode('button', 'moment-menu-item moment-menu-item--polaroid');
+    polaroidItem.type = 'button';
+    polaroidItem.setAttribute('role', 'menuitem');
+    polaroidItem.dataset.momentAction = 'export-polaroid';
+    polaroidItem.dataset.momentId = String(momentId);
+    if (typeof window.setIconWithText === 'function') {
+        window.setIconWithText(polaroidItem, 'camera', '生成拍立得', { size: 15 });
+    } else {
+        polaroidItem.appendChild(document.createTextNode('📸 生成拍立得'));
+    }
+    dropdown.appendChild(polaroidItem);
 
     if (canDelete) {
         const deleteItem = createMomentNode('button', 'moment-menu-item moment-menu-item--danger');
@@ -3595,6 +3611,66 @@ async function startMomentAIAnalysis(momentId, triggerElement = null) {
     }
 }
 
+async function startMomentPolaroidExport(momentId, triggerElement = null) {
+    if (!hasMomentAuthContext()) {
+        if (typeof openLoginModal === 'function') openLoginModal();
+        return;
+    }
+    const id = normalizeMomentId(momentId);
+    if (!id) return;
+
+    if (exportingPolaroidMomentIds.has(id)) {
+        if (typeof showToast === 'function') showToast('正在显影这张拍立得，请稍候… 📸');
+        return;
+    }
+
+    if (typeof window.exportMomentPolaroid !== 'function') {
+        if (typeof showToast === 'function') showToast('拍立得功能暂未就绪，请刷新页面后重试 😢');
+        return;
+    }
+
+    exportingPolaroidMomentIds.add(id);
+    const requestAuthEpoch = getMomentAuthEpoch();
+
+    try {
+        const card = triggerElement?.closest('.moment-card') || document.getElementById(`card-${id}`);
+        let targetMoment = (card && momentCardDataMap.get(card))
+            || currentRenderedMomentsList.find(item => normalizeMomentId(item?.id) === id)
+            || null;
+
+        if (!targetMoment && typeof supabaseClient === 'object' && supabaseClient) {
+            const { data, error } = await supabaseClient
+                .from('moments')
+                .select('id, author, type, content, created_at')
+                .eq('id', id)
+                .maybeSingle();
+            if (!isMomentAuthEpochCurrent(requestAuthEpoch)) return;
+            if (error || !data) {
+                if (typeof showToast === 'function') showToast('未能读取到这条动态，请稍后重试 😢');
+                return;
+            }
+            targetMoment = typeof hydrateMomentMediaRecord === 'function'
+                ? await hydrateMomentMediaRecord(data)
+                : data;
+            if (!isMomentAuthEpochCurrent(requestAuthEpoch)) return;
+        }
+
+        if (!targetMoment) {
+            if (typeof showToast === 'function') showToast('未能找到这条动态内容，请稍后重试 😢');
+            return;
+        }
+
+        await window.exportMomentPolaroid(targetMoment, { source: 'moment' });
+    } catch (error) {
+        console.error('导出动态拍立得失败:', error);
+        if (typeof showToast === 'function') {
+            showToast('生成纪念卡失败，请稍后重试 😢');
+        }
+    } finally {
+        exportingPolaroidMomentIds.delete(id);
+    }
+}
+
 function runMomentAction(actionElement) {
     const momentId = normalizeMomentId(actionElement.dataset.momentId);
     const action = actionElement.dataset.momentAction;
@@ -3610,6 +3686,9 @@ function runMomentAction(actionElement) {
     } else if (action === 'ai-analyze') {
         closeAllMomentActionMenus();
         startMomentAIAnalysis(momentId, actionElement);
+    } else if (action === 'export-polaroid') {
+        closeAllMomentActionMenus();
+        startMomentPolaroidExport(momentId, actionElement);
     } else if (action === 'delete') {
         closeAllMomentActionMenus();
         confirmDelete(momentId);
