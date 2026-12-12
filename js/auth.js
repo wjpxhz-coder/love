@@ -242,6 +242,211 @@ function setLoginErrorMessage(message) {
     errorElement.classList.add('is-shaking');
 }
 
+const TURNSTILE_SCRIPT_ID = 'cf-turnstile-api-script';
+const TURNSTILE_SCRIPT_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__onLoginTurnstileApiReady';
+const TURNSTILE_LOAD_TIMEOUT_MS = 15000;
+let turnstileScriptPromise = null;
+let loginTurnstileWidgetId = null;
+let loginTurnstileToken = '';
+let loginTurnstileRenderedTheme = '';
+let loginTurnstileMountGen = 0;
+let isLoginSubmitting = false;
+
+function isTurnstileEnabled() {
+    return typeof TURNSTILE_SITE_KEY === 'string' && TURNSTILE_SITE_KEY.trim().length > 0;
+}
+
+function getLoginTurnstileTheme() {
+    return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+}
+
+function setLoginTurnstileUI(state, statusText = '', { showRetry = false } = {}) {
+    const wrap = document.getElementById('login-turnstile-wrap');
+    const statusEl = document.getElementById('login-turnstile-status');
+    const retryBtn = document.getElementById('login-turnstile-retry');
+    if (wrap) wrap.dataset.state = state;
+    if (statusEl) statusEl.textContent = statusText;
+    if (retryBtn) retryBtn.hidden = !showRetry;
+}
+
+function ensureTurnstileApi() {
+    if (window.turnstile && typeof window.turnstile.render === 'function') {
+        return Promise.resolve(window.turnstile);
+    }
+    if (turnstileScriptPromise) {
+        return turnstileScriptPromise;
+    }
+
+    turnstileScriptPromise = new Promise((resolve, reject) => {
+        let settled = false;
+        const finishResolve = () => {
+            if (settled) return;
+            settled = true;
+            clearTimeout(timeoutId);
+            if (window.turnstile && typeof window.turnstile.render === 'function') {
+                resolve(window.turnstile);
+            } else {
+                turnstileScriptPromise = null;
+                reject(new Error('Turnstile API 未就绪'));
+            }
+        };
+        const finishReject = (err) => {
+            if (settled) return;
+            settled = true;
+            clearTimeout(timeoutId);
+            const stale = document.getElementById(TURNSTILE_SCRIPT_ID);
+            if (stale) stale.remove();
+            turnstileScriptPromise = null;
+            reject(err);
+        };
+
+        const timeoutId = setTimeout(() => {
+            finishReject(new Error('Cloudflare Turnstile 脚本加载超时'));
+        }, TURNSTILE_LOAD_TIMEOUT_MS);
+
+        window.__onLoginTurnstileApiReady = () => {
+            finishResolve();
+        };
+
+        const existing = document.getElementById(TURNSTILE_SCRIPT_ID);
+        if (existing) existing.remove();
+
+        const script = document.createElement('script');
+        script.id = TURNSTILE_SCRIPT_ID;
+        script.src = TURNSTILE_SCRIPT_SRC;
+        script.async = true;
+        script.defer = true;
+        script.onerror = () => finishReject(new Error('Cloudflare Turnstile 脚本加载失败'));
+        document.head.appendChild(script);
+    });
+
+    return turnstileScriptPromise;
+}
+
+function removeLoginTurnstile() {
+    loginTurnstileMountGen += 1;
+    loginTurnstileToken = '';
+    loginTurnstileRenderedTheme = '';
+    if (loginTurnstileWidgetId !== null && window.turnstile && typeof window.turnstile.remove === 'function') {
+        try {
+            window.turnstile.remove(loginTurnstileWidgetId);
+        } catch (err) {
+            console.warn('卸载 Turnstile 组件失败:', err);
+        }
+    }
+    loginTurnstileWidgetId = null;
+    const slot = document.getElementById('login-turnstile');
+    if (slot) slot.replaceChildren();
+    setLoginTurnstileUI('idle', '', { showRetry: false });
+}
+
+function resetLoginTurnstile() {
+    if (!isTurnstileEnabled()) return;
+    loginTurnstileToken = '';
+    if (loginTurnstileWidgetId !== null && window.turnstile && typeof window.turnstile.reset === 'function') {
+        try {
+            setLoginTurnstileUI('ready', '', { showRetry: false });
+            window.turnstile.reset(loginTurnstileWidgetId);
+            return;
+        } catch (err) {
+            console.warn('重置 Turnstile 组件失败，尝试重新渲染:', err);
+        }
+    }
+    mountLoginTurnstile({ forceReRender: true });
+}
+
+async function mountLoginTurnstile({ forceReRender = false } = {}) {
+    const wrap = document.getElementById('login-turnstile-wrap');
+    const slot = document.getElementById('login-turnstile');
+    if (!wrap || !slot) return;
+
+    if (!isTurnstileEnabled()) {
+        wrap.hidden = true;
+        return;
+    }
+    wrap.hidden = false;
+
+    const desiredTheme = getLoginTurnstileTheme();
+    if (!forceReRender && loginTurnstileWidgetId !== null && loginTurnstileRenderedTheme === desiredTheme) {
+        if (!loginTurnstileToken && window.turnstile && typeof window.turnstile.reset === 'function') {
+            try {
+                window.turnstile.reset(loginTurnstileWidgetId);
+            } catch (_err) {
+                mountLoginTurnstile({ forceReRender: true });
+            }
+        }
+        return;
+    }
+
+    removeLoginTurnstile();
+    const mountGen = ++loginTurnstileMountGen;
+    setLoginTurnstileUI('loading', '正在加载安全验证…', { showRetry: false });
+
+    try {
+        const turnstileApi = await ensureTurnstileApi();
+        if (mountGen !== loginTurnstileMountGen) return;
+        if (typeof isAppRouteActive === 'function' && !isAppRouteActive('login')) return;
+
+        slot.replaceChildren();
+        const widgetSize = window.innerWidth < 340 ? 'compact' : 'flexible';
+        loginTurnstileRenderedTheme = desiredTheme;
+        loginTurnstileWidgetId = turnstileApi.render(slot, {
+            sitekey: TURNSTILE_SITE_KEY.trim(),
+            action: 'login',
+            theme: desiredTheme,
+            language: 'zh-cn',
+            size: widgetSize,
+            appearance: 'always',
+            'refresh-expired': 'auto',
+            'refresh-timeout': 'auto',
+            callback: (token) => {
+                if (mountGen !== loginTurnstileMountGen) return;
+                loginTurnstileToken = String(token || '');
+                setLoginTurnstileUI('verified', '', { showRetry: false });
+                const errorElement = document.getElementById('login-error');
+                if (errorElement && /安全验证/.test(errorElement.textContent || '')) {
+                    setLoginErrorMessage('');
+                }
+            },
+            'expired-callback': () => {
+                if (mountGen !== loginTurnstileMountGen) return;
+                loginTurnstileToken = '';
+                setLoginTurnstileUI('expired', '安全验证已过期，正在自动刷新…', { showRetry: false });
+            },
+            'timeout-callback': () => {
+                if (mountGen !== loginTurnstileMountGen) return;
+                loginTurnstileToken = '';
+                setLoginTurnstileUI('error', '安全验证超时，请点击下方重新加载', { showRetry: true });
+            },
+            'error-callback': (errorCode) => {
+                if (mountGen !== loginTurnstileMountGen) return;
+                loginTurnstileToken = '';
+                console.warn('Cloudflare Turnstile 验证异常:', errorCode);
+                setLoginTurnstileUI('error', '安全验证加载异常，请重试或检查网络', { showRetry: true });
+                return true;
+            }
+        });
+        setLoginTurnstileUI('ready', '', { showRetry: false });
+    } catch (error) {
+        if (mountGen !== loginTurnstileMountGen) return;
+        console.warn('加载 Cloudflare Turnstile 失败:', error);
+        setLoginTurnstileUI('error', '安全验证加载失败，请检查网络后重试', { showRetry: true });
+    }
+}
+
+function retryLoginTurnstile() {
+    mountLoginTurnstile({ forceReRender: true });
+}
+
+window.addEventListener('appearancechange', event => {
+    if (!isTurnstileEnabled()) return;
+    if (typeof isAppRouteActive === 'function' && !isAppRouteActive('login')) return;
+    const nextTheme = event?.detail?.theme === 'dark' ? 'dark' : getLoginTurnstileTheme();
+    if (loginTurnstileWidgetId !== null && loginTurnstileRenderedTheme && loginTurnstileRenderedTheme !== nextTheme) {
+        mountLoginTurnstile({ forceReRender: true });
+    }
+});
+
 function enterLoginPage() {
     const emailInput = document.getElementById('login-username');
     const passwordInput = document.getElementById('login-password');
@@ -262,10 +467,24 @@ function enterLoginPage() {
         pwEyeBtn.setAttribute('aria-pressed', 'false');
     }
     setLoginErrorMessage('');
+    loginTurnstileToken = '';
+
+    if (isTurnstileEnabled()) {
+        const wrap = document.getElementById('login-turnstile-wrap');
+        if (wrap) wrap.hidden = false;
+        setLoginTurnstileUI('loading', '正在加载安全验证…', { showRetry: false });
+        ensureTurnstileApi().catch(() => {});
+    } else {
+        const wrap = document.getElementById('login-turnstile-wrap');
+        if (wrap) wrap.hidden = true;
+    }
 
     const activateAfterTransition = () => {
         if (typeof isAppRouteActive === 'function' && !isAppRouteActive('login')) return;
         startLoginCanvas();
+        if (isTurnstileEnabled()) {
+            mountLoginTurnstile();
+        }
         const isMobile = typeof isTouchMobileViewport === 'function'
             ? isTouchMobileViewport()
             : window.matchMedia?.('(pointer: coarse)')?.matches;
@@ -282,6 +501,7 @@ function enterLoginPage() {
 
 function leaveLoginPage() {
     stopLoginCanvas();
+    removeLoginTurnstile();
 }
 
 function closeLoginModal() {
@@ -313,6 +533,8 @@ function toggleLoginPwEye() {
 }
 
 async function doLogin() {
+    if (isLoginSubmitting) return;
+
     const email = document.getElementById('login-username')?.value.trim() || '';
     const password = document.getElementById('login-password')?.value || '';
     const button = document.getElementById('login-btn');
@@ -331,6 +553,23 @@ async function doLogin() {
         return;
     }
 
+    let captchaToken = '';
+    if (isTurnstileEnabled()) {
+        captchaToken = loginTurnstileToken
+            || (loginTurnstileWidgetId !== null && window.turnstile && typeof window.turnstile.getResponse === 'function'
+                ? String(window.turnstile.getResponse(loginTurnstileWidgetId) || '')
+                : '');
+        if (!captchaToken) {
+            setLoginErrorMessage('请先完成下方人机安全验证后再登录。');
+            const wrapState = document.getElementById('login-turnstile-wrap')?.dataset.state;
+            if (loginTurnstileWidgetId === null || wrapState === 'error' || wrapState === 'idle') {
+                mountLoginTurnstile({ forceReRender: wrapState === 'error' });
+            }
+            return;
+        }
+    }
+
+    isLoginSubmitting = true;
     const originalContent = button ? Array.from(button.childNodes).map(n => n.cloneNode(true)) : [];
     if (button) {
         button.textContent = '登录中…';
@@ -339,15 +578,24 @@ async function doLogin() {
     setLoginErrorMessage('');
 
     try {
-        const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+        const signInPayload = isTurnstileEnabled()
+            ? { email, password, options: { captchaToken } }
+            : { email, password };
+        const { data, error } = await supabaseClient.auth.signInWithPassword(signInPayload);
         if (error || !data?.user) throw error || new Error('未返回登录用户');
 
         await establishAuthenticatedUser(data.user, true);
         if (isAuthenticated()) closeLoginModal();
     } catch (error) {
         console.error('登录失败:', error);
-        setLoginErrorMessage('登录失败，请检查邮箱、密码和网络后重试。');
+        const errMsg = String(error?.message || '');
+        if (/captcha|turnstile/i.test(errMsg)) {
+            setLoginErrorMessage('人机安全验证未通过或已过期，请重新验证后再试。');
+        } else {
+            setLoginErrorMessage('登录失败，请检查邮箱、密码和网络后重试。');
+        }
     } finally {
+        isLoginSubmitting = false;
         if (button) {
             if (originalContent.length) {
                 button.replaceChildren(...originalContent);
@@ -355,6 +603,10 @@ async function doLogin() {
                 button.textContent = '进入我们的世界';
             }
             button.disabled = false;
+        }
+        // Turnstile Token 为一次性凭证，登录未成功时立即重置以准备下次重试
+        if (isTurnstileEnabled() && !isAuthenticated()) {
+            resetLoginTurnstile();
         }
     }
 }
@@ -851,8 +1103,14 @@ function hideLockedUI() {
 }
 
 document.getElementById('login-password')?.addEventListener('keydown', event => {
-    if (event.key === 'Enter') doLogin();
+    if (event.key === 'Enter') {
+        event.preventDefault();
+        doLogin();
+    }
 });
 document.getElementById('login-username')?.addEventListener('keydown', event => {
-    if (event.key === 'Enter') document.getElementById('login-password')?.focus();
+    if (event.key === 'Enter') {
+        event.preventDefault();
+        document.getElementById('login-password')?.focus();
+    }
 });

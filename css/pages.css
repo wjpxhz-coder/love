@@ -727,7 +727,7 @@ dialog.native-dialog.app-page::backdrop {
 
     #login-overlay.app-page .login-box {
         width: 100%;
-        padding: 42px 24px 30px;
+        padding: 38px 18px 28px;
         border-radius: 24px;
     }
 
@@ -735,6 +735,12 @@ dialog.native-dialog.app-page::backdrop {
     .edit-profile-page.app-page .edit-topbar {
         padding-right: max(12px, env(safe-area-inset-right));
         padding-left: max(12px, env(safe-area-inset-left));
+    }
+}
+
+@media (max-width: 400px) {
+    #login-overlay.app-page .login-box {
+        padding: 36px 16px 26px;
     }
 }
 

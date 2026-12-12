@@ -20,6 +20,7 @@ const ANNIVERSARIES = [
 
 const SUPABASE_URL = 'https://tveiegolbotlqpjpwpes.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_AhdN1U9vSR1efN_5zDYMLQ_D_fyt3gN';
+const TURNSTILE_SITE_KEY = '0x4AAAAAAGsDJ8s9jFQ41TR3';
 const R2_STORAGE_URL = 'https://media.xiaoxi666.kdns.fr';
 const SUPABASE_HOST = new URL(SUPABASE_URL).hostname;
 const R2_STORAGE_HOST = new URL(R2_STORAGE_URL).hostname;
@@ -625,12 +626,13 @@ window.getSafeFileExtension = getSafeFileExtension;
 window.removeStorageObjects = removeStorageObjects;
 
 // ── 版本与更新日志 ──
-const APP_VERSION = 'v4.8.3';
+const APP_VERSION = 'v4.8.4';
 const CONFIG = {
-    version: 'v4.8.3',
+    version: 'v4.8.4',
     date: '2026-12-12',
-    title: '动态菜单新增一键生成拍立得纪念卡 📸✨',
+    title: '登录界面接入 Cloudflare Turnstile 免费人机安全验证 🛡️✨',
     features: [
+        '登录界面新增 Cloudflare Turnstile 无感人机安全验证：支持按需懒加载脚本（已登录用户零额外开销）、自动跟随昼夜主题切换浅色/深色外观、适配桌面与小屏移动端卡片宽度，并与 Supabase Auth 登录接口深度联动（含一次性 Token 失败自动重置与弱网一键重试） 🛡️✨',
         '动态卡片右上角「···」菜单新增「生成拍立得」功能：将回忆盲盒的四季拍立得纪念卡显影能力复用至全部动态场景（首页时间轴、大事记、个人主页与单条定位），支持图文、视频封面、语音与纯文字动态一键生成并保存高清 PNG 纪念卡，自动适配春季樱粉与冬季冰雪皮肤并在媒体签名过期时自动刷新重试 📸✨',
         '图片预览灯箱新增旋转图片功能：底部新增毛玻璃悬浮旋转工具栏，支持向左/向右 90° 丝滑旋转、实时角度显示与最短路径一键还原，旋转后自动适配横竖屏视口比例防裁切，完整兼容双击缩放、拖拽边界、左右滑切、下拉关闭与键盘快捷键（R / Shift+R / 0） 🔄✨',
         '修复移动端动态卡片底部「已收藏」按钮因宽度溢出折行至第二行的问题：将「喜欢 / 评论 / 收藏」三枚胶囊统一收口为单行三列网格，严格对齐卡片左右边缘与图标文字基线，并在各宽度屏幕与不同评论数状态下保持零抖动对称排布 ✨📱',
