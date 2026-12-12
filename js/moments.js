@@ -2535,6 +2535,53 @@ function isVideoMediaUrl(url) {
     }
 }
 
+function renderToggleTextButtonContent(btn, isExpanded) {
+    if (!btn) return;
+    const expanded = Boolean(isExpanded);
+    const iconName = expanded ? 'letter-fold' : 'letter-unfold';
+    const labelText = expanded ? '收起' : '展开全文';
+
+    let iconWrap = btn.querySelector('.toggle-text-icon');
+    let labelEl = btn.querySelector('.toggle-text-label');
+    let chevronEl = btn.querySelector('.toggle-text-chevron');
+
+    if (!iconWrap || !labelEl || !chevronEl) {
+        iconWrap = createMomentNode('span', 'toggle-text-icon');
+        iconWrap.setAttribute('aria-hidden', 'true');
+        labelEl = createMomentNode('span', 'toggle-text-label');
+        chevronEl = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        chevronEl.setAttribute('class', 'toggle-text-chevron');
+        chevronEl.setAttribute('viewBox', '0 0 16 16');
+        chevronEl.setAttribute('fill', 'none');
+        chevronEl.setAttribute('aria-hidden', 'true');
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', 'M4.25 6.25 8 9.75l3.75-3.5');
+        path.setAttribute('stroke', 'currentColor');
+        path.setAttribute('stroke-width', '1.85');
+        path.setAttribute('stroke-linecap', 'round');
+        path.setAttribute('stroke-linejoin', 'round');
+        chevronEl.appendChild(path);
+        btn.replaceChildren(iconWrap, labelEl, chevronEl);
+    }
+
+    if (typeof window.createIconNode === 'function') {
+        iconWrap.replaceChildren(window.createIconNode(iconName, { size: 17 }));
+    } else {
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('class', 'k-icon svg-icon');
+        svg.style.setProperty('--k-icon-size', '17px');
+        svg.setAttribute('aria-hidden', 'true');
+        const useEl = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+        useEl.setAttribute('href', `#icon-${iconName}`);
+        svg.appendChild(useEl);
+        iconWrap.replaceChildren(svg);
+    }
+
+    labelEl.textContent = labelText;
+    btn.setAttribute('aria-expanded', String(expanded));
+    btn.setAttribute('aria-label', expanded ? '收起动态全文' : '展开动态全文');
+}
+
 function createCardTextElement(text, momentId) {
     const safeText = typeof text === 'string' ? text : String(text || '');
     if (!safeText) return null;
@@ -2546,11 +2593,11 @@ function createCardTextElement(text, momentId) {
     collapsed.style.display = 'block';
     const expanded = createMomentNode('div', 'card-text text-expanded', safeText);
     expanded.style.display = 'none';
-    const toggle = createMomentNode('button', 'toggle-text-btn', '展开');
+    const toggle = createMomentNode('button', 'toggle-text-btn');
     toggle.type = 'button';
-    toggle.setAttribute('aria-expanded', 'false');
     toggle.dataset.momentAction = 'toggle-text';
     toggle.dataset.momentId = String(momentId);
+    renderToggleTextButtonContent(toggle, false);
     container.append(collapsed, expanded, toggle);
     return container;
 }
@@ -3872,23 +3919,30 @@ window.toggleTextCollapse = function(id, triggerElement = null) {
     const btn = container.querySelector('.toggle-text-btn');
     if (!collapsedEl || !expandedEl || !btn) return;
     const card = container.closest('.moment-card');
-    
-    if (collapsedEl.style.display !== 'none') {
+    const willExpand = collapsedEl.style.display !== 'none';
+
+    if (willExpand) {
         collapsedEl.style.display = 'none';
         expandedEl.style.display = 'block';
         triggerMomentSoftReveal(expandedEl);
-        btn.innerText = '收起';
-        btn.setAttribute('aria-expanded', 'true');
+        renderToggleTextButtonContent(btn, true);
     } else {
         const rectBefore = card ? card.getBoundingClientRect() : null;
         expandedEl.classList.remove('moment-soft-reveal');
         collapsedEl.style.display = 'block';
         expandedEl.style.display = 'none';
         triggerMomentSoftReveal(collapsedEl);
-        btn.innerText = '展开';
-        btn.setAttribute('aria-expanded', 'false');
+        renderToggleTextButtonContent(btn, false);
         correctCardScrollAfterCollapse(card, rectBefore);
     }
+
+    btn.classList.remove('is-toggling');
+    void btn.offsetWidth;
+    btn.classList.add('is-toggling');
+    clearTimeout(btn._toggleAnimTimer);
+    btn._toggleAnimTimer = setTimeout(() => {
+        btn.classList.remove('is-toggling');
+    }, 420);
 };
 
 // --- 高级检索/筛选 ---

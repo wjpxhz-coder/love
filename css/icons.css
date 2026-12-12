@@ -10,6 +10,7 @@
     --icon-accent: var(--gold, #f59e0b);
     --icon-blush: rgba(255, 130, 165, 0.55);
     --icon-highlight: #ffffff;
+    --icon-paper-fill: rgba(255, 255, 255, 0.88);
 
     /* 点赞心动系列：全站统一柔暖莓果粉红 */
     --icon-heart-stroke: #f43f5e;
@@ -33,6 +34,7 @@
 :root[data-theme="dark"] {
     --icon-fill: rgba(var(--primary-rgb, 251, 113, 133), 0.24);
     --icon-blush: rgba(255, 143, 171, 0.48);
+    --icon-paper-fill: rgba(255, 240, 246, 0.16);
 
     --icon-heart-stroke: #fb7185;
     --icon-heart-fill: rgba(251, 113, 133, 0.28);
@@ -59,6 +61,7 @@
     --icon-fill: rgba(56, 189, 248, 0.24);
     --icon-accent: #a5b4fc;
     --icon-blush: rgba(255, 143, 171, 0.45);
+    --icon-paper-fill: rgba(224, 242, 254, 0.16);
 }
 
 /* ── 基础图标类 ── */
@@ -159,6 +162,13 @@
     100% { transform: rotate(360deg); }
 }
 
+@keyframes kIconLetterPeek {
+    0% { transform: translateY(0) rotate(0deg) scale(1); }
+    38% { transform: translateY(-2px) rotate(-7deg) scale(1.13); }
+    72% { transform: translateY(0.5px) rotate(4deg) scale(0.97); }
+    100% { transform: translateY(0) rotate(0deg) scale(1); }
+}
+
 /* 悬停 / 状态触发微交互 */
 .comment-like-btn.is-just-liked .k-icon,
 .moment-like-btn.is-just-liked .k-icon {
@@ -178,6 +188,10 @@
 
 .moment-star-btn.is-just-starred .k-icon {
     animation: kIconStarTwinkle 0.48s var(--ease-spring-snappy, cubic-bezier(0.34, 1.56, 0.64, 1)) both;
+}
+
+.toggle-text-btn.is-toggling .k-icon {
+    animation: kIconLetterPeek 0.42s var(--ease-spring-snappy, cubic-bezier(0.34, 1.56, 0.64, 1)) both;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -207,6 +221,9 @@
     }
     .moment-star-btn:hover .k-icon {
         animation: kIconStarTwinkle 0.46s var(--ease-spring-snappy, cubic-bezier(0.34, 1.56, 0.64, 1));
+    }
+    .toggle-text-btn:hover .k-icon {
+        animation: kIconLetterPeek 0.46s var(--ease-spring-snappy, cubic-bezier(0.34, 1.56, 0.64, 1));
     }
     .ai-refresh-btn:hover .k-icon,
     .btn-model-refresh:hover .k-icon,
