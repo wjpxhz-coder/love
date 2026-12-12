@@ -561,6 +561,61 @@ button:disabled {
             cursor: var(--cursor-text);
         }
 
+        /* ── 长文折叠容器：精确 3 行裁剪 + 透明羽化渐隐 + iOS 物理高度平滑展开（零文字闪烁） ── */
+        @property --text-mask-alpha {
+            syntax: '<number>';
+            inherits: false;
+            initial-value: 1;
+        }
+
+        .card-text-container {
+            position: relative;
+        }
+
+        .card-text-clip {
+            position: relative;
+            font-size: 0.95em;
+            line-height: 1.8;
+            overflow: hidden;
+            max-height: 5.4em; /* 精确 3 行 (3 × 1.8em)，与正文行高严格对齐，不切半截字 */
+            --text-mask-alpha: 0.16;
+            -webkit-mask-image: linear-gradient(
+                to bottom,
+                rgba(0, 0, 0, 1) 0%,
+                rgba(0, 0, 0, 1) calc(100% - 1.9em),
+                rgba(0, 0, 0, var(--text-mask-alpha)) 100%
+            );
+            mask-image: linear-gradient(
+                to bottom,
+                rgba(0, 0, 0, 1) 0%,
+                rgba(0, 0, 0, 1) calc(100% - 1.9em),
+                rgba(0, 0, 0, var(--text-mask-alpha)) 100%
+            );
+        }
+
+        .card-text-clip > .card-text {
+            font-size: 1em;
+            line-height: inherit;
+        }
+
+        .card-text-container[data-expanded='true'] .card-text-clip:not(.is-animating),
+        .card-text-container.is-not-overflowing .card-text-clip {
+            max-height: none;
+            overflow: visible;
+            --text-mask-alpha: 1;
+            -webkit-mask-image: none;
+            mask-image: none;
+        }
+
+        .card-text-container.is-not-overflowing .toggle-text-btn {
+            display: none;
+        }
+
+        .card-text-clip.is-animating {
+            overflow: hidden;
+            contain: layout style;
+        }
+
         /* ── 全文/隐藏照片柔和展开微动效 ── */
         @keyframes momentSoftReveal {
             from {

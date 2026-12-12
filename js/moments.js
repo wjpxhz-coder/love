@@ -2589,16 +2589,27 @@ function createCardTextElement(text, momentId) {
 
     const container = createMomentNode('div', 'card-text-container');
     container.id = `text-container-${momentId}`;
-    const collapsed = createMomentNode('div', 'card-text text-collapsed', `${safeText.slice(0, 100)}...`);
-    collapsed.style.display = 'block';
-    const expanded = createMomentNode('div', 'card-text text-expanded', safeText);
-    expanded.style.display = 'none';
+    container.dataset.expanded = 'false';
+
+    const clip = createMomentNode('div', 'card-text-clip');
+    const body = createMomentNode('div', 'card-text', safeText);
+    clip.appendChild(body);
+
     const toggle = createMomentNode('button', 'toggle-text-btn');
     toggle.type = 'button';
     toggle.dataset.momentAction = 'toggle-text';
     toggle.dataset.momentId = String(momentId);
     renderToggleTextButtonContent(toggle, false);
-    container.append(collapsed, expanded, toggle);
+    container.append(clip, toggle);
+
+    if (typeof requestAnimationFrame === 'function') {
+        requestAnimationFrame(() => {
+            if (!container.isConnected || container.dataset.expanded === 'true') return;
+            if (clip.clientHeight > 0 && clip.scrollHeight <= clip.clientHeight + 3) {
+                container.classList.add('is-not-overflowing');
+            }
+        });
+    }
     return container;
 }
 
@@ -3911,38 +3922,214 @@ window.showAllImages = function(id, triggerElement = null) {
     }
 };
 
+const momentTextAnimStates = new WeakMap();
+const MOMENT_TEXT_EASE_IOS = 'var(--ios-ease-nav, cubic-bezier(0.32, 0.72, 0, 1))';
+const MOMENT_TEXT_COLLAPSED_MASK_ALPHA = '0.16';
+
+function computeMomentTextTransitionMs(heightDelta, mode = 'expand') {
+    const delta = Math.max(0, Number(heightDelta) || 0);
+    if (mode === 'collapse') {
+        return Math.round(Math.min(360, Math.max(220, 195 + Math.sqrt(delta) * 6.4)));
+    }
+    return Math.round(Math.min(440, Math.max(250, 220 + Math.sqrt(delta) * 7.5)));
+}
+
+function clearMomentTextInlineStyles(clipEl) {
+    if (!clipEl) return;
+    clipEl.style.removeProperty('height');
+    clipEl.style.removeProperty('max-height');
+    clipEl.style.removeProperty('overflow');
+    clipEl.style.removeProperty('transition');
+    clipEl.style.removeProperty('will-change');
+    clipEl.style.removeProperty('--text-mask-alpha');
+    clipEl.classList.remove('is-animating');
+}
+
+function cancelMomentTextAnimation(clipEl, { resetStyles = false } = {}) {
+    if (!clipEl) return;
+    const prev = momentTextAnimStates.get(clipEl);
+    if (prev && typeof prev.cleanup === 'function') {
+        prev.cleanup();
+    }
+    momentTextAnimStates.delete(clipEl);
+    if (resetStyles) {
+        clearMomentTextInlineStyles(clipEl);
+    }
+}
+
+function readCurrentMaskAlpha(clipEl, fallback) {
+    try {
+        const raw = window.getComputedStyle(clipEl).getPropertyValue('--text-mask-alpha').trim();
+        const num = Number(raw);
+        if (Number.isFinite(num) && num >= 0 && num <= 1) return String(num);
+    } catch (_) {}
+    return fallback;
+}
+
+function readLayoutHeight(el) {
+    if (!el) return 0;
+    try {
+        const parsed = parseFloat(window.getComputedStyle(el).height);
+        if (Number.isFinite(parsed) && parsed >= 0) return parsed;
+    } catch (_) {}
+    return el.offsetHeight || 0;
+}
+
 window.toggleTextCollapse = function(id, triggerElement = null) {
     const container = triggerElement?.closest('.card-text-container') || document.getElementById(`text-container-${id}`);
     if (!container) return;
-    const collapsedEl = container.querySelector('.text-collapsed');
-    const expandedEl = container.querySelector('.text-expanded');
+    const clipEl = container.querySelector('.card-text-clip');
     const btn = container.querySelector('.toggle-text-btn');
-    if (!collapsedEl || !expandedEl || !btn) return;
+    if (!clipEl || !btn) return;
     const card = container.closest('.moment-card');
-    const willExpand = collapsedEl.style.display !== 'none';
+    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
 
-    if (willExpand) {
-        collapsedEl.style.display = 'none';
-        expandedEl.style.display = 'block';
-        triggerMomentSoftReveal(expandedEl);
-        renderToggleTextButtonContent(btn, true);
-    } else {
-        const rectBefore = card ? card.getBoundingClientRect() : null;
-        expandedEl.classList.remove('moment-soft-reveal');
-        collapsedEl.style.display = 'block';
-        expandedEl.style.display = 'none';
-        triggerMomentSoftReveal(collapsedEl);
-        renderToggleTextButtonContent(btn, false);
-        correctCardScrollAfterCollapse(card, rectBefore);
+    const prevAnim = momentTextAnimStates.get(clipEl);
+    const isCurrentlyExpanded = prevAnim
+        ? prevAnim.direction === 'expand'
+        : container.dataset.expanded === 'true';
+    const willExpand = !isCurrentlyExpanded;
+
+    // 按钮微弹反馈与图标/箭头状态更新
+    renderToggleTextButtonContent(btn, willExpand);
+    if (!reduceMotion) {
+        btn.classList.remove('is-toggling');
+        void btn.offsetWidth;
+        btn.classList.add('is-toggling');
+        clearTimeout(btn._toggleAnimTimer);
+        btn._toggleAnimTimer = setTimeout(() => {
+            btn.classList.remove('is-toggling');
+        }, 420);
     }
 
-    btn.classList.remove('is-toggling');
-    void btn.offsetWidth;
-    btn.classList.add('is-toggling');
-    clearTimeout(btn._toggleAnimTimer);
-    btn._toggleAnimTimer = setTimeout(() => {
-        btn.classList.remove('is-toggling');
-    }, 420);
+    if (willExpand) {
+        if (reduceMotion) {
+            cancelMomentTextAnimation(clipEl, { resetStyles: true });
+            container.dataset.expanded = 'true';
+            return;
+        }
+
+        const startHeight = readLayoutHeight(clipEl);
+        const startAlpha = readCurrentMaskAlpha(clipEl, MOMENT_TEXT_COLLAPSED_MASK_ALPHA);
+        cancelMomentTextAnimation(clipEl, { resetStyles: false });
+
+        // 同帧测量自然完整高度后立刻写回起点，前几行原地稳固零闪烁（不受卡片 hover scale 缩放干扰）
+        clipEl.style.transition = 'none';
+        clipEl.style.maxHeight = 'none';
+        clipEl.style.height = 'auto';
+        const targetHeight = Math.max(startHeight, readLayoutHeight(clipEl));
+
+        container.dataset.expanded = 'true';
+        if (targetHeight - startHeight < 1) {
+            clearMomentTextInlineStyles(clipEl);
+            return;
+        }
+
+        clipEl.classList.add('is-animating');
+        clipEl.style.height = `${startHeight}px`;
+        clipEl.style.maxHeight = 'none';
+        clipEl.style.overflow = 'hidden';
+        clipEl.style.willChange = 'height';
+        clipEl.style.setProperty('--text-mask-alpha', startAlpha);
+        void clipEl.offsetHeight;
+
+        const durationMs = computeMomentTextTransitionMs(targetHeight - startHeight, 'expand');
+        const maskMs = Math.round(durationMs * 0.65);
+        const token = Symbol('text-expand');
+
+        clipEl.style.transition = `height ${durationMs}ms ${MOMENT_TEXT_EASE_IOS}, --text-mask-alpha ${maskMs}ms ease`;
+        clipEl.style.height = `${targetHeight}px`;
+        clipEl.style.setProperty('--text-mask-alpha', '1');
+
+        let fallbackTimer = null;
+        const finalize = () => {
+            if (momentTextAnimStates.get(clipEl)?.token !== token) return;
+            cleanup();
+            momentTextAnimStates.delete(clipEl);
+            clearMomentTextInlineStyles(clipEl);
+        };
+        const onTransitionEnd = (event) => {
+            if (event.target !== clipEl || event.propertyName !== 'height') return;
+            finalize();
+        };
+        const cleanup = () => {
+            clipEl.removeEventListener('transitionend', onTransitionEnd);
+            if (fallbackTimer) {
+                clearTimeout(fallbackTimer);
+                fallbackTimer = null;
+            }
+        };
+
+        clipEl.addEventListener('transitionend', onTransitionEnd);
+        fallbackTimer = setTimeout(finalize, durationMs + 70);
+        momentTextAnimStates.set(clipEl, { token, cleanup, direction: 'expand' });
+    } else {
+        const rectBefore = card ? card.getBoundingClientRect() : null;
+        if (reduceMotion) {
+            cancelMomentTextAnimation(clipEl, { resetStyles: true });
+            container.dataset.expanded = 'false';
+            correctCardScrollAfterCollapse(card, rectBefore);
+            return;
+        }
+
+        const startHeight = readLayoutHeight(clipEl);
+        const startAlpha = readCurrentMaskAlpha(clipEl, '1');
+        cancelMomentTextAnimation(clipEl, { resetStyles: false });
+
+        // 同帧测量折叠态自然目标高度（精确 3 行），随后回写当前高度平滑收拢
+        clipEl.style.transition = 'none';
+        clipEl.style.removeProperty('height');
+        clipEl.style.removeProperty('max-height');
+        clipEl.classList.remove('is-animating');
+        container.dataset.expanded = 'false';
+        const targetHeight = Math.min(startHeight, readLayoutHeight(clipEl));
+
+        if (startHeight - targetHeight < 1) {
+            clearMomentTextInlineStyles(clipEl);
+            correctCardScrollAfterCollapse(card, rectBefore);
+            return;
+        }
+
+        clipEl.classList.add('is-animating');
+        clipEl.style.maxHeight = 'none';
+        clipEl.style.height = `${startHeight}px`;
+        clipEl.style.overflow = 'hidden';
+        clipEl.style.willChange = 'height';
+        clipEl.style.setProperty('--text-mask-alpha', startAlpha);
+        void clipEl.offsetHeight;
+
+        const durationMs = computeMomentTextTransitionMs(startHeight - targetHeight, 'collapse');
+        const maskMs = Math.round(durationMs * 0.72);
+        const token = Symbol('text-collapse');
+
+        clipEl.style.transition = `height ${durationMs}ms ${MOMENT_TEXT_EASE_IOS}, --text-mask-alpha ${maskMs}ms ease`;
+        clipEl.style.height = `${targetHeight}px`;
+        clipEl.style.setProperty('--text-mask-alpha', MOMENT_TEXT_COLLAPSED_MASK_ALPHA);
+
+        let fallbackTimer = null;
+        const finalize = () => {
+            if (momentTextAnimStates.get(clipEl)?.token !== token) return;
+            cleanup();
+            momentTextAnimStates.delete(clipEl);
+            clearMomentTextInlineStyles(clipEl);
+            correctCardScrollAfterCollapse(card, rectBefore);
+        };
+        const onTransitionEnd = (event) => {
+            if (event.target !== clipEl || event.propertyName !== 'height') return;
+            finalize();
+        };
+        const cleanup = () => {
+            clipEl.removeEventListener('transitionend', onTransitionEnd);
+            if (fallbackTimer) {
+                clearTimeout(fallbackTimer);
+                fallbackTimer = null;
+            }
+        };
+
+        clipEl.addEventListener('transitionend', onTransitionEnd);
+        fallbackTimer = setTimeout(finalize, durationMs + 70);
+        momentTextAnimStates.set(clipEl, { token, cleanup, direction: 'collapse' });
+    }
 };
 
 // --- 高级检索/筛选 ---
