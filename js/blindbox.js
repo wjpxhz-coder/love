@@ -464,15 +464,107 @@ function wrapPolaroidTextLines(ctx, text, maxWidth, maxLines = 5) {
     return lines;
 }
 
-window.exportBlindBoxPolaroid = async function() {
-    const moment = window.currentBlindBoxMoment;
-    if (!moment) {
-        if (typeof showToast === 'function') showToast('请先抽取一张盲盒回忆再生成纪念卡哦 🎲');
-        return;
+async function resolvePolaroidMediaUrl(rawValue, forceFresh = false) {
+    if (typeof rawValue !== 'string' || !rawValue.trim()) return '';
+
+    if (forceFresh) {
+        const objPath = typeof extractStorageObjectPath === 'function'
+            ? extractStorageObjectPath(rawValue)
+            : '';
+        if (objPath && typeof supabaseClient === 'object' && supabaseClient?.storage?.from) {
+            try {
+                const { data, error } = await supabaseClient.storage
+                    .from('photos')
+                    .createSignedUrl(objPath, 60 * 60);
+                if (!error && data?.signedUrl) {
+                    const freshUrl = typeof sanitizeMediaUrl === 'function'
+                        ? sanitizeMediaUrl(data.signedUrl)
+                        : data.signedUrl;
+                    if (freshUrl) {
+                        if (typeof setCachedSignedMediaUrl === 'function') {
+                            setCachedSignedMediaUrl(objPath, freshUrl);
+                        }
+                        return freshUrl;
+                    }
+                }
+            } catch (_err) {}
+        }
     }
 
-    const btn = document.getElementById('btn-blindbox-polaroid');
+    const directUrl = typeof sanitizeMediaUrl === 'function' ? sanitizeMediaUrl(rawValue) : rawValue;
+    if (directUrl) return directUrl;
+
+    if (typeof resolveMediaUrl === 'function') {
+        try {
+            const resolved = await resolveMediaUrl(rawValue);
+            return typeof sanitizeMediaUrl === 'function' ? sanitizeMediaUrl(resolved) : (resolved || '');
+        } catch (_err) {}
+    }
+    return '';
+}
+
+async function extractPolaroidMomentContent(moment) {
+    let rawImageRef = '';
+    let bodyText = '';
+
+    if (moment.type === 'photo') {
+        rawImageRef = moment.content || '';
+        bodyText = '📷 定格的温柔瞬间';
+    } else if (moment.type === 'audio') {
+        bodyText = '🎙️ 藏在声音里的心动悄悄话';
+    } else if (moment.type === 'moment') {
+        try {
+            const parsed = typeof moment.content === 'string'
+                ? JSON.parse(moment.content || '{}')
+                : (moment.content && typeof moment.content === 'object' ? moment.content : {});
+            bodyText = String(parsed.text || '').trim();
+            const images = Array.isArray(parsed.images) ? parsed.images : [];
+            const firstVisual = images.find(u => {
+                if (typeof u !== 'string' || !u.trim()) return false;
+                const clean = typeof sanitizeMediaUrl === 'function' ? sanitizeMediaUrl(u) : u;
+                const target = clean || u;
+                return !(typeof isVideoMediaUrl === 'function' && isVideoMediaUrl(target));
+            });
+            if (firstVisual) {
+                rawImageRef = firstVisual;
+            } else if (images.length > 0 && parsed.video_posters && typeof parsed.video_posters === 'object') {
+                const firstVideo = images.find(u => {
+                    if (typeof u !== 'string' || !u.trim()) return false;
+                    const clean = typeof sanitizeMediaUrl === 'function' ? sanitizeMediaUrl(u) : u;
+                    const target = clean || u;
+                    return typeof isVideoMediaUrl === 'function' && isVideoMediaUrl(target);
+                });
+                if (firstVideo) {
+                    const posterRaw = typeof getPosterForVideo === 'function'
+                        ? getPosterForVideo(firstVideo, parsed.video_posters)
+                        : (parsed.video_posters[firstVideo] || '');
+                    if (posterRaw) rawImageRef = posterRaw;
+                }
+            }
+            if (!bodyText && parsed.audio) bodyText = '🎙️ 附带一段温柔语音记录';
+            if (!bodyText && images.length > 0 && !firstVisual) bodyText = '🎬 定格在光影里的心动片段';
+        } catch (_e) {
+            bodyText = String(moment.content || '').trim();
+        }
+    } else {
+        bodyText = String(moment.content || '').trim();
+    }
+
+    const imageUrl = rawImageRef ? await resolvePolaroidMediaUrl(rawImageRef, false) : '';
+    return { rawImageRef, imageUrl, bodyText };
+}
+
+window.exportMomentPolaroid = async function(moment, options = {}) {
+    if (!moment || typeof moment !== 'object') {
+        if (typeof showToast === 'function') showToast('未找到可用的动态内容，无法生成拍立得纪念卡 😢');
+        return false;
+    }
+
+    const source = options.source === 'blindbox' ? 'blindbox' : 'moment';
+    const btn = options.button || null;
     const prevNodes = btn ? Array.from(btn.childNodes).map(n => n.cloneNode(true)) : [];
+    let loadingToastTimer = null;
+
     if (btn) {
         btn.disabled = true;
         if (typeof window.setIconWithText === 'function') {
@@ -480,35 +572,24 @@ window.exportBlindBoxPolaroid = async function() {
         } else {
             btn.textContent = '⏳ 正在显影拍立得...';
         }
+    } else if (options.showLoadingToast !== false && typeof showToast === 'function') {
+        loadingToastTimer = setTimeout(() => {
+            loadingToastTimer = null;
+            showToast('⏳ 正在显影拍立得纪念卡…', 1800);
+        }, 280);
     }
 
     try {
-        let imageUrl = '';
-        let bodyText = '';
-        if (moment.type === 'photo') {
-            imageUrl = sanitizeMediaUrl(moment.content);
-            bodyText = '📷 定格的温柔瞬间';
-        } else if (moment.type === 'audio') {
-            bodyText = '🎙️ 藏在声音里的心动悄悄话';
-        } else if (moment.type === 'moment') {
-            try {
-                const parsed = JSON.parse(moment.content || '{}');
-                bodyText = String(parsed.text || '').trim();
-                const images = Array.isArray(parsed.images) ? parsed.images : [];
-                const firstVisual = images.find(u => {
-                    const clean = sanitizeMediaUrl(u);
-                    return clean && !(typeof isVideoMediaUrl === 'function' && isVideoMediaUrl(clean));
-                });
-                if (firstVisual) imageUrl = sanitizeMediaUrl(firstVisual);
-                if (!bodyText && parsed.audio) bodyText = '🎙️ 附带一段温柔语音记录';
-            } catch (_e) {
-                bodyText = String(moment.content || '').trim();
-            }
-        } else {
-            bodyText = String(moment.content || '').trim();
-        }
+        const { rawImageRef, imageUrl, bodyText } = await extractPolaroidMomentContent(moment);
+        let loadedImg = await loadPolaroidImage(imageUrl);
 
-        const loadedImg = await loadPolaroidImage(imageUrl);
+        // 若原签名地址因长时间挂机失效，尝试自动刷新一次签名并重试加载
+        if (!loadedImg && (rawImageRef || imageUrl)) {
+            const refreshedUrl = await resolvePolaroidMediaUrl(rawImageRef || imageUrl, true);
+            if (refreshedUrl && refreshedUrl !== imageUrl) {
+                loadedImg = await loadPolaroidImage(refreshedUrl);
+            }
+        }
 
         const canvas = document.createElement('canvas');
         const width = 720;
@@ -516,6 +597,7 @@ window.exportBlindBoxPolaroid = async function() {
         canvas.width = width;
         canvas.height = height;
         const ctx = canvas.getContext('2d');
+        if (!ctx) throw new Error('无法初始化拍立得画布');
 
         const isWinterSeason = document.documentElement.getAttribute('data-season') === 'winter';
         const polaroidTheme = isWinterSeason
@@ -676,13 +758,19 @@ window.exportBlindBoxPolaroid = async function() {
         const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
         if (!blob) throw new Error('生成图片数据失败');
 
+        if (loadingToastTimer !== null) {
+            clearTimeout(loadingToastTimer);
+            loadingToastTimer = null;
+        }
+
         const fileDateTag = Number.isNaN(createdAt.getTime())
             ? new Date().toISOString().slice(0, 10)
             : `${createdAt.getFullYear()}${String(createdAt.getMonth() + 1).padStart(2, '0')}${String(createdAt.getDate()).padStart(2, '0')}`;
+        const filenamePrefix = source === 'blindbox' ? '小蛇和小奚_回忆盲盒' : '小蛇和小奚_时光拍立得';
         const objectUrl = URL.createObjectURL(blob);
         const link = document.createElement('a');
         link.href = objectUrl;
-        link.download = `小蛇和小奚_回忆盲盒_${fileDateTag}.png`;
+        link.download = `${filenamePrefix}_${fileDateTag}.png`;
         document.body.appendChild(link);
         link.click();
         link.remove();
@@ -691,12 +779,18 @@ window.exportBlindBoxPolaroid = async function() {
         if (typeof showToast === 'function') {
             showToast('📸 拍立得纪念卡已生成并保存！');
         }
+        return true;
     } catch (err) {
-        console.error('导出盲盒拍立得纪念卡失败:', err);
+        console.error('导出拍立得纪念卡失败:', err);
         if (typeof showToast === 'function') {
             showToast('生成纪念卡失败，请稍后重试 😢');
         }
+        return false;
     } finally {
+        if (loadingToastTimer !== null) {
+            clearTimeout(loadingToastTimer);
+            loadingToastTimer = null;
+        }
         if (btn) {
             btn.disabled = false;
             if (prevNodes.length) {
@@ -708,5 +802,18 @@ window.exportBlindBoxPolaroid = async function() {
             }
         }
     }
+};
+
+window.exportBlindBoxPolaroid = async function() {
+    const moment = window.currentBlindBoxMoment;
+    if (!moment) {
+        if (typeof showToast === 'function') showToast('请先抽取一张盲盒回忆再生成纪念卡哦 🎲');
+        return false;
+    }
+
+    return window.exportMomentPolaroid(moment, {
+        source: 'blindbox',
+        button: document.getElementById('btn-blindbox-polaroid')
+    });
 };
 
