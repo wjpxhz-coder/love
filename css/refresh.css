@@ -989,6 +989,41 @@ body.app-page-settled .app-utility-bar {
     background: var(--surface-subtle);
 }
 
+#login-overlay.app-page .login-turnstile-wrap[data-state="loading"] .login-turnstile-slot:empty,
+#login-overlay.app-page .login-turnstile-wrap[data-state="error"] .login-turnstile-slot:empty {
+    background: var(--field-bg);
+    border: 1.5px dashed var(--border);
+}
+
+#login-overlay.app-page .login-turnstile-status {
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+#login-overlay.app-page .login-turnstile-wrap[data-state="error"] .login-turnstile-status {
+    color: var(--danger);
+    font-weight: 600;
+}
+
+[data-theme='dark'] #login-overlay.app-page .login-turnstile-wrap[data-state="error"] .login-turnstile-status {
+    color: var(--danger-light);
+}
+
+#login-overlay.app-page .login-turnstile-retry {
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 600;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    #login-overlay.app-page .login-turnstile-retry:hover {
+        border-color: var(--primary);
+        color: var(--primary);
+        background: var(--surface-subtle);
+    }
+}
+
 #login-overlay.app-page .login-error {
     color: var(--danger);
     font-weight: 600;

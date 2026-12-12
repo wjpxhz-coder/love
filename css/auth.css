@@ -232,9 +232,9 @@
             background: rgba(255, 255, 255, 0.16);
             border: 1px solid var(--login-input-border);
             border-radius: 28px;
-            padding: 44px 36px 36px;
-            width: 88%;
-            max-width: 360px;
+            padding: 40px 28px 34px;
+            width: min(94%, 384px);
+            max-width: 384px;
             box-shadow: 0 0 60px rgba(var(--primary-rgb), 0.35), 0 20px 50px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.35);
             transform: translateY(24px) scale(0.95);
             transition:
@@ -362,6 +362,73 @@
         }
         .login-pw-eye:active { color: #fff; transform: translateY(-50%) scale(0.92); }
         .login-pw-eye::after { display: none; }
+        /* ── Cloudflare Turnstile 人机安全验证容器 ── */
+        .login-turnstile-wrap {
+            margin: 6px 0 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            justify-content: center;
+            gap: 6px;
+            min-height: 67px;
+        }
+        .login-turnstile-slot {
+            width: 100%;
+            min-height: 65px;
+            display: block;
+            text-align: center;
+            border-radius: 12px;
+            transition: background-color 0.24s ease, border-color 0.24s ease;
+        }
+        .login-turnstile-wrap[data-state="loading"] .login-turnstile-slot:empty,
+        .login-turnstile-wrap[data-state="error"] .login-turnstile-slot:empty {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px dashed var(--login-input-border);
+        }
+        .login-turnstile-slot > div,
+        .login-turnstile-slot iframe {
+            max-width: 100%;
+            margin-inline: auto;
+            border-radius: 10px;
+        }
+        .login-turnstile-status {
+            font-size: 0.78em;
+            color: var(--login-text-soft);
+            letter-spacing: 0.4px;
+            line-height: 1.4;
+            min-height: 0;
+            text-align: center;
+        }
+        .login-turnstile-status:empty {
+            display: none;
+        }
+        .login-turnstile-wrap[data-state="error"] .login-turnstile-status {
+            color: #fecaca;
+        }
+        .login-turnstile-retry {
+            align-self: center;
+            padding: 6px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--login-input-border);
+            background: rgba(255, 255, 255, 0.18);
+            color: #fff;
+            font-size: 0.78em;
+            font-family: inherit;
+            letter-spacing: 0.5px;
+            cursor: var(--cursor-pointer);
+            box-shadow: none;
+            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ease-spring-snappy);
+        }
+        @media (hover: hover) and (pointer: fine) {
+            .login-turnstile-retry:hover {
+                background: rgba(255, 255, 255, 0.28);
+                transform: translateY(-1px);
+            }
+        }
+        .login-turnstile-retry:active {
+            transform: scale(0.95);
+        }
+        .login-turnstile-retry::after { display: none; }
         .login-error {
             font-size: 0.82em;
             color: #fecaca;
